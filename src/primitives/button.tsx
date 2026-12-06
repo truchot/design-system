@@ -75,7 +75,7 @@ const buttonVariants = cva(
       },
       size: {
         default:
-          "text-base rounded-md [--btn-h:3.25rem] [--btn-r:var(--radius-md)] [--btn-pi:1rem] [--btn-pi-icon:0.75rem] [--btn-circle:2.25rem]",
+          "text-base [--btn-h:2.75rem] [--btn-r:var(--radius-sm)] [--btn-pi:1rem] [--btn-pi-icon:0.75rem] [--btn-circle:1.875rem]",
         xs: "gap-1 text-xs [--btn-h:1.75rem] [--btn-r:var(--radius-sm)] [--btn-pi:0.625rem] [--btn-pi-icon:0.5rem] [--btn-circle:1.25rem]",
         sm: "gap-1.5 text-base [--btn-h:2.5rem] [--btn-r:var(--radius-sm)] [--btn-pi:0.75rem] [--btn-pi-icon:0.625rem] [--btn-circle:1.75rem]",
         lg: "text-lg [--btn-h:3rem] [--btn-r:var(--radius-sm)] [--btn-pi:1.5rem] [--btn-pi-icon:1rem] [--btn-circle:2rem]",

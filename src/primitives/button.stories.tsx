@@ -84,6 +84,29 @@ export const Large: Story = {
   },
 };
 
+/** Les quatre tailles côte à côte : hauteur, marge et rayon croissent ensemble. */
+export const Sizes: Story = {
+  render: (args) => (
+    <div className="flex flex-col items-start gap-4">
+      {(['xs', 'sm', 'default', 'lg'] as const).map((size) => (
+        <div key={size} className="flex items-center gap-3">
+          <Button {...args} size={size}>Continuer</Button>
+          <Button {...args} size={size}>
+            <Plus />
+            Ajouter
+          </Button>
+          <Button {...args} size={size}>
+            Suivant
+            <ButtonCircleIcon>
+              <ArrowRight />
+            </ButtonCircleIcon>
+          </Button>
+        </div>
+      ))}
+    </div>
+  ),
+};
+
 export const Icon: Story = {
   args: {
     size: 'icon',
