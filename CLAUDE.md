@@ -8,22 +8,27 @@ La **valeur** d'un rayon (les paliers `rounded-*`) et le **style** d'un coin (`s
 choisi par `data-corner-style`) sont deux choses distinctes : voir `src/css/tokens.css` et
 `src/css/smooth-corners.cjs`. Jamais de `corner-shape` ni de rayon agrandi écrit à la main.
 
-## Boutons pilules
+## Boutons
 
-Tout bouton pilule (`<Button shape="pill">`) suit ces trois règles :
+Tout bouton (`<Button>`) suit ces trois règles, quelle que soit sa taille et son rayon :
 
-1. **Icône concentrique** : une icône dans un cercle (`ButtonCircleIcon`) se loge dans l'extrémité
-   ronde, avec le même écart en haut, en bas et sur le côté. On la ramène par une marge négative
-   (padding-block − padding-inline).
-2. **Extrémité optique** : la courbe mange les coins, le côté texte paraît donc plus serré. On y
-   ajoute rayon × (1 − π/4), avec le vrai rayon (la moitié de la hauteur), jamais 999px.
-3. **D'un côté, de l'autre ou d'aucun** : les deux écarts sont posés sur `:first-child` et
+1. **Compensation optique du côté texte** : l'arrondi mange les coins, le côté texte paraît donc
+   plus serré. On ajoute à sa marge rayon × (1 − π/4), avec le palier de rayon du bouton
+   (`--btn-r`), jamais 999px. Elle s'applique de chaque côté où il y a du texte : icône à gauche,
+   icône à droite ou pas d'icône.
+2. **Côté icône** : une icône nue garde sa marge resserrée (`--btn-pi-icon`) ; une icône dans un
+   cercle (`ButtonCircleIcon`) se loge en bout, concentrique : même écart en haut, en bas et sur
+   le côté, bordure comprise.
+3. **D'un côté, de l'autre ou d'aucun** : les marges d'icône sont posées sur `:first-child` et
    `:last-child`, pour que les règles tiennent quand l'icône change de côté ou disparaît. Le texte
-   nu est enveloppé dans un `span`, sans quoi `:first-child` et `:last-child` ne le voient pas.
+   nu est enveloppé dans un `span` (avec `asChild`, celui de l'élément enfant), sans quoi
+   `:first-child` et `:last-child` ne le voient pas.
 
-Mise en œuvre : `src/primitives/button.tsx` (`PILL`). Une nouvelle taille de pilule déclare sa
-hauteur `--pill-h`, sa marge de texte `--pill-pi` et le diamètre de l'icône `--pill-icon` ; une
-variante à bordure déclare `--pill-border`.
+Il n'y a pas de bouton « pilule » à part : un bouton avec une icône ronde est un bouton comme un
+autre. Mise en œuvre : `src/primitives/button.tsx` (`EDGES`). Une nouvelle taille déclare sa
+hauteur `--btn-h`, son rayon `--btn-r`, sa marge de texte `--btn-pi`, sa marge d'icône
+`--btn-pi-icon` et le diamètre de l'icône ronde `--btn-circle` ; une variante à bordure déclare
+`--btn-border`.
 
 ## Clair et sombre
 

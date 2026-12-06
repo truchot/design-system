@@ -15,10 +15,6 @@ const meta = {
       control: 'select',
       options: ['default', 'sm', 'lg', 'icon'],
     },
-    shape: {
-      control: 'select',
-      options: ['default', 'pill'],
-    },
     disabled: {
       control: 'boolean',
     },
@@ -120,14 +116,11 @@ export const Disabled: Story = {
 };
 
 /**
- * Bouton pilule (`shape="pill"`) : l'icône ronde se loge dans l'extrémité,
- * le côté texte reçoit la compensation optique, quel que soit le côté de
- * l'icône, et sans icône.
+ * Icône ronde (`ButtonCircleIcon`) : elle se loge, concentrique, dans
+ * l'extrémité du bouton. Le côté texte reçoit la compensation optique, quel
+ * que soit le côté de l'icône, et sans icône.
  */
-export const Pill: Story = {
-  args: {
-    shape: 'pill',
-  },
+export const WithCircleIcon: Story = {
   render: (args) => (
     <div className="flex flex-col items-start gap-4">
       {(['sm', 'default', 'lg'] as const).map((size) => (
@@ -143,6 +136,10 @@ export const Pill: Story = {
             <ButtonCircleIcon>
               <ArrowRight />
             </ButtonCircleIcon>
+          </Button>
+          <Button {...args} size={size}>
+            <Mail />
+            Icône nue
           </Button>
           <Button {...args} size={size}>
             Sans icône
