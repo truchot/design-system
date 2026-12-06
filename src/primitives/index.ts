@@ -11,8 +11,6 @@ export { Button, ButtonCircleIcon, buttonVariants } from './button';
 export { Badge, badgeVariants } from './badge';
 
 // ─── Source Link ───
-export { SourceLink, SourceLinks } from './source-link';
-export type { SourceLinkItem } from './source-link';
 
 // ─── Input ───
 export { Input, inputClassName } from './input';

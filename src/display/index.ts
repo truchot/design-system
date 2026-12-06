@@ -53,16 +53,6 @@ export {
   ItemFooter,
 } from './item';
 
-export { ToolRequestCallout, type ToolRequestCalloutProps } from './tool-request-callout';
-export {
-  ToolChoiceCard,
-  ToolChoiceGrid,
-  ToolChoiceEmptyState,
-  type ToolChoiceOption,
-  type ToolChoiceCardProps,
-  type ToolChoiceGridProps,
-  type ToolChoiceEmptyStateProps,
-} from './tool-choice';
 
 export {
   Field,
@@ -122,8 +112,6 @@ export type { UserCardProps } from './user-card';
 
 export { GoogleFavicon } from './google-favicon';
 
-export { WorkflowStepper, WorkflowStepCard } from './workflow-stepper';
-export type { WorkflowStep, WorkflowStepperProps, WorkflowStepCardProps } from './workflow-stepper';
 
 export { MetricCard } from './metric-card';
 export type { MetricCardProps } from './metric-card';
@@ -134,25 +122,13 @@ export type { ModuleIconProps, ModuleIconSize } from './module-icon';
 export { SectionHeader } from './section-header';
 export type { SectionHeaderProps } from './section-header';
 
-export { WorkflowSection } from './workflow-section';
-export type { WorkflowSectionProps } from './workflow-section';
 
 export { IntegrationCard } from './integration-card';
 export type { IntegrationCardProps, IntegrationCardStatus } from './integration-card';
 
-export { WorkflowDocumentList } from './workflow-document-list';
-export type {
-  WorkflowDocumentListProps,
-  WorkflowDocument,
-} from './workflow-document-list';
 
-export { WorkflowPanel } from './workflow-panel';
-export type { WorkflowPanelProps } from './workflow-panel';
 
-export { PricingBreakdown } from './pricing-breakdown';
-export type { PricingBreakdownProps } from './pricing-breakdown';
 
 export { variablePillClassName, unknownVariablePillClassName } from './variable-pill';
 
 
-export { HighlightCard } from './highlight-card';
