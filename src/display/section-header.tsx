@@ -20,7 +20,7 @@ export interface SectionHeaderProps {
  *
  * @example
  * ```tsx
- * <SectionHeader title="Préparer sa formation" completedCount={3} totalCount={7} />
+ * <SectionHeader title="Préparer le lancement" completedCount={3} totalCount={7} />
  * ```
  */
 export function SectionHeader({

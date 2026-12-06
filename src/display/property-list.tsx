@@ -10,7 +10,7 @@ import { Label } from "../primitives/label"
  * gauche, valeur à droite. Les libellés partagent une colonne, les valeurs
  * commencent toutes au même endroit.
  *
- * La valeur est soit affichée (la carte d'identité de l'organisme), soit un
+ * La valeur est soit affichée (la fiche d'une entreprise), soit un
  * champ de saisie ou une liste déroulante (l'en-tête d'un e-mail) : passez
  * alors `htmlFor` (ou `labelId` pour un champ qui se nomme par
  * `aria-labelledby`), et le libellé se centre sur la hauteur du champ. Dans

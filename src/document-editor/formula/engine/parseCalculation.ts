@@ -15,7 +15,7 @@ const FORMAT_CALL = /\.format\s*\(\s*(?:"([^"]*)"|“([^”]*)”|«\s*([^»]*?)
 const FORMAT_WORD = /\.format\b/;
 
 /**
- * Lit une formule telle que l'organisme l'écrit, avec son format éventuel à la
+ * Lit une formule telle que l'auteur du modèle l'écrit, avec son format éventuel à la
  * fin : `{{training_hours}} ÷ 7 .format("0,5")`. Les positions des
  * erreurs sont celles de la formule entière.
  */

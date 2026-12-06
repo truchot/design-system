@@ -11,7 +11,7 @@ export type FormulaNode =
   | { kind: 'negate'; operand: FormulaNode }
   | { kind: 'binary'; operator: FormulaOperator; left: FormulaNode; right: FormulaNode };
 
-/** Ce que mesure une donnée chiffrée : des heures, un montant, ou un compte (stagiaires, jours de préavis). */
+/** Ce que mesure une donnée chiffrée : des heures, un montant, ou un compte (participants, jours de préavis). */
 export type FormulaQuantity = 'hours' | 'money' | 'count';
 
 /**

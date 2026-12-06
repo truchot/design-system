@@ -1,7 +1,7 @@
 import { Extension } from '@tiptap/core';
 
 export interface FormulaShortcutOptions {
-  /** L'éditeur propose-t-il des formules (calculs de l'organisme disponibles) ? */
+  /** L'éditeur propose-t-il des formules (calculs enregistrés disponibles) ? */
   canOpen: () => boolean;
   /** Ouvre la saisie d'une formule au curseur. */
   onOpen: () => void;

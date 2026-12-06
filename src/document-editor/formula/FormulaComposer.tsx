@@ -22,6 +22,8 @@ interface FormulaComposerProps {
   /** Enregistre ; renvoie le refus à afficher, `null` si c'est enregistré. */
   onSubmit(input: { name: string; source: string }): Promise<string | null>;
   onClose(): void;
+  /** Un exemple de nom de calcul. */
+  namePlaceholder?: string;
 }
 
 const OPERATIONS = [
@@ -38,7 +40,13 @@ const OPERATIONS = [
  * pastilles, opérations colorées, erreur soulignée), son résultat sur le
  * valeurs d'exemple, son format, son nom.
  */
-export function FormulaComposer({ editing, position, onSubmit, onClose }: FormulaComposerProps) {
+export function FormulaComposer({
+  editing,
+  position,
+  onSubmit,
+  onClose,
+  namePlaceholder = 'Nom du calcul',
+}: FormulaComposerProps) {
   // Sur un téléphone : une barre au-dessus du clavier, avec les opérations.
   const phone = useIsMobile();
   const catalog = useFormulaCatalog();
@@ -230,7 +238,7 @@ export function FormulaComposer({ editing, position, onSubmit, onClose }: Formul
           id={nameId}
           value={name}
           maxLength={CALCULATION_NAME_LENGTH.max}
-          placeholder="Nombre de jours stagiaire"
+          placeholder={namePlaceholder}
           onChange={(event) => {
             setName(event.target.value);
             setRefusal(null);

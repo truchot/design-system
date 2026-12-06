@@ -592,6 +592,7 @@ export function DocumentEditor({
                 blockAnchor ? { top: blockAnchor.top + blockAnchor.height + 12, left: blockAnchor.left } : { top: 0, left: 0 }
               }
               onSubmit={submitFormula}
+              namePlaceholder={calculations.namePlaceholder}
               onClose={() => {
                 setComposer(null);
                 editor?.commands.focus();

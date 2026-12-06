@@ -15,7 +15,7 @@ export interface SearchInputProps extends Omit<PrefixedInputProps, "leading"> {
  *
  * @example Default
  * ```tsx
- * <SearchInput placeholder="Rechercher un dossier..." />
+ * <SearchInput placeholder="Rechercher..." />
  * ```
  *
  * @example Loading state

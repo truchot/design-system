@@ -23,7 +23,7 @@ export interface MetricCardProps {
  * @example
  * ```tsx
  * <MetricCard
- *   title="Formations actives"
+ *   title="Projets actifs"
  *   value="42"
  *   icon={GraduationCap}
  *   trend="+12% ce mois"

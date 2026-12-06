@@ -27,15 +27,15 @@ export interface EmptyStateProps {
  * @example With illustration (dashboard pattern)
  * ```tsx
  * <EmptyState
- *   illustration={<img src="/images/illustration-dossier.svg" width={159} height={160} alt="" />}
- *   title="Créez votre première action de formation"
+ *   illustration={<img src="/images/illustration.svg" width={159} height={160} alt="" />}
+ *   title="Créez votre premier projet"
  *   description={
  *     <>
  *       <p>Définissez vos objectifs, ajoutez vos sessions.</p>
  *       <p>On vous guide pas à pas.</p>
  *     </>
  *   }
- *   action={<Button>Créer un dossier</Button>}
+ *   action={<Button>Créer un projet</Button>}
  * />
  * ```
  *
@@ -43,9 +43,9 @@ export interface EmptyStateProps {
  * ```tsx
  * <EmptyState
  *   icon={FolderOpen}
- *   title="Aucun dossier"
- *   description="Créez votre premier dossier de formation."
- *   action={<Button>Créer un dossier</Button>}
+ *   title="Aucun projet"
+ *   description="Créez votre premier projet."
+ *   action={<Button>Créer un projet</Button>}
  * />
  * ```
  */

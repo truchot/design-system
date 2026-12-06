@@ -54,7 +54,7 @@ export function NavMain({
             const Icon = item.icon
             // Active when the current path is exactly this item's url or a
             // sub-route of it. A bare `includes`/substring check would falsely
-            // match e.g. "/dossiers" inside "/espace-formateur/dossiers" and
+            // match e.g. "/projects" inside "/admin/projects" and
             // light up two sibling nav groups at once.
             const isActive =
               activePath === item.url || !!activePath?.startsWith(`${item.url}/`)

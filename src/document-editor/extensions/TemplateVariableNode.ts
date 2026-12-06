@@ -10,8 +10,8 @@ export interface TemplateVariableNodeOptions {
 }
 
 /**
- * Variable d'un modèle de document, en pastille dans le texte : « SIRET de
- * l'organisme » plutôt que `{{org_siret}}`, comme dans l'éditeur d'e-mail.
+ * Variable d'un modèle de document, en pastille dans le texte : « Nom du
+ * client » plutôt que `{{client_name}}`, comme dans l'éditeur d'e-mail.
  *
  * Nœud atomique en ligne : on la pose ou on la retire d'un bloc, on ne la tape
  * pas lettre à lettre — sauf à écrire `{{clé}}` au clavier, que la règle de

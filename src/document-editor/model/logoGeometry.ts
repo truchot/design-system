@@ -1,5 +1,5 @@
 /**
- * Le logo de l'organisme en tête d'un document, en points PDF : le PDF et
+ * Le logo de l'émetteur en tête d'un document, en points PDF : le PDF et
  * l'éditeur (à son échelle) le dessinent à la même taille.
  *
  * Le logo tient dans {@link LOGO_BOX}, proportions conservées. Un logo en
