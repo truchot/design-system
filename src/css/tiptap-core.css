@@ -1,0 +1,99 @@
+/**
+ * ProseMirror/Tiptap base editor styles (a CSP incident).
+ *
+ * By default `@tiptap/core`'s `Editor` calls `injectCSS()`, which injects this
+ * exact stylesheet at runtime through `createStyleTag()`. That helper only
+ * sets a nonce when the `injectNonce` option is supplied — which the app never
+ * did — so the element reached the DOM with no nonce at all and production's
+ * `style-src-elem` directive blocked it outright.
+ *
+ * Supplying `injectNonce` would work (a nonce set before insertion is honored,
+ * whether via `setAttribute` or the `.nonce` property — measured). It is not
+ * used here because it re-couples correct rendering to the nonce being
+ * reachable at editor-construction time, whereas a statically imported
+ * stylesheet is immune by construction: Next's build-time CSS pipeline emits
+ * it as a regular stylesheet and nonces it itself. Tiptap ships no importable
+ * `.css` asset for these styles (`@tiptap/core`/`@tiptap/pm` export no
+ * stylesheet — verified against 3.20.0's package exports), hence this copy.
+ *
+ * Fix: disable Tiptap's own injection (`injectCSS: false` in DocumentEditor.tsx)
+ * and statically import this file instead, so Next.js's build-time CSS
+ * pipeline emits it as a regular stylesheet — which Next.js nonces
+ * automatically, the same way it nonces every other build-time CSS chunk.
+ *
+ * Content copied verbatim from `@tiptap/core`'s internal `src/style.ts`
+ * (3.20.0) — cursor/selection/gap-cursor base styles, no project-specific
+ * rules. If Tiptap changes this default in a future version, re-sync it here.
+ */
+
+.ProseMirror {
+  position: relative;
+}
+
+.ProseMirror {
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  white-space: break-spaces;
+  -webkit-font-variant-ligatures: none;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0; /* the above doesn't seem to work in Edge */
+}
+
+.ProseMirror [contenteditable="false"] {
+  white-space: normal;
+}
+
+.ProseMirror [contenteditable="false"] [contenteditable="true"] {
+  white-space: pre-wrap;
+}
+
+.ProseMirror pre {
+  white-space: pre-wrap;
+}
+
+img.ProseMirror-separator {
+  display: inline !important;
+  border: none !important;
+  margin: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.ProseMirror-gapcursor {
+  display: none;
+  pointer-events: none;
+  position: absolute;
+  margin: 0;
+}
+
+.ProseMirror-gapcursor:after {
+  content: "";
+  display: block;
+  position: absolute;
+  top: -2px;
+  width: 20px;
+  border-top: 1px solid black;
+  animation: ProseMirror-cursor-blink 1.1s steps(2, start) infinite;
+}
+
+@keyframes ProseMirror-cursor-blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+.ProseMirror-hideselection *::selection {
+  background: transparent;
+}
+
+.ProseMirror-hideselection *::-moz-selection {
+  background: transparent;
+}
+
+.ProseMirror-hideselection * {
+  caret-color: transparent;
+}
+
+.ProseMirror-focused .ProseMirror-gapcursor {
+  display: block;
+}

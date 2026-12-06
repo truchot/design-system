@@ -1,0 +1,136 @@
+/**
+ * `scroll-fade` — dégradé aux bords d'un conteneur défilant.
+ *
+ * Implémentation **locale**, écrite d'après l'utilitaire documenté par shadcn
+ * (https://ui.shadcn.com/docs/utils/scroll-fade) : le dépôt ne consomme pas le
+ * registre shadcn, l'utilitaire est donc déclaré ici en Tailwind v4.
+ *
+ * Le principe est celui de la documentation : un `mask-image` animé par une
+ * **animation pilotée par le défilement** (`animation-timeline: scroll(self)`),
+ * donc sans une ligne de JavaScript — aucun écouteur de défilement, rien à
+ * nettoyer au démontage.
+ *
+ * Le dégradé n'apparaît qu'**du côté où il reste du contenu** : en haut de la
+ * liste, seul le bas s'estompe ; au milieu, les deux ; en bas, seul le haut.
+ * C'est ce qui en fait une indication et non une décoration.
+ *
+ * **Repli** : les navigateurs sans `animation-timeline` ignorent l'animation et
+ * gardent le masque statique posé par l'utilitaire — les deux bords sont alors
+ * estompés en permanence. C'est la dégradation décrite par la documentation.
+ */
+
+@keyframes ds-scroll-fade-y {
+  /* En haut : rien à révéler au-dessus, le bord supérieur reste net. */
+  0% {
+    mask-image: linear-gradient(
+      to bottom,
+      black 0,
+      black calc(100% - var(--scroll-fade-size)),
+      transparent 100%
+    );
+  }
+
+  /* Dès qu'on a quitté le bord, les deux côtés s'estompent. */
+  0.01%,
+  99.99% {
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      black var(--scroll-fade-size),
+      black calc(100% - var(--scroll-fade-size)),
+      transparent 100%
+    );
+  }
+
+  /* En bas : plus rien à révéler en dessous. */
+  100% {
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      black var(--scroll-fade-size),
+      black 100%
+    );
+  }
+}
+
+@keyframes ds-scroll-fade-x {
+  0% {
+    mask-image: linear-gradient(
+      to right,
+      black 0,
+      black calc(100% - var(--scroll-fade-size)),
+      transparent 100%
+    );
+  }
+
+  0.01%,
+  99.99% {
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      black var(--scroll-fade-size),
+      black calc(100% - var(--scroll-fade-size)),
+      transparent 100%
+    );
+  }
+
+  100% {
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      black var(--scroll-fade-size),
+      black 100%
+    );
+  }
+}
+
+@utility scroll-fade-y {
+  --scroll-fade-size: 1.5rem;
+  overflow-y: auto;
+
+  /* Masque statique : c'est aussi le repli des navigateurs sans timeline. */
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    black var(--scroll-fade-size),
+    black calc(100% - var(--scroll-fade-size)),
+    transparent 100%
+  );
+
+  animation: ds-scroll-fade-y both;
+  animation-timeline: scroll(self y);
+}
+
+@utility scroll-fade-x {
+  --scroll-fade-size: 1.5rem;
+  overflow-x: auto;
+
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    black var(--scroll-fade-size),
+    black calc(100% - var(--scroll-fade-size)),
+    transparent 100%
+  );
+
+  animation: ds-scroll-fade-x both;
+  animation-timeline: scroll(self x);
+}
+
+/** Taille du dégradé, sur l'échelle d'espacement de Tailwind. */
+@utility scroll-fade-* {
+  --scroll-fade-size: --value(--spacing- *, [length]);
+}
+
+/** Retire le dégradé sans retirer le défilement. */
+@utility scroll-fade-none {
+  mask-image: none;
+  animation: none;
+}
+
+/**
+ * Le masque CSS coupe ce qui dépasse du conteneur. Une ombre, un anneau de focus
+ * ou une infobulle qui sortiraient du cadre seraient donc rognés : ces
+ * utilitaires vont sur le conteneur défilant lui-même, jamais sur un parent qui
+ * porte de tels effets.
+ */

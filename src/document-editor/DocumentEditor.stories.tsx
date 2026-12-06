@@ -1,0 +1,123 @@
+import * as React from 'react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+
+import { DocumentEditor } from './DocumentEditor';
+import { trainingFormulaCatalog, trainingVariables } from './__fixtures__/trainingCatalog';
+import type { EditorCalculation, EditorCalculations } from './formula/editorCalculations';
+import { normalizeCalculationName } from './formula/engine/calculationName';
+import type { TiptapDocument, TiptapNode } from './model/TemplateContent';
+
+/**
+ * L'éditeur de modèles de documents : des pages A4 qui se paginent seules, un
+ * pied de page répété, un bloc logo, des blocs signature, des variables en
+ * pastilles et des formules calculées.
+ *
+ * Tout ce qui est métier vient de l'application, par les props : les
+ * variables, le catalogue des données chiffrées et leurs valeurs d'exemple,
+ * l'enregistrement des formules, le logo. Ces stories prennent un dossier de
+ * formation pour exemple et gardent les formules en mémoire.
+ */
+const meta = {
+  title: 'Éditeurs/Éditeur de documents',
+  component: DocumentEditor,
+  parameters: { layout: 'fullscreen' },
+} satisfies Meta<typeof DocumentEditor>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+function paragraph(...content: TiptapNode[]): TiptapNode {
+  return { type: 'paragraph', content };
+}
+
+function text(value: string, bold = false): TiptapNode {
+  return bold ? { type: 'text', text: value, marks: [{ type: 'bold' }] } : { type: 'text', text: value };
+}
+
+const CONTRACT: TiptapDocument = {
+  type: 'doc',
+  content: [
+    {
+      type: 'page',
+      content: [
+        { type: 'organizationLogo' },
+        { type: 'heading', attrs: { level: 1 }, content: [text('Convention de formation professionnelle')] },
+        paragraph(text('Entre l’organisme '), text('{{org_name}}'), text(', SIRET '), text('{{org_siret}}'), text(', et le client signataire.')),
+        { type: 'heading', attrs: { level: 2 }, content: [text('Article 1 — Objet')] },
+        paragraph(text('La présente convention porte sur la formation '), text('{{training_title}}', true), text('.')),
+        { type: 'heading', attrs: { level: 2 }, content: [text('Article 2 — Durée')] },
+        paragraph(text('La formation dure {{training_hours}} heures, réparties sur {{training_days_count}} journées.')),
+        { type: 'heading', attrs: { level: 2 }, content: [text('Article 3 — Prix')] },
+        paragraph(text('Le coût de la formation s’élève à {{training_cost}} € HT, dont un acompte de {{advance_payment}} €.')),
+        paragraph(text('Fait le {{signature_date}}.')),
+        { type: 'pageFooter', content: [paragraph(text('{{org_name}} — Organisme de formation enregistré'))] },
+      ],
+    },
+  ],
+};
+
+/** Ce que fait une application : elle garde les formules et les range dans le menu « Variables ». */
+function useInMemoryCalculations(): EditorCalculations {
+  const [saved, setSaved] = React.useState<EditorCalculation[]>([
+    { id: 'calc-1', key: 'calc_jours_stagiaire', name: 'Jours stagiaire', source: '{{training_days_count}} × {{training_attendees_count}}' },
+  ]);
+  return {
+    saved,
+    catalog: trainingFormulaCatalog,
+    save: async ({ name, source }) => {
+      const calculation = { id: `calc-${saved.length + 1}`, key: `calc_${normalizeCalculationName(name).replace(/\s+/g, '_')}`, name, source };
+      setSaved((current) => [...current, calculation]);
+      return { ok: true, calculation };
+    },
+    update: async ({ calculationId, name, source }) => {
+      const current = saved.find((calculation) => calculation.id === calculationId);
+      if (!current) return { ok: false, message: 'Formule introuvable.' };
+      const calculation = { ...current, ...(name ? { name } : {}), ...(source ? { source } : {}) };
+      setSaved((all) => all.map((each) => (each.id === calculationId ? calculation : each)));
+      return { ok: true, calculation };
+    },
+  };
+}
+
+function Playground({ content, withLogo }: { content: TiptapDocument | null; withLogo: boolean }) {
+  const calculations = useInMemoryCalculations();
+  const variables = [
+    ...trainingVariables,
+    ...calculations.saved.map((calculation) => ({ key: calculation.key, label: calculation.name, group: 'Vos formules' })),
+  ];
+  return (
+    <div className="bg-muted/40 p-6">
+      <DocumentEditor
+        content={content}
+        onUpdate={() => undefined}
+        variables={variables}
+        calculations={calculations}
+        logoUrl={withLogo ? '/logo.svg' : null}
+        placeholder="Rédigez votre convention…"
+        className="h-[calc(100svh-3rem)]"
+      />
+    </div>
+  );
+}
+
+const args = { content: CONTRACT, onUpdate: () => undefined };
+
+/** Un modèle de convention : logo, variables en pastilles, pied de page. Tapez « = » pour une formule. */
+export const Default: Story = {
+  args,
+  render: () => <Playground content={CONTRACT} withLogo />,
+};
+
+/** Sans logo fourni, le bloc logo montre un exemple à la place. */
+export const WithoutLogo: Story = {
+  name: 'Sans logo',
+  args,
+  render: () => <Playground content={CONTRACT} withLogo={false} />,
+};
+
+/** Un document vide : une page et son indication. */
+export const Empty: Story = {
+  name: 'Document vide',
+  args: { content: null, onUpdate: () => undefined },
+  render: () => <Playground content={null} withLogo />,
+};

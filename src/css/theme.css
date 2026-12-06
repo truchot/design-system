@@ -1,0 +1,75 @@
+/*
+ * Tailwind v4 theme mapping for the design system.
+ *
+ * Maps the semantic tokens defined in tokens.css onto Tailwind color / radius
+ * utilities (bg-*, text-*, border-*, rounded-*). Imported by BOTH the app
+ * (apps/web globals.css) and Storybook (.storybook/preview.css) so the two
+ * share a single source of truth and Storybook never reaches into the app.
+ *
+ * Must be imported after `@import "tailwindcss"`.
+ */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  /* The app sets --font-family-brand (e.g. via next/font); otherwise the
+     system sans-serif is used. */
+  --font-sans: var(--font-family-brand, ui-sans-serif, system-ui, sans-serif);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  /* No serif in the identity: drop Tailwind's default so `font-serif`
+     is never generated. */
+  --font-serif: initial;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-toolbar-border: var(--toolbar-border);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-success-dark: var(--success-dark);
+  --color-warning-dark: var(--warning-dark);
+  --color-info-dark: var(--info-dark);
+  --color-brand-dark: var(--brand-dark);
+  --color-destructive-dark: var(--destructive-dark);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-muted-hover: var(--muted-hover);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  /* Paliers d'arrondi en valeurs littérales : postcss-smooth-corners ne sait
+     agrandir un rayon pour les coins squircle que s'il connaît sa valeur
+     (voir css/smooth-corners.cjs). */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.875rem;
+  /* Mouvement : `ease-fluid` (tokens.css). */
+  --ease-fluid: var(--motion-ease-fluid);
+}

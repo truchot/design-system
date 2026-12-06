@@ -1,0 +1,49 @@
+/*
+ * Feuille globale du design system : la seule entrée CSS d'une application
+ * (`@import "@truchot/design-system/styles.css"`) et de Storybook, pour que
+ * Storybook affiche les composants exactement comme l'application.
+ *
+ * À compiler par Tailwind 4 (`@tailwindcss/postcss` ou `@tailwindcss/vite`),
+ * suivi, au choix, de `smooth-corners.cjs` (coins squircle).
+ */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./tokens.css";
+@import "./theme.css";
+@import "./animations.css";
+@import "./components.css";
+@import "./scroll-fade.css";
+@import "./tiptap-core.css";
+
+/* Tailwind v4 ne détecte seul que les sources de l'application : les
+   composants du design system sont déclarés ici, relativement à cette feuille
+   (src/ dans le dépôt, dist/ une fois publié), pour que leurs classes
+   utilitaires soient générées chez le consommateur comme dans Storybook. */
+@source "../";
+
+/* La police de l'interface : celle de l'application si elle pose
+   `--font-family-brand`, sinon celle du système. */
+:root {
+  --default-font-family: var(--font-family-brand, ui-sans-serif, system-ui, sans-serif);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  /* Texte lissé en niveaux de gris, comme dans l'application : sans lui,
+     macOS affiche Rebond Grotesque nettement plus gras. */
+  body {
+    @apply antialiased;
+  }
+
+  /* Un fieldset prend par défaut la largeur minimale de son contenu
+     (min-inline-size: min-content) : un texte long qui ne se replie pas,
+     comme un intitulé tronqué, l'élargit alors au-delà de son conteneur et
+     fait déborder toute une fenêtre. Il suit la largeur disponible, comme
+     un div. */
+  fieldset {
+    min-inline-size: 0;
+  }
+}

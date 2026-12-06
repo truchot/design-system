@@ -1,0 +1,48 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# Truchot Design System
+
+`@truchot/design-system` rassemble l’interface commune d’Owlic, du LMS et des applications à venir :
+des primitives (Radix + Tailwind 4), des composants d’affichage et de navigation, une iconographie
+(Phosphor) et deux éditeurs riches construits sur TipTap.
+
+## Installer
+
+```bash
+npm install @truchot/design-system
+```
+
+Dans la feuille Tailwind de l’application :
+
+```css
+@import "@truchot/design-system/styles.css";
+
+:root {
+  /* La police de marque est celle de l'application, qui la charge. */
+  --font-family-brand: "Ma Police", ui-sans-serif, system-ui, sans-serif;
+}
+```
+
+Les coins « squircle » passent par le plugin PostCSS `postcss-smooth-corners`, à déclarer après
+`@tailwindcss/postcss`.
+
+## Points d’entrée
+
+- `@truchot/design-system` : primitives, overlays, navigation, données, mise en page, tokens.
+- `@truchot/design-system/icons` : la façade d’icônes (Phosphor).
+- `@truchot/design-system/email-editor` : l’éditeur d’e-mails, qui écrit dans le gabarit d’envoi.
+- `@truchot/design-system/email-editor/content` : le modèle du contenu d’un e-mail, sans React.
+- `@truchot/design-system/document-editor` : l’éditeur de modèles de documents et son moteur de formules.
+
+## Ce que fournit l’application
+
+Les éditeurs ne connaissent aucun métier. L’application leur donne, par les props :
+
+- **Éditeur d’e-mails** : l’adresse de son gabarit d’envoi (`previewUrl`), ses variables, l’envoi des images,
+  et son thème (`classPrefix`, couleurs d’accent et du bouton) quand ses classes ne sont pas `email-*`.
+- **Éditeur de documents** : ses variables, son catalogue de données chiffrées et leurs valeurs d’exemple,
+  l’enregistrement des formules (`calculations.save` / `update`), son logo.
+
+Le reste (actions serveur, base de données, rendu PDF ou envoi des e-mails) reste dans l’application.

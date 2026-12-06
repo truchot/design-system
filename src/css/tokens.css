@@ -1,0 +1,184 @@
+/*
+ * Truchot Design System - Design Tokens
+ * Source of truth for all color, spacing, and theme variables.
+ */
+
+:root {
+  --color-purple-100: oklch(0.9477 0.0361 314.64);
+  --color-purple-200: oklch(0.8968 0.0723 315.82);
+  --color-purple-300: oklch(0.8466 0.1095 315.15);
+  --color-purple-400: oklch(0.7987 0.1459 315.41);
+  --color-purple-500: oklch(0.7526 0.1819 314.78);
+  --color-purple-600: oklch(0.6622 0.1776 314.4);
+  --color-purple-700: oklch(0.5703 0.1703 314.09);
+  --color-purple-800: oklch(0.4765 0.1651 313.86);
+  --color-purple-900: oklch(0.4283 0.1606 313.04);
+  --color-purple-950: oklch(0.34 0.14 312.5);
+
+  --color-red-100: oklch(0.9241 0.039 13.97);
+  --color-red-200: oklch(0.8167 0.0739 14.59);
+  --color-red-300: oklch(0.7666 0.0925 16.05);
+  --color-red-400: oklch(0.6163 0.1509 19.59);
+  --color-red-500: oklch(0.5359 0.1831 23.72);
+  --color-red-600: oklch(0.4786 0.1947 28.01);
+  --color-red-700: oklch(0.3305 0.1337 26.84);
+  --color-red-800: oklch(0.2516 0.1007 26.35);
+  --color-red-900: oklch(0.2088 0.0824 25.68);
+  --color-red-950: oklch(0.1616 0.0652 23.14);
+
+  --color-green-100: oklch(0.9673 0.0124 164.8);
+  --color-green-200: oklch(0.9323 0.0241 163.12);
+  --color-green-300: oklch(0.8646 0.0485 162.28);
+  --color-green-400: oklch(0.7978 0.072 162.07);
+  --color-green-500: oklch(0.7316 0.0955 160.41);
+  --color-green-600: oklch(0.6674 0.1169 158.33);
+  --color-green-700: oklch(0.5676 0.0975 158.6);
+  --color-green-800: oklch(0.4632 0.0772 159.04);
+  --color-green-900: oklch(0.3522 0.0563 158.61);
+  --color-green-950: oklch(0.2939 0.0442 158.63);
+
+}
+
+/*
+ * Mouvement — survol fluide (fond partagé qui glisse d'une entrée à l'autre).
+ * Ressort rapide et à peine rebondi (≈1 % de dépassement), échantillonné en
+ * linear() pour rester une transition CSS sur le compositeur, sans JS par frame.
+ */
+:root {
+  --motion-duration-fluid: 320ms;
+  --motion-ease-fluid: linear(0, 0.087, 0.268, 0.464, 0.636, 0.771, 0.869, 0.933, 0.973, 0.996, 1.007, 1.011, 1.011, 1.009, 1.007, 1.005, 1.003, 1.002, 1.001, 1);
+  --motion-duration-fade: 150ms;
+  /* Tassement d'un élément pressé (:active) : bouton, entrée de la barre
+     latérale, lien de source. */
+  --motion-scale-press: 0.97;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(0.9695 0.0067 97.35);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  /* Survol d'un fond --muted (lien de source…) : un gris à peine plus soutenu. */
+  --muted-hover: oklch(0.93 0 0);
+  /* Texte secondaire : 5,27:1 sur --background et --muted, 5,75:1 sur --card,
+     encore au-dessus de 4,5:1 sur un bg-black/5 posé sur le fond crème.
+     L'ancienne valeur (0.556, celle de shadcn) tombait à 4,33:1 sur le fond
+     crème, sous le seuil AA de 4,5:1. */
+  --muted-foreground: oklch(0.51 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: var(--color-red-600);
+  --destructive-foreground: oklch(0.985 0 0);
+  --success: var(--color-green-600);
+  --success-foreground: oklch(0.985 0 0);
+  --warning: oklch(0.666 0.179 58.318);
+  --warning-foreground: oklch(0.985 0 0);
+  --info: oklch(0.546 0.245 262.881);
+  --info-foreground: oklch(0.985 0 0);
+  --brand: var(--color-purple-600);
+  --brand-foreground: oklch(0.985 0 0);
+  /* `-dark` = texte posé sur la teinte de son ton (`bg-<ton>/8`, `/10`), comme
+     dans StatusPill et Callout. Chacun doit y tenir 4,5:1 (WCAG AA), sur
+     `--background` comme sur du blanc : green-700, purple-700 et l'ancien
+     orange plafonnaient entre 3,6 et 4,2:1. */
+  --success-dark: var(--color-green-800);
+  --warning-dark: oklch(0.5 0.15 48.998);
+  --info-dark: oklch(0.488 0.217 264.376);
+  --brand-dark: var(--color-purple-800);
+  --destructive-dark: var(--color-red-700);
+  --border: oklch(0.922 0 0);
+  /* Contour et séparateurs des barres d'outils flottantes et de leurs menus :
+     plus marqués que --border pour détacher la barre du document, sans le noir
+     du texte. */
+  --toolbar-border: oklch(0.708 0 0);
+  --input: oklch(1 0 0);
+  --ring: var(--color-purple-600);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.3598 0.0473 207.97);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0.0351 207.52);
+  --sidebar-accent-foreground: oklch(1 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+  /* StarRating gradient stops — interpolated per-star via color-mix(). */
+  --star-rose: oklch(0.7 0.1908 350.55);
+  --star-mauve: oklch(0.6268 0.2325 303.9);
+  --star-lavande: oklch(0.8148 0.1109 300.7);
+  --star-mint: oklch(0.7729 0.1535 163.22);
+  --star-sky: oklch(0.7451 0.1441 232.66);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.9318 0.0107 106.6);
+  --muted-hover: oklch(0.89 0.0107 106.6);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --success: var(--color-green-400);
+  --warning: oklch(0.828 0.189 84.429);
+  --info: oklch(0.707 0.165 254.624);
+  --brand: var(--color-purple-400);
+  --success-dark: var(--color-green-300);
+  --warning-dark: oklch(0.85 0.16 80);
+  --info-dark: oklch(0.75 0.14 254);
+  --brand-dark: var(--color-purple-300);
+  --destructive-dark: var(--color-red-300);
+  --border: oklch(1 0 0 / 10%);
+  --toolbar-border: oklch(0.556 0 0);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+/**
+ * Avancement du tiroir mobile (0 fermé → 1 ouvert), écrit à chaque frame par
+ * useSidebarSwipe.
+ *
+ * Déclarée via @property pour être typée : sans cela le navigateur traite la
+ * variable comme une chaîne, et chaque écriture invalide le style de tout le
+ * sous-arbre du conteneur — un recalcul complet 60 fois par seconde pendant le
+ * geste. Typée en <number>, elle est interpolable et reste sur le compositeur.
+ */
+@property --sidebar-progress {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}

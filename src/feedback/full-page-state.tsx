@@ -1,0 +1,65 @@
+import * as React from "react"
+import { DottedGridPattern } from "../decorative/dotted-grid-pattern"
+import { cn } from "../utils"
+import { EmptyState, type EmptyStateProps } from "./empty-state"
+
+export interface FullPageStateProps extends Omit<EmptyStateProps, "className"> {
+  /** Titre de l'en-tête bordée. Omis, la page n'a pas d'en-tête. */
+  header?: React.ReactNode
+  /** Classes du conteneur pleine page — `min-h-screen` pour une page publique. */
+  className?: string
+}
+
+/**
+ * FullPageState — Organisme : l'habillage pleine page d'un `EmptyState`.
+ *
+ * Reprend la composition déjà employée par les états vides et les messages
+ * d'erreur de l'application, en trois couches :
+ * - `DottedGridPattern` en fond absolu sur toute la hauteur
+ * - un disque blanc centré qui détoure la grille derrière le contenu
+ * - l'`EmptyState` (illustration + titre + description + action) au-dessus
+ *
+ * Le disque et la grille sont en couleurs fixes, comme partout ailleurs où ce
+ * motif est employé : il est pensé pour le thème clair.
+ *
+ * @example Page publique
+ * ```tsx
+ * <FullPageState
+ *   className="min-h-screen"
+ *   illustration={<Illustration />}
+ *   title="Inscription confirmée"
+ *   description="Vous recevrez désormais la newsletter d'Acme."
+ * />
+ * ```
+ */
+export function FullPageState({ header, className, action, ...state }: FullPageStateProps) {
+  // Le bouton est davantage détaché du texte que les autres intervalles : 32 px,
+  // au lieu des 16 px du `gap-4` uniforme d'`EmptyState`.
+  const detachedAction = action ? <div className="mt-4">{action}</div> : undefined;
+
+  return (
+    <div data-slot="full-page-state" className={cn("@container/main flex flex-1 flex-col gap-0 relative text-foreground", className)}>
+      <div className="z-0 absolute bottom-0 w-full h-full">
+        <DottedGridPattern />
+      </div>
+
+      {header && (
+        <header className="relative z-10 bg-background flex items-center justify-between border-b px-4 lg:px-6">
+          <h1 className="text-2xl font-medium py-4 lg:py-6 flex items-center">{header}</h1>
+        </header>
+      )}
+
+      <main className="relative flex-1 h-full flex flex-col items-center justify-center gap-4 py-4 md:gap-6 md:py-6 px-4 lg:px-6">
+        <span
+          aria-hidden="true"
+          data-slot="full-page-state-disc"
+          className="z-0 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white rounded-full aspect-square w-full max-w-[80%] h-auto lg:w-auto lg:max-w-none lg:h-full lg:max-h-[80%]"
+        />
+
+        <div className="relative z-1">
+          <EmptyState {...state} action={detachedAction} />
+        </div>
+      </main>
+    </div>
+  )
+}

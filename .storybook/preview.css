@@ -1,0 +1,2 @@
+/* Storybook charge la feuille globale du design system, comme une application. */
+@import "../src/css/globals.css";
