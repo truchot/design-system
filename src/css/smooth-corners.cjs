@@ -1,60 +1,133 @@
 /**
- * Coins « squircle » (lissés) du design system.
+ * Coins du design system : la valeur du rayon et le style du coin.
  *
- * Plugin PostCSS partagé par l'application (apps/web/postcss.config.mjs) et
- * Storybook (.storybook/main.ts), pour que les deux rendent les mêmes coins.
- * Il enveloppe `postcss-smooth-corners` avec les options du design system :
+ * Plugin PostCSS partagé par l'application (après `@tailwindcss/postcss`) et
+ * Storybook (postcss.config.mjs). Il sépare deux choses :
  *
- * - `auto` : chaque `border-radius` reçoit `corner-shape: squircle`, sauf les
- *   cercles, les pilules (`rounded-full`) et les rayons de moins de 5 px.
- * - formes rondes : un rayon « infini » (avatars, badges, pastilles en
- *   `rounded-full`) reçoit `corner-shape: round` avant que le plugin ne passe.
- *   `postcss-smooth-corners` ne reconnaît une pilule qu'à un rayon en % ou à
- *   une largeur connue : il prenait le `3.40282e38px` que Tailwind écrit en
- *   production pour `calc(infinity * 1px)` pour un rayon ordinaire et en
- *   faisait un squircle (un avatar en icône iOS).
- * - `props` : les variables `--radius-*` émises par Tailwind sont agrandies
- *   aussi. À rayon égal, un squircle paraît plus petit qu'un arrondi : le
- *   plugin multiplie le rayon par 1,715 sous `@supports (corner-shape: squircle)`.
+ * - **la valeur du rayon** : les paliers `--radius-*` de `theme.css`, ou un
+ *   rayon écrit en clair. Le plugin ne la modifie jamais.
+ * - **le style du coin** : `--corner-shape` (`round`, l'arrondi classique, ou
+ *   `squircle`, le coin lissé) et `--corner-scale`, posés dans `tokens.css` et
+ *   choisis par `data-corner-style` sur n'importe quel ancêtre.
  *
- * Les navigateurs sans `corner-shape` (Firefox, Safari à ce jour) ignorent la
- * propriété et le bloc `@supports` : ils gardent l'arrondi classique, au rayon
- * d'origine.
+ * Pour cela, chaque `border-radius` reçoit `corner-shape: var(--corner-shape)`
+ * et chacun de ses rayons est multiplié par `var(--corner-scale)` : à rayon
+ * égal, un squircle paraît plus petit qu'un arrondi, le style squircle agrandit
+ * donc le rayon de 1,715. Le style se résout là où le coin est dessiné : un
+ * bloc en `data-corner-style="round"` a des coins arrondis dans une page en
+ * squircle.
  *
- * Le plugin n'agrandit que des valeurs littérales : les paliers `--radius-*`
- * de `theme.css` sont donc écrits en dur, sans `calc(var(…))`.
+ * Restent à l'écart, toujours arrondis et jamais agrandis :
+ * - les cercles et les pilules : rayon de 50 % et plus, rayon « infini »
+ *   (`rounded-full` : `calc(infinity * 1px)`, que Tailwind réécrit en
+ *   `3.40282e38px` en production), ou rayon qui dépasse la moitié de la
+ *   hauteur ou de la largeur écrites dans la même règle ;
+ * - les rayons de moins de 5 px, où le style ne se voit pas.
+ *
+ * Une règle qui écrit son propre `corner-shape` n'est pas touchée.
  *
  * En CommonJS parce que Next.js charge les plugins PostCSS par `require()` et
- * n'accepte qu'un nom ou un chemin, pas une fonction : `postcss-smooth-corners`
- * n'existe qu'en module ES, dont `require()` rend l'espace de noms.
+ * n'accepte qu'un nom ou un chemin, pas une fonction.
  */
-const smoothCorners = require('postcss-smooth-corners').default;
 
+/** Agrandissement d'un squircle qui découpe la même surface qu'un arrondi. */
+const SQUIRCLE_SCALE = 1.715;
 /** Au-delà de ce rayon (en px), aucun coin n'est un coin : c'est une pilule. */
 const ROUND_RADIUS_PX = 999;
-const LENGTH = /(\d*\.?\d+(?:e[+-]?\d+)?)(px|rem|em)\b/gi;
+/** En deçà de ce rayon (en px), le style du coin ne se voit pas. */
+const MIN_STYLED_RADIUS_PX = 5;
 
-function isFullyRound(value) {
-  if (/infinity/i.test(value)) return true;
-  return [...value.matchAll(LENGTH)].some(
-    ([, number, unit]) => Number(number) * (unit.toLowerCase() === 'px' ? 1 : 16) >= ROUND_RADIUS_PX,
-  );
+const RADIUS_PROP = /^border(-[a-z]+)*-radius$/;
+const SIZE_PROPS = new Set(['block-size', 'height', 'inline-size', 'width']);
+const LENGTH = /^(-?\d*\.?\d+(?:e[+-]?\d+)?)(px|rem|em)?$/i;
+const STYLED_SHAPE = 'var(--corner-shape, round)';
+const SCALE = 'var(--corner-scale, 1)';
+
+/** Une longueur littérale en px, ou `undefined` si ce n'en est pas une. */
+function toPixels(term) {
+  const match = term.match(LENGTH);
+  if (!match) return undefined;
+  const number = Number(match[1]);
+  return !match[2] || match[2].toLowerCase() === 'px' ? number : number * 16;
 }
 
-/** Pose `corner-shape: round` sur les rayons infinis, avant `postcss-smooth-corners`. */
-const keepRoundShapesRound = () => ({
-  postcssPlugin: 'ds-round-shapes',
+/** Les rayons d'une valeur, découpés aux espaces hors des parenthèses (`/` compris). */
+function termsOf(value) {
+  const terms = [];
+  let depth = 0;
+  let current = '';
+  for (const char of value) {
+    if (char === '(') depth += 1;
+    if (char === ')') depth -= 1;
+    if (/\s/.test(char) && depth === 0) {
+      if (current) terms.push(current);
+      current = '';
+    } else {
+      current += char;
+    }
+  }
+  if (current) terms.push(current);
+  return terms;
+}
+
+function isRound(value, sizes) {
+  if (/infinity/i.test(value)) return true;
+  const terms = termsOf(value).filter((term) => term !== '/');
+  if (terms.some((term) => /^\d*\.?\d+%$/.test(term) && parseFloat(term) >= 50)) return true;
+  const radii = terms.map(toPixels).filter((px) => px !== undefined);
+  if (radii.some((px) => px >= ROUND_RADIUS_PX)) return true;
+  if (radii.length === 0) return false;
+  const largest = Math.max(...radii);
+  return sizes.some((size) => {
+    const px = toPixels(size.trim());
+    return px !== undefined && 2 * largest * SQUIRCLE_SCALE > px;
+  });
+}
+
+function isTooSmall(value) {
+  const terms = termsOf(value).filter((term) => term !== '/');
+  return terms.length > 0 && terms.every((term) => {
+    const px = toPixels(term);
+    return px !== undefined && px < MIN_STYLED_RADIUS_PX;
+  });
+}
+
+/** Multiplie chaque rayon par l'échelle du style ; `0` et `/` restent tels quels. */
+function scaled(value) {
+  return termsOf(value)
+    .map((term) => (term === '/' || toPixels(term) === 0 ? term : `calc(${term} * ${SCALE})`))
+    .join(' ');
+}
+
+const cornerStyles = () => ({
+  postcssPlugin: 'ds-corner-styles',
   Declaration(decl) {
-    if (!/^border(-[a-z]+)*-radius$/.test(decl.prop) || !isFullyRound(decl.value)) return;
-    if (decl.parent.some((node) => node.type === 'decl' && node.prop === 'corner-shape')) return;
-    decl.cloneBefore({ prop: 'corner-shape', value: 'round' });
+    if (!RADIUS_PROP.test(decl.prop) || decl.value.includes('--corner-scale')) return;
+    const siblings = decl.parent.nodes.filter((node) => node.type === 'decl');
+    const shape = siblings.find((node) => node.prop === 'corner-shape');
+
+    // Un second rayon de la même règle (`rounded-t-md`) : le style est déjà posé.
+    if (shape && shape.value === STYLED_SHAPE) {
+      if (!isTooSmall(decl.value)) decl.value = scaled(decl.value);
+      return;
+    }
+    if (shape) return;
+
+    if (/^(inherit|initial|unset|revert(-layer)?)$/.test(decl.value)) {
+      decl.cloneBefore({ prop: 'corner-shape', value: decl.value });
+      return;
+    }
+    const sizes = siblings.filter((node) => SIZE_PROPS.has(node.prop)).map((node) => node.value);
+    if (isRound(decl.value, sizes)) {
+      decl.cloneBefore({ prop: 'corner-shape', value: 'round' });
+      return;
+    }
+    if (isTooSmall(decl.value)) return;
+
+    decl.cloneBefore({ prop: 'corner-shape', value: STYLED_SHAPE });
+    decl.value = scaled(decl.value);
   },
 });
+cornerStyles.postcss = true;
 
-const dsSmoothCorners = (options = {}) => ({
-  postcssPlugin: 'ds-smooth-corners',
-  plugins: [keepRoundShapesRound(), smoothCorners({ auto: true, props: /^--radius/, ...options })],
-});
-dsSmoothCorners.postcss = true;
-
-module.exports = dsSmoothCorners;
+module.exports = cornerStyles;

@@ -7,8 +7,8 @@
  *   Afin de juger un composant sans avoir à lancer l'app
  *
  * Storybook charge la feuille globale publiée (`styles.css`), celle qu'une
- * application importe : impossible qu'ils divergent. Les
- * coins squircle ne se posent que sur des règles CSS : une story qui écrit son
+ * application importe : impossible qu'ils divergent. Le
+ * style des coins ne se pose que sur des règles CSS : une story qui écrit son
  * rayon en `style` inline garde un arrondi classique, que l'app n'a nulle part.
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -61,12 +61,12 @@ describe('Feature: Un Storybook fidèle à l\'application', () => {
   });
 
   describe('Scenario: la feuille globale porte le rendu de base de l\'application', () => {
-    it('Given la feuille globale compilée comme dans l\'app, Then le texte est lissé dans la police de marque et les coins sont des squircles', async () => {
+    it('Given la feuille globale compilée comme dans l\'app, Then le texte est lissé dans la police de marque et les coins suivent le style du thème', async () => {
       const css = await compile(SHARED_ENTRY);
 
       expect(css).toMatch(/-webkit-font-smoothing:\s*antialiased/);
       expect(css).toMatch(/--default-font-family:\s*var\(--font-family-brand/);
-      expect(css).toMatch(/\.rounded-md\s*\{[^}]*corner-shape:\s*squircle/);
+      expect(css).toMatch(/\.rounded-md\s*\{[^}]*corner-shape:\s*var\(--corner-shape/);
     }, 60_000);
   });
 

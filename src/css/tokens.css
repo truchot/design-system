@@ -182,3 +182,37 @@
   inherits: true;
   initial-value: 0;
 }
+
+/**
+ * Style des coins, distinct de leur valeur (les paliers `--radius-*` de
+ * theme.css). `smooth-corners.cjs` fait lire ces deux variables à chaque
+ * `border-radius` :
+ *
+ * - `--corner-shape` : `squircle` (coin lissé, par défaut) ou `round`
+ *   (arrondi classique) ;
+ * - `--corner-scale` : l'agrandissement du rayon qui va avec. À rayon égal,
+ *   un squircle paraît plus petit qu'un arrondi : il est agrandi de 1,715.
+ *
+ * `data-corner-style="round"` ou `"squircle"` sur n'importe quel élément
+ * choisit le style de tout ce qu'il contient. Un navigateur sans
+ * `corner-shape` (Firefox, Safari à ce jour) garde l'arrondi classique, au
+ * rayon d'origine.
+ */
+:root,
+[data-corner-style="squircle"] {
+  --corner-shape: round;
+  --corner-scale: 1;
+}
+
+@supports (corner-shape: squircle) {
+  :root,
+  [data-corner-style="squircle"] {
+    --corner-shape: squircle;
+    --corner-scale: 1.715;
+  }
+}
+
+[data-corner-style="round"] {
+  --corner-shape: round;
+  --corner-scale: 1;
+}

@@ -20,30 +20,40 @@ const ROUNDED: Record<string, string> = {
   '4xl': 'rounded-4xl',
 };
 
+/** Les mêmes paliers dans chacun des deux styles de coin. */
+const CORNER_STYLES = [
+  { style: 'squircle', title: 'Style squircle (par défaut) : data-corner-style="squircle"' },
+  { style: 'round', title: 'Style arrondi : data-corner-style="round"' },
+] as const;
+
 function RadiiPage() {
   return (
     <TokenPage
       title="Rayons"
       intro={
         <p>
-          Arrondis des angles (<code>rounded-*</code>). Le design system fixe les paliers <code>sm</code> à <code>xl</code> ; les
-          autres restent ceux de Tailwind. Les coins sont des squircles (<code>corner-shape: squircle</code>, voir{' '}
-          <code>css/smooth-corners.cjs</code>) là où le navigateur les connaît, des arrondis classiques ailleurs.
+          Un coin a deux réglages distincts. Sa <strong>valeur</strong> : les paliers <code>rounded-*</code>, dont le design
+          system fixe <code>sm</code> à <code>xl</code> (les autres restent ceux de Tailwind). Son <strong>style</strong> :{' '}
+          <code>squircle</code>, le coin lissé, par défaut, ou <code>round</code>, l&apos;arrondi classique, choisi par{' '}
+          <code>data-corner-style</code> sur n&apos;importe quel élément. Un navigateur sans <code>corner-shape</code> garde
+          l&apos;arrondi classique.
         </p>
       }
     >
-      <TokenSection title="Paliers">
-        <div className="flex flex-wrap gap-6">
-          {radii.map((token) => (
-            <div key={token.name} className="flex w-32 flex-col gap-2">
-              <div className={`size-24 border border-brand/40 bg-brand/15 ${ROUNDED[stepOf(token, 'radius-')] ?? ''}`} />
-              <span className="text-sm font-medium">rounded-{stepOf(token, 'radius-')}</span>
-              <TokenValue value={token.value} />
-              <TokenSource token={token} />
-            </div>
-          ))}
-        </div>
-      </TokenSection>
+      {CORNER_STYLES.map(({ style, title }) => (
+        <TokenSection key={style} title={title}>
+          <div data-corner-style={style} className="flex flex-wrap gap-6">
+            {radii.map((token) => (
+              <div key={token.name} className="flex w-32 flex-col gap-2">
+                <div className={`size-24 border border-brand/40 bg-brand/15 ${ROUNDED[stepOf(token, 'radius-')] ?? ''}`} />
+                <span className="text-sm font-medium">rounded-{stepOf(token, 'radius-')}</span>
+                <TokenValue value={token.value} />
+                <TokenSource token={token} />
+              </div>
+            ))}
+          </div>
+        </TokenSection>
+      ))}
     </TokenPage>
   );
 }

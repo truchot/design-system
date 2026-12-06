@@ -113,7 +113,6 @@
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
     "input-otp": "^1.4.2",
-    "postcss-smooth-corners": "^0.2.0",
     "react-hook-form": "^7.56.4",
     "recharts": "^2.15.3",
     "sonner": "^2.0.3",
