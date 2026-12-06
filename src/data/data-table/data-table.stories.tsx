@@ -120,7 +120,7 @@ function CardRowsDemo() {
               return (
                 <div
                   key={row.id}
-                  className="grid grid-cols-4 items-center gap-4 rounded-sm border border-gray-200 bg-white p-4 transition-colors hover:bg-gray-50 cursor-pointer"
+                  className="grid grid-cols-4 items-center gap-4 rounded-sm border bg-card p-4 transition-colors hover:bg-accent/50 cursor-pointer"
                 >
                   <div className="font-medium">{dossier.nom}</div>
                   <div className="flex items-center gap-1">

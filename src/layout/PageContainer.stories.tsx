@@ -41,7 +41,7 @@ export const Default: Story = {
 
 export const WithCustomClass: Story = {
   args: {
-    className: 'bg-gray-50',
+    className: 'bg-muted',
     children: (
       <p>PageContainer with a custom background class.</p>
     ),

@@ -78,7 +78,7 @@ export const WithLucideIcon: Story = {
   args: {
     name: 'Autre outil',
     description: "Demander l'intégration d'un autre outil de signature",
-    icon: <FileSignature className="size-12 text-gray-400" />,
+    icon: <FileSignature className="size-12 text-muted-foreground" />,
     status: 'unavailable',
   },
 };
