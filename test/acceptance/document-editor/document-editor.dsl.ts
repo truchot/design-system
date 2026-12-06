@@ -20,6 +20,15 @@ export class DocumentEditorDsl {
     expect(await this.driver.logoExample()).toBe(text);
   }
 
+  async theLogoBlockIsCalled(label: string): Promise<void> {
+    expect(await this.driver.logoImageName()).toBe(label);
+    expect(await this.driver.blockTypes()).toContain(label);
+  }
+
+  async theMissingLogoSays(hint: string): Promise<void> {
+    expect(await this.driver.logoHint()).toBe(hint);
+  }
+
   async theDocumentShowsThePills(labels: string[]): Promise<void> {
     expect(await this.driver.pills()).toEqual(labels);
   }

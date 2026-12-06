@@ -38,6 +38,8 @@ interface DocumentEditorToolbarProps {
   onInsertVariable?: (key: string) => void;
   /** Ouvre la saisie d'une formule ; absent, l'outil « Formule » n'est pas proposé. */
   onOpenFormula?: () => void;
+  /** Le nom du bloc logo dans le menu des types de bloc (« Logo » par défaut). */
+  logoLabel?: string;
 }
 
 /** Nom accessible de la barre. */
@@ -139,7 +141,7 @@ function setBlockType(editor: Editor, id: string): void {
  * Dans le pied de page, le type de bloc ne change pas : il reste un
  * paragraphe, comme le rendu PDF l'attend.
  */
-export const DocumentEditorToolbar = memo(function DocumentEditorToolbar({ editor, variables, onInsertVariable, onOpenFormula }: DocumentEditorToolbarProps) {
+export const DocumentEditorToolbar = memo(function DocumentEditorToolbar({ editor, variables, onInsertVariable, onOpenFormula, logoLabel = ORGANIZATION_LOGO.label }: DocumentEditorToolbarProps) {
   const state = useEditorState<ToolbarState | null>({
     editor,
     selector: (ctx) => (ctx.editor ? deriveToolbarState(ctx.editor) : null),
@@ -150,7 +152,7 @@ export const DocumentEditorToolbar = memo(function DocumentEditorToolbar({ edito
   const { active, inFooter, isBold, isItalic } = state;
   const headings = COMMON_HEADINGS.map((level) => heading(level));
   if (active.id.startsWith('heading-') && !headings.some((choice) => choice.id === active.id)) headings.push(active);
-  const choices = [PARAGRAPH, ...headings, BULLET_LIST, ORDERED_LIST, ORGANIZATION_LOGO, PAGE_BREAK];
+  const choices = [PARAGRAPH, ...headings, BULLET_LIST, ORDERED_LIST, { ...ORGANIZATION_LOGO, label: logoLabel }, PAGE_BREAK];
 
   return (
     <BlockToolbar label={TOOLBAR_LABEL}>

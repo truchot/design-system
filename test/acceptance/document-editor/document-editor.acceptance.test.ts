@@ -27,6 +27,30 @@ describe('Éditeur de documents, tel qu’une application l’embarque — accep
     });
   });
 
+  test('AC-D7: le bloc logo porte le nom que l’application lui donne, et dit où déposer le logo', async () => {
+    await withDocumentEditor(async (app) => {
+      await app.aDocument({
+        paragraphs: ['Convention'],
+        withLogoBlock: true,
+        logoUrl: 'https://example.com/logo.png',
+        logoLabel: 'Logo de l’organisme',
+      });
+      await app.theAuthorEntersTheDocument();
+
+      await app.theLogoBlockIsCalled('Logo de l’organisme');
+    });
+    await withDocumentEditor(async (app) => {
+      await app.aDocument({
+        paragraphs: ['Convention'],
+        withLogoBlock: true,
+        logoUrl: null,
+        logoHint: 'Déposez votre logo dans Paramètres : il s’imprimera ici.',
+      });
+
+      await app.theMissingLogoSays('Déposez votre logo dans Paramètres : il s’imprimera ici.');
+    });
+  });
+
   test('AC-D3: une variable se lit par son libellé, et l’application la reçoit écrite {{clé}}', async () => {
     await withDocumentEditor(async (app) => {
       await app.aDocument({ paragraphs: ['Formation {{training_title}}'], variables: VARIABLES });

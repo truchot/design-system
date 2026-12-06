@@ -44,6 +44,8 @@ export class UiDocumentEditorDriver implements DocumentEditorDriver {
         logoUrl={setup.logoUrl}
         calculations={calculations}
         placeholder={setup.placeholder}
+        logoLabel={setup.logoLabel}
+        logoHint={setup.logoHint}
       />,
     );
     await waitFor(() => {
@@ -63,6 +65,33 @@ export class UiDocumentEditorDriver implements DocumentEditorDriver {
 
   async logoExample(): Promise<string | null> {
     return this.surface().querySelector('.organization-logo-example')?.textContent ?? null;
+  }
+
+  async logoImageName(): Promise<string | null> {
+    return this.surface().querySelector('[data-type="organization-logo"] img')?.getAttribute('alt') ?? null;
+  }
+
+  async logoHint(): Promise<string | null> {
+    return this.surface().querySelector('.organization-logo-example')?.getAttribute('title') ?? null;
+  }
+
+  async blockTypes(): Promise<string[]> {
+    // Le menu des types de bloc sert un paragraphe : l'auteur y pose le curseur.
+    const surface = this.surface();
+    if (!hasEditor(surface)) throw new Error('editor not mounted');
+    const editor = surface.editor;
+    await act(async () => {
+      let inPage: number | null = null;
+      editor.state.doc.descendants((node, position, parent) => {
+        if (inPage === null && node.type.name === 'paragraph' && parent?.type.name === 'page') inPage = position + 1;
+      });
+      editor.commands.setTextSelection(inPage ?? 1);
+    });
+    const toolbar = await screen.findByRole('toolbar', { name: 'Mise en forme du modèle' });
+    await userEvent.click(within(toolbar).getByRole('button', { name: /^Type de bloc/ }));
+    const labels = (await screen.findAllByRole('menuitem')).map((item) => (item.textContent ?? '').trim());
+    await userEvent.keyboard('{Escape}');
+    return labels;
   }
 
   async pills(): Promise<string[]> {

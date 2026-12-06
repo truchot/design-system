@@ -14,6 +14,10 @@ export interface DocumentSetup {
   /** Formulas offered, with the catalogue of numeric data they may cite. */
   formulas?: { data: { key: string; label: string; example: string }[] };
   placeholder?: string;
+  /** The application's name for the logo block. */
+  logoLabel?: string;
+  /** What the logo block says, on hover, while there is no logo. */
+  logoHint?: string;
 }
 
 export interface DocumentEditorDriver {
@@ -22,6 +26,12 @@ export interface DocumentEditorDriver {
   logoImage(): Promise<string | null>;
   /** Text of the example shown in place of a missing logo, `null` when none. */
   logoExample(): Promise<string | null>;
+  /** Alternative text of the logo image, `null` when it shows none. */
+  logoImageName(): Promise<string | null>;
+  /** What the logo example says on hover, `null` when it says nothing. */
+  logoHint(): Promise<string | null>;
+  /** Labels offered by the block type menu of the toolbar. */
+  blockTypes(): Promise<string[]>;
   /** Labels of the variable pills, in reading order. */
   pills(): Promise<string[]>;
   /** Puts the caret in the document, which shows the toolbar of the block. */

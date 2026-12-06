@@ -20,7 +20,7 @@ import { AutoPagination } from './extensions/AutoPagination';
 import { PAGE_GAP_PX, PAGE_HEIGHT_PX } from './model/PageGeometry';
 import { SignatureBlock } from './extensions/SignatureBlock';
 import { OrganizationLogo } from './extensions/OrganizationLogo';
-import { DocumentLogoContext } from './extensions/OrganizationLogoView';
+import { DEFAULT_LOGO_HINT, DEFAULT_LOGO_LABEL, DocumentLogoContext } from './extensions/OrganizationLogoView';
 import { FormulaCatalogContext } from './formula/formulaCatalog';
 import { StyledParagraph } from './extensions/ParagraphStyle';
 import { emptyPageDocument, type TiptapDocument } from './model/TemplateContent';
@@ -362,6 +362,10 @@ export interface DocumentEditorProps {
   calculations?: EditorCalculations;
   /** L'image que montre le bloc « Logo » (`null` : aucune). */
   logoUrl?: string | null;
+  /** Le nom du bloc logo : dans le menu des types de bloc et en texte alternatif (« Logo » par défaut). */
+  logoLabel?: string;
+  /** La consigne au survol du bloc logo quand il n'y a pas de logo (où le déposer, par exemple). */
+  logoHint?: string;
   /** Texte d'attente d'une page vide. */
   placeholder?: string;
   /** Texte d'attente du pied de page. */
@@ -387,6 +391,8 @@ export function DocumentEditor({
   onInsertVariable,
   calculations,
   logoUrl,
+  logoLabel = DEFAULT_LOGO_LABEL,
+  logoHint = DEFAULT_LOGO_HINT,
   placeholder = 'Commencez \u00e0 r\u00e9diger votre document...',
   footerPlaceholder = 'Pied de page \u2014 coordonn\u00e9es, mentions l\u00e9gales...',
   className = 'h-[calc(100vh-10rem)]',
@@ -394,6 +400,7 @@ export function DocumentEditor({
   const uid = useId();
   const scopeClass = `doc-editor-${uid.replace(/:/g, '')}`;
   const editorCSS = useMemo(() => generateEditorCSS(scopeClass, documentStyle), [scopeClass, documentStyle]);
+  const logo = useMemo(() => ({ url: logoUrl, label: logoLabel, hint: logoHint }), [logoUrl, logoLabel, logoHint]);
 
   // Stable ref for onUpdate to avoid Tiptap listener re-attachment on every render
   const onUpdateRef = useRef(onUpdate);
@@ -558,7 +565,7 @@ export function DocumentEditor({
         {/* The formatting toolbar floats over the block being written, in the
             same coordinates as the pages: it scrolls with them. */}
         <div ref={surfaceRef} data-document-surface className="relative">
-          <DocumentLogoContext.Provider value={logoUrl}>
+          <DocumentLogoContext.Provider value={logo}>
             <EditorContent editor={editor} />
           </DocumentLogoContext.Provider>
           {editable && blockAnchor !== null && (
@@ -568,6 +575,7 @@ export function DocumentEditor({
                 variables={variables}
                 onInsertVariable={onInsertVariable ?? handleInsertVariable}
                 onOpenFormula={calculations ? () => setComposer({ editing: null }) : undefined}
+                logoLabel={logoLabel}
               />
             </FloatingToolbar>
           )}
