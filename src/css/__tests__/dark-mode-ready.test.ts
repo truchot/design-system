@@ -87,4 +87,14 @@ describe('Feature: Des composants prêts pour le mode clair et le mode sombre', 
 
     expect(missing).toEqual([]);
   });
+
+  it('Given le thème Tailwind, Then chaque token qu\'il lit est défini', () => {
+    const theme = readFileSync(join(SRC, 'css/theme.css'), 'utf8');
+    const tokens = readFileSync(join(SRC, 'css/tokens.css'), 'utf8');
+    const defined = new Set([...`${tokens}\n${theme}`.matchAll(/(--[a-z0-9-]+)\s*:/g)].map(([, name]) => name));
+    // `--font-family-brand` est posée par l'application, avec un repli.
+    const read = [...theme.matchAll(/var\((--[a-z0-9-]+)\)/g)].map(([, name]) => name);
+
+    expect(read.filter((name) => !defined.has(name) && name !== '--font-family-brand')).toEqual([]);
+  });
 });

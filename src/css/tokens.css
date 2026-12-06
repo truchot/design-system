@@ -125,6 +125,11 @@
   --star-lavande: oklch(0.8148 0.1109 300.7);
   --star-mint: oklch(0.7729 0.1535 163.22);
   --star-sky: oklch(0.7451 0.1441 232.66);
+  /* Le voile posé sous une fenêtre, et la pastille d'une variable de modèle :
+     les mêmes dans les deux modes (la pastille annonce un gabarit toujours clair). */
+  --overlay: oklch(0 0 0);
+  --variable-pill: #e6f0ef;
+  --variable-pill-foreground: #1a444a;
 }
 
 .dark {
