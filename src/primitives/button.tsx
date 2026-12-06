@@ -18,12 +18,15 @@ import { focusRing } from "../tokens/focus"
  *    `:first-child` et `:last-child`, pour que les règles tiennent quand
  *    l'icône change de côté ou disparaît.
  *
- * Chaque taille déclare `--btn-h` (hauteur), `--btn-r` (rayon), `--btn-pi`
+ * Chaque taille déclare `--btn-h` (hauteur d'une ligne de texte), `--btn-r` (rayon), `--btn-pi`
  * (marge du texte), `--btn-pi-icon` (marge d'une icône nue) et `--btn-circle`
  * (diamètre de l'icône ronde).
  */
 const EDGES = cn(
-  "h-(--btn-h) py-0 [--btn-border:0px]",
+  // La hauteur vient du padding, calculé pour qu'une ligne de texte donne
+  // `--btn-h` : un appelant qui fixe son propre `py-*`, ou un contenu sur deux
+  // lignes, garde une hauteur à sa mesure, comme avant les tailles calculées.
+  "[--btn-py:calc((var(--btn-h)-1lh)/2)] py-(--btn-py) [--btn-border:0px]",
   // 1. Marge du texte + compensation optique.
   "[--btn-pad:calc(var(--btn-pi)+var(--btn-r)*(1-pi/4))] px-(--btn-pad)",
   // 2. Une icône nue en bout : on la ramène à sa marge resserrée.
@@ -123,7 +126,9 @@ function ButtonCircleIcon({ className, ...props }: React.ComponentProps<"span">)
       data-slot="button-circle-icon"
       aria-hidden="true"
       className={cn(
-        "inline-flex size-(--btn-circle) shrink-0 items-center justify-center rounded-full bg-current/15 [&_svg]:opacity-100",
+        // Une marge verticale négative : l'icône ronde, plus haute que la ligne
+        // de texte, ne grandit pas le bouton.
+        "inline-flex size-(--btn-circle) -my-[calc((var(--btn-circle)-1lh)/2)] shrink-0 items-center justify-center rounded-full bg-current/15 [&_svg]:opacity-100",
         className
       )}
       {...props}

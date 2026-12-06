@@ -32,13 +32,14 @@ export function UserCard({
 
   return (
     <div className={cn("flex items-center gap-3", className)}>
+      {/* Les initiales héritent de la taille du texte autour, comme avant l'Avatar unique. */}
       <Avatar
         name={user.name}
         fallback="?"
         src={avatarSrc || undefined}
         size={avatarSize}
         shape="rounded"
-        className={cn("border-0 bg-sidebar-accent font-normal text-sidebar-accent-foreground", avatarClassName)}
+        className={cn("border-0 bg-sidebar-accent font-normal text-sidebar-accent-foreground [&_[data-slot=avatar-fallback]]:text-[length:inherit]", avatarClassName)}
       />
 
       <div className={cn("flex-1 min-w-0", textClassName)}>
