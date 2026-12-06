@@ -64,7 +64,7 @@ export function ContentSheet({
     <Sheet open={isOpen} onOpenChange={onOpenChange} modal={modal}>
       <SheetContent
         className={cn(
-          "bg-white text-foreground rounded-xl h-[calc(100vh-2rem)] inset-y-4 right-4 left-4 md:left-auto w-auto md:w-full sm:max-w-full md:max-w-2/3 2xl:max-w-[calc(50%-2rem)]",
+          "bg-card text-card-foreground rounded-xl h-[calc(100vh-2rem)] inset-y-4 right-4 left-4 md:left-auto w-auto md:w-full sm:max-w-full md:max-w-2/3 2xl:max-w-[calc(50%-2rem)]",
           stacked &&
             "top-12 h-[calc(100vh-4rem)] md:top-4 md:h-[calc(100vh-2rem)] md:max-w-[calc(66.667%-3rem)] 2xl:max-w-[calc(50%-5rem)]",
           className

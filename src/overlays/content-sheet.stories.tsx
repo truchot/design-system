@@ -64,7 +64,7 @@ function ContentSheetDemo() {
             <Button variant="ghost" onClick={() => setOpen(false)}>
               Annuler
             </Button>
-            <Button className="bg-black text-white hover:bg-gray-800">
+            <Button>
               <Check className="size-4 opacity-50" />
               Enregistrer les informations
             </Button>

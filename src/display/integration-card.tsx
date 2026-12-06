@@ -61,7 +61,7 @@ export function IntegrationCard({
       className={cn(
         'border rounded-md p-4 flex flex-col gap-4',
         isClickable
-          ? 'bg-white cursor-pointer transition-shadow hover:shadow-md'
+          ? 'bg-card cursor-pointer transition-shadow hover:shadow-md'
           : 'cursor-not-allowed',
         className
       )}
@@ -87,8 +87,8 @@ export function IntegrationCard({
 
       {/* Content: name + description */}
       <div className="flex flex-col gap-1">
-        <h3 className="text-lg font-normal text-black">{name}</h3>
-        <p className="text-sm text-[#727272] leading-relaxed line-clamp-2">
+        <h3 className="text-lg font-normal text-foreground">{name}</h3>
+        <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">
           {description}
         </p>
       </div>
@@ -107,7 +107,7 @@ function IntegrationCardStatus({ status }: { status: IntegrationCardStatus }) {
       );
     case 'unavailable':
       return (
-        <span className="inline-flex items-center gap-1.5 text-xs text-[#727272]">
+        <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
           Pas encore disponible
           <Lock className="size-3.5" />
         </span>

@@ -342,7 +342,7 @@ function generateEditorCSS(
       outline-offset: 1px;
     }
     ${s('[data-type="signature-block"].ProseMirror-selectednode .signature-block')} {
-      outline: 2px solid #3b82f6;
+      outline: 2px solid var(--info);
       outline-offset: 2px;
       border-radius: 8px;
     }
@@ -462,6 +462,10 @@ export function DocumentEditor({
     ],
     content: toEditorDocument(content ?? emptyPageDoc),
     editable,
+    // Les feuilles s'impriment en clair : elles restent claires en mode sombre,
+    // et ce qu'elles contiennent (pastilles de variable…) aussi. La barre
+    // d'outils, hors du document, suit le mode de l'application.
+    editorProps: { attributes: { class: 'light' } },
     onUpdate: ({ editor: ed }) => {
       onUpdateRef.current(toStoredDocument(ed.getJSON() as TiptapDocument));
     },
@@ -588,6 +592,7 @@ export function DocumentEditor({
                 blockAnchor ? { top: blockAnchor.top + blockAnchor.height + 12, left: blockAnchor.left } : { top: 0, left: 0 }
               }
               onSubmit={submitFormula}
+              namePlaceholder={calculations.namePlaceholder}
               onClose={() => {
                 setComposer(null);
                 editor?.commands.focus();

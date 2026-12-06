@@ -4,7 +4,8 @@
  * Storybook affiche les composants exactement comme l'application.
  *
  * À compiler par Tailwind 4 (`@tailwindcss/postcss` ou `@tailwindcss/vite`),
- * suivi, au choix, de `smooth-corners.cjs` (coins squircle).
+ * suivi de `smooth-corners.cjs`, qui applique le style des coins (arrondi ou
+ * squircle, voir tokens.css).
  */
 @import "tailwindcss";
 @import "tw-animate-css";

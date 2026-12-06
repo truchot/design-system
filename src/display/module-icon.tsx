@@ -55,7 +55,7 @@ export function ModuleIcon({
         "rounded-sm flex items-center justify-center",
         container,
         disabled
-          ? "bg-transparent border border-black/10"
+          ? "bg-transparent border border-border"
           : "bg-background",
         className
       )}

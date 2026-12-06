@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { FolderOpen, Inbox, Plus } from '../icons';
 import { EmptyState } from './empty-state';
 import { Button } from '../primitives/button';
-import { DottedGridPattern } from '../decorative/dotted-grid-pattern';
 
 const meta = {
   title: 'Molécules/EmptyState',
@@ -19,18 +18,13 @@ type Story = StoryObj;
  * `TrainingActionEmptyState.tsx`.
  *
  * Layout pleine page :
- * - `DottedGridPattern` en fond absolu
- * - Spotlight `bg-white rounded-full aspect-square` derrière le contenu
+ * - Spotlight `bg-card rounded-full aspect-square` derrière le contenu
  * - Illustration SVG blob (pas un carré) + titre + description + CTA
  */
 export const TrainingActionEmpty: Story = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <div className="@container/main flex flex-1 flex-col gap-0 relative min-h-[600px]">
-      <div className="z-0 absolute bottom-0 w-full h-full">
-        <DottedGridPattern />
-      </div>
-
       <header className="relative z-10 bg-background flex items-center justify-between border-b px-4 lg:px-6">
         <h1 className="text-2xl font-medium py-4 lg:py-6 flex items-center">
           Dossiers de formation
@@ -41,7 +35,7 @@ export const TrainingActionEmpty: Story = {
         {/* Spotlight blanc circulaire — rounded-full + aspect-square */}
         <span
           aria-hidden="true"
-          className="z-0 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white rounded-full w-full lg:h-full lg:w-auto aspect-square scale-125 lg:scale-110"
+          className="z-0 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-card rounded-full w-full lg:h-full lg:w-auto aspect-square scale-125 lg:scale-110"
         />
 
         <div className="relative z-1">
@@ -79,10 +73,6 @@ export const TrainingProgramEmpty: Story = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <div className="@container/main flex flex-1 flex-col gap-0 relative min-h-[600px]">
-      <div className="z-0 absolute bottom-0 w-full h-full">
-        <DottedGridPattern />
-      </div>
-
       <header className="relative z-10 bg-background flex items-center justify-between border-b px-4 lg:px-6">
         <h1 className="text-2xl font-medium py-4 lg:py-6 flex items-center">
           Programmes de formation
@@ -92,7 +82,7 @@ export const TrainingProgramEmpty: Story = {
       <main className="relative h-full flex flex-col items-center justify-center gap-4 py-4 md:gap-6 md:py-6 px-4 lg:px-6">
         <span
           aria-hidden="true"
-          className="z-0 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white rounded-full w-full lg:h-full lg:w-auto aspect-square scale-125 lg:scale-110"
+          className="z-0 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-card rounded-full w-full lg:h-full lg:w-auto aspect-square scale-125 lg:scale-110"
         />
 
         <div className="relative z-1">

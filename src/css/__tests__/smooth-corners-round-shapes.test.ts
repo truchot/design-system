@@ -75,13 +75,13 @@ describe("Feature: Des avatars et des pastilles toujours ronds", () => {
       expect(rule).toMatch(/corner-shape:\s*round/);
     }, 60_000);
 
-    it("Given une carte en rounded-md, Then elle garde ses coins squircle", async () => {
+    it("Given une carte en rounded-md, Then elle prend le style de coin du thème", async () => {
       const rule = ruleOf(
         await compileUtilities(["rounded-full", "rounded-md"], { production }),
         "rounded-md",
       );
 
-      expect(rule).toMatch(/corner-shape:\s*squircle/);
+      expect(rule).toMatch(/corner-shape:\s*var\(--corner-shape/);
     }, 60_000);
   });
 

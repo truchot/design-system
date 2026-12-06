@@ -71,7 +71,7 @@ export const AbsolutePosition: Story = {
   ),
 };
 
-/** Sur une carte (cas d'usage réel WorkflowStepper) */
+/** Sur une carte */
 export const OnCard: Story = {
   render: () => (
     <Card className="relative w-64 rounded-sm border p-4">

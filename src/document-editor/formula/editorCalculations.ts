@@ -34,4 +34,6 @@ export interface EditorCalculations {
   catalog: FormulaCatalog;
   save(input: { name: string; source: string }): Promise<CalculationOutcome>;
   update(input: { calculationId: string; name?: string; source?: string }): Promise<CalculationOutcome>;
+  /** Un exemple de nom de calcul, pris dans le métier de l'application. */
+  namePlaceholder?: string;
 }

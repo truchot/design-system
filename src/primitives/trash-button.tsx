@@ -15,8 +15,8 @@ export function TrashButton({ onClick, className, children, variant = "ghost", .
       size={hasChildren ? "default" : "icon"}
       onClick={onClick}
       className={cn(
-        "text-red-600 hover:text-red-700",
-        variant !== "link" && "hover:bg-red-50",
+        "text-destructive hover:text-destructive-dark",
+        variant !== "link" && "hover:bg-destructive/10",
         className
       )}
       {...buttonProps}

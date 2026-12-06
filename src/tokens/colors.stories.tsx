@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { TableCell, TableRow } from '../display/table';
-import { brandingColors } from './colors';
 import { cssTokens, type CssToken } from './_docs/css-tokens';
 import { TokenName, TokenPage, TokenSection, TokenSource, TokenTable, TokenValue } from './_docs/token-kit';
 
@@ -166,26 +165,6 @@ function ColorsPage() {
         {owlicFamilies.map((family) => (
           <PaletteRow key={family} family={family} />
         ))}
-      </TokenSection>
-
-      <TokenSection
-        title="Charte de marque"
-        description={
-          <p>
-            Constantes TypeScript (<code>brandingColors</code>), pas des variables CSS : aucun utilitaire Tailwind
-            ne les expose. Les outils vidéo les consomment.
-          </p>
-        }
-      >
-        <div className="flex flex-wrap gap-4">
-          {Object.entries(brandingColors).map(([name, value]) => (
-            <div key={name} className="flex w-24 flex-col gap-1">
-              <Swatch color={value} size="h-16 w-24" />
-              <span className="text-xs font-medium">{name}</span>
-              <TokenValue value={value} />
-            </div>
-          ))}
-        </div>
       </TokenSection>
 
       <TokenSection

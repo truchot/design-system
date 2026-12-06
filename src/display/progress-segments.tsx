@@ -14,7 +14,7 @@ export function ProgressSegments({ progress, segments = 7 }: ProgressSegmentsPro
         <span
           key={index}
           className={`h-3 flex-1 rounded-none first:rounded-l-full last:rounded-r-full transition-colors ${
-            index < filledSegments ? 'bg-emerald-500' : 'bg-emerald-50'
+            index < filledSegments ? 'bg-success' : 'bg-success/10'
           }`}
         />
       ))}

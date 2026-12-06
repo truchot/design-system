@@ -8,7 +8,7 @@ export interface FormErrorProps {
 export function FormError({ errors, className }: FormErrorProps) {
   if (!errors || errors.length === 0) return null;
   return (
-    <div className={"text-red-600 text-sm mt-1 " + (className || "") }>
+    <div className={"text-destructive text-sm mt-1 " + (className || "") }>
       {errors.map((err, i) => (
         <div key={i}>{err}</div>
       ))}

@@ -3,7 +3,7 @@ import { useRef, useState } from 'react';
 import { FileDropzone } from './file-dropzone';
 
 const meta = {
-  title: 'Atomes/FileDropzone',
+  title: 'Molécules/FileDropzone',
   component: FileDropzone,
   tags: ['autodocs'],
   parameters: { layout: 'padded' },

@@ -49,7 +49,8 @@ const menuItems = [
 export const Default: Story = {
   render: () => (
     <SidebarProvider>
-      <Sidebar>
+      {/* La barre latérale est transparente : l'application peint son fond derrière. */}
+      <Sidebar className="bg-sidebar text-sidebar-foreground">
         <SidebarHeader>
           <SidebarMenu>
             <SidebarMenuItem>
@@ -112,7 +113,8 @@ export const Default: Story = {
 export const WithSubmenu: Story = {
   render: () => (
     <SidebarProvider>
-      <Sidebar>
+      {/* La barre latérale est transparente : l'application peint son fond derrière. */}
+      <Sidebar className="bg-sidebar text-sidebar-foreground">
         <SidebarHeader>
           <SidebarMenu>
             <SidebarMenuItem>

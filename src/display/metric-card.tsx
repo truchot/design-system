@@ -23,7 +23,7 @@ export interface MetricCardProps {
  * @example
  * ```tsx
  * <MetricCard
- *   title="Formations actives"
+ *   title="Projets actifs"
  *   value="42"
  *   icon={GraduationCap}
  *   trend="+12% ce mois"
@@ -40,8 +40,8 @@ export function MetricCard({
   className,
 }: MetricCardProps) {
   const trendColorClasses = {
-    green: "text-green-600",
-    red: "text-red-600",
+    green: "text-success",
+    red: "text-destructive",
     gray: "text-muted-foreground",
   }
 

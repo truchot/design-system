@@ -48,6 +48,3 @@ export * from './icons';
 // the icon stays reachable from `@truchot/design-system/icons` directly.
 export { Table } from './display';
 
-// ─── Decorative ───
-export * from './decorative';
-

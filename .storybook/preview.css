@@ -1,2 +1,58 @@
 /* Storybook charge la feuille globale du design system, comme une application. */
 @import "../src/css/globals.css";
+
+/* Le fond du canevas suit le mode, comme le <body> d'une application. */
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Dans la documentation, l'aperçu de chaque exemple prend le fond du mode
+   choisi : le composant se voit sur le fond qu'il aura dans une application. */
+.sbdocs .docs-story {
+  background: var(--background) !important;
+  color: var(--foreground);
+}
+
+/* Les deux modes côte à côte : deux moitiés qui prennent chacune le fond de
+   leur mode. `transform` fait de chaque moitié le repère des éléments en
+   position fixe (barre latérale, feuille), qui restent ainsi dans leur moitié. */
+.sb-side-by-side {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+/* Sur le canevas d'une story, les deux moitiés occupent toute la fenêtre. */
+body:has(#storybook-root > .sb-side-by-side),
+#storybook-root:has(> .sb-side-by-side) {
+  margin: 0 !important;
+  padding: 0 !important;
+  border-width: 0 !important;
+}
+#storybook-root > .sb-side-by-side {
+  width: 100vw;
+  min-height: 100vh;
+}
+.sb-side-by-side > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 2rem;
+  overflow: auto;
+  transform: translateZ(0);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Dans la documentation, les deux moitiés prennent toute la largeur de l'aperçu. */
+.sbdocs .docs-story .sb-side-by-side,
+.sbdocs .docs-story div:has(> .sb-side-by-side),
+.sbdocs .docs-story div:has(.sb-side-by-side) {
+  width: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-width: 0 !important;
+}
+.sbdocs .docs-story:has(.sb-side-by-side) {
+  padding: 0 !important;
+}

@@ -25,9 +25,7 @@
  */
 
 import React from 'react';
-import { Loader2, FileText } from '../icons';
 import { Card } from './card';
-import { Button } from '../primitives/button';
 import { cn } from '../utils';
 
 /**
@@ -90,21 +88,17 @@ export interface PricingSummaryCardProps {
    */
   className?: string;
 
-  /** Callback to create a quote from pricing data */
-  onCreateQuote?: () => void;
-
-  /** Whether quote creation is in progress */
-  isCreatingQuote?: boolean;
-
-  /** Whether an invoicing integration is configured */
-  isInvoicingConfigured?: boolean;
+  /**
+   * Action sous le récapitulatif (par exemple un bouton « Créer un devis »),
+   * fournie par l'application.
+   */
+  action?: React.ReactNode;
 }
 
 /**
  * Pricing Summary Card Component
  *
  * EXTRACT COMPONENT REFACTORING:
- * - Extracted from Qualiopi and Training Program modules
  * - Pure component with no internal state
  * - Focused on pricing display responsibility
  * - Consistent French business terminology
@@ -117,9 +111,7 @@ export function PricingSummaryCard({
   tvaDisplayText = FRENCH_TVA_DISPLAY_TEXT,
   heading = 'Récapitulatif',
   className,
-  onCreateQuote,
-  isCreatingQuote,
-  isInvoicingConfigured,
+  action,
 }: PricingSummaryCardProps) {
   // Variant-specific styling
   const containerStyles = {
@@ -154,32 +146,7 @@ export function PricingSummaryCard({
           <span>{formatCurrency(calculations.total)}</span>
         </div>
       </div>
-      {onCreateQuote && (
-        <div className="pt-4 mt-2 border-t">
-          {isInvoicingConfigured ? (
-            <Button
-              onClick={onCreateQuote}
-              disabled={isCreatingQuote}
-              variant="outline"
-              size="sm"
-            >
-              {isCreatingQuote ? (
-                <Loader2 className="size-4 animate-spin mr-2" />
-              ) : (
-                <FileText className="size-4 mr-2 opacity-50" />
-              )}
-              {isCreatingQuote ? 'Création du devis...' : 'Créer un devis'}
-            </Button>
-          ) : (
-            <div title="Configurez une intégration de facturation dans Paramètres > Intégrations">
-              <Button disabled size="sm" variant="outline">
-                <FileText className="size-4 mr-2 opacity-50" />
-                Créer un devis
-              </Button>
-            </div>
-          )}
-        </div>
-      )}
+      {action && <div className="pt-4 mt-2 border-t">{action}</div>}
     </Card>
   );
 }

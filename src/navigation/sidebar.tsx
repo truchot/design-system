@@ -353,7 +353,7 @@ function Sidebar({
           data-slot="sidebar-scrim"
           data-state={mobileDrawerActive ? "active" : "idle"}
           onClick={() => setOpenMobile(false)}
-          className="fixed inset-0 z-20 bg-black data-[state=idle]:pointer-events-none"
+          className="fixed inset-0 z-20 bg-overlay data-[state=idle]:pointer-events-none"
           style={{
             opacity: "calc(var(--sidebar-progress, 0) * 0.4)",
             transition: isSwiping ? "none" : SIDEBAR_MOBILE_TRANSITION,

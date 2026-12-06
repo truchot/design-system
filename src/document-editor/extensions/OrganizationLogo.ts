@@ -7,16 +7,16 @@ export const ORGANIZATION_LOGO_NODE = 'organizationLogo';
 declare module '@tiptap/core' {
   interface Commands<ReturnType> {
     organizationLogo: {
-      /** Insère le logo de l'organisme au curseur (à la place d'un paragraphe vide). */
+      /** Insère le logo de l'émetteur au curseur (à la place d'un paragraphe vide). */
       insertOrganizationLogo: () => ReturnType;
     };
   }
 }
 
 /**
- * Le logo de l'organisme qui émet le document. Le modèle ne garde que sa
- * place : l'image est celle déposée dans Paramètres au moment où le document
- * est produit (voir `renderTemplatePdf`). Sans logo déposé, rien ne s'imprime.
+ * Le logo de l'émetteur du document. Le modèle ne garde que sa
+ * place : l'image est celle que fournit l'application au moment où le
+ * document est produit. Sans logo déposé, rien ne s'imprime.
  */
 export const OrganizationLogo = Node.create({
   name: ORGANIZATION_LOGO_NODE,

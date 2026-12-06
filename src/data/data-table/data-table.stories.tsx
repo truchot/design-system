@@ -3,7 +3,7 @@ import { DataTableCore } from './DataTableCore';
 import { DataTablePagination } from './DataTablePagination';
 import { Badge } from '../../primitives/badge';
 import { SegmentedProgressBar } from '../../display/segmented-progress-bar';
-import { Avatar, AvatarFallback } from '../../primitives/avatar';
+import { Avatar } from '../../primitives/avatar';
 import { type ColumnDef } from '@tanstack/react-table';
 
 type Dossier = {
@@ -120,14 +120,12 @@ function CardRowsDemo() {
               return (
                 <div
                   key={row.id}
-                  className="grid grid-cols-4 items-center gap-4 rounded-sm border border-gray-200 bg-white p-4 transition-colors hover:bg-gray-50 cursor-pointer"
+                  className="grid grid-cols-4 items-center gap-4 rounded-sm border bg-card p-4 transition-colors hover:bg-accent/50 cursor-pointer"
                 >
                   <div className="font-medium">{dossier.nom}</div>
                   <div className="flex items-center gap-1">
                     {dossier.beneficiaires.map((b) => (
-                      <Avatar key={b.initials} className="size-8 border">
-                        <AvatarFallback className="text-xs">{b.initials}</AvatarFallback>
-                      </Avatar>
+                      <Avatar key={b.initials} name={b.name} />
                     ))}
                   </div>
                   <div className="text-sm">

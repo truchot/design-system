@@ -8,7 +8,7 @@ function ControlledRichTextarea(props: RichTextareaProps) {
 }
 
 const meta = {
-  title: 'Atomes/RichTextarea',
+  title: 'Molécules/RichTextarea',
   component: RichTextarea,
   tags: ['autodocs'],
   render: (args) => <ControlledRichTextarea {...args} />,

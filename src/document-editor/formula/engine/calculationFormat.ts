@@ -13,7 +13,7 @@ import { FormulaError } from './FormulaError';
  * s'écrivent dans le modèle, à côté du calcul.
  */
 export interface CalculationFormat {
-  /** Le nombre modèle tel que l'organisme l'a écrit. */
+  /** Le nombre modèle tel que l'auteur du modèle l'a écrit. */
   pattern: string;
   /** Pas d'arrondi. */
   step: number;

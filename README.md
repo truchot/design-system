@@ -23,11 +23,24 @@ Dans la feuille Tailwind de l’application :
 }
 ```
 
-Les coins « squircle » passent par `postcss-smooth-corners`, après `@tailwindcss/postcss` :
+Les coins passent par le plugin PostCSS du design system, après `@tailwindcss/postcss` :
 
 ```js
 // postcss.config.mjs
-export default { plugins: { '@tailwindcss/postcss': {}, 'postcss-smooth-corners': {} } };
+import tailwindcss from '@tailwindcss/postcss';
+import cornerStyles from '@truchot/design-system/css/smooth-corners.cjs';
+
+export default { plugins: [tailwindcss(), cornerStyles()] };
+```
+
+La valeur d'un rayon et son style sont deux choses distinctes :
+
+- la **valeur** : les paliers `rounded-*` (`--radius-sm` à `--radius-xl`) ;
+- le **style** : `squircle` (coin lissé, par défaut) ou `round` (arrondi classique), choisi par
+  `data-corner-style` sur n'importe quel élément, pour tout ce qu'il contient :
+
+```html
+<html data-corner-style="round">
 ```
 
 ## Points d’entrée

@@ -5,14 +5,12 @@
  */
 
 // ─── Button ───
-export { Button, buttonVariants } from './button';
+export { Button, ButtonCircleIcon, buttonVariants } from './button';
 
 // ─── Badge ───
 export { Badge, badgeVariants } from './badge';
 
 // ─── Source Link ───
-export { SourceLink, SourceLinks } from './source-link';
-export type { SourceLinkItem } from './source-link';
 
 // ─── Input ───
 export { Input, inputClassName } from './input';
@@ -69,9 +67,8 @@ export {
 } from './skeleton';
 
 // ─── Avatar ───
-export { Avatar, AvatarImage, AvatarFallback } from './avatar';
-export { InitialsAvatar, AvatarGroup, getInitials } from './initials-avatar';
-export type { InitialsAvatarProps, AvatarGroupProps } from './initials-avatar';
+export { Avatar, AvatarGroup, getInitials } from './avatar';
+export type { AvatarProps, AvatarGroupProps } from './avatar';
 
 export { PasswordInput } from './password-input';
 export type { PasswordInputProps } from './password-input';

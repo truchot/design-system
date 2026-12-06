@@ -2,7 +2,7 @@ import type { FormulaNode } from './formulaTree';
 import { parseFrenchNumber } from './parseFrenchNumber';
 
 /**
- * Calcule une formule sur les valeurs d'un dossier, écrites comme dans un
+ * Calcule une formule sur les valeurs d'un document, écrites comme dans un
  * document (« 35 », « 2 450 € ») et rangées par clé de variable.
  *
  * `null` quand le calcul n'a pas de résultat : une donnée absente ou qui ne

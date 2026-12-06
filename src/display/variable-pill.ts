@@ -9,7 +9,7 @@
  * (`EmailComposer.tsx`, règle `.email-variable`) : les deux sont à changer
  * ensemble.
  */
-export const variablePillClassName = "rounded bg-[#E6F0EF] px-1.5 py-px whitespace-nowrap box-decoration-clone text-[#1A444A]"
+export const variablePillClassName = "rounded bg-variable-pill px-1.5 py-px whitespace-nowrap box-decoration-clone text-variable-pill-foreground"
 
 /** Variable que le modèle ne connaît pas : souvent une faute de frappe, que l'envoi ne remplirait pas. */
 export const unknownVariablePillClassName =

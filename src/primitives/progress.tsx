@@ -23,13 +23,13 @@ function Progress({
     <div
       data-slot="progress"
       className={cn(
-        "relative h-2 w-full overflow-hidden rounded-full bg-gray-200",
+        "relative h-2 w-full overflow-hidden rounded-full bg-muted",
         className
       )}
       {...props}
     >
       <div
-        className={cn("h-full bg-blue-600 transition-all duration-300 ease-in-out", indicatorClassName)}
+        className={cn("h-full bg-info transition-all duration-300 ease-in-out", indicatorClassName)}
         style={{ width: `${percentage}%` }}
       />
     </div>

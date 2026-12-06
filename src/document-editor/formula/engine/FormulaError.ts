@@ -10,7 +10,7 @@ export type FormulaErrorCode =
   | 'FORMAT_NOT_A_MODEL_NUMBER';
 
 /**
- * Une formule (ou son format) que l'organisme a mal écrite. Le message, en
+ * Une formule (ou son format) que l'auteur du modèle a mal écrite. Le message, en
  * français, dit quoi corriger ; `position` est l'index du caractère en cause.
  */
 export class FormulaError extends Error {

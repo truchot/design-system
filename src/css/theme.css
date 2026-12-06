@@ -50,6 +50,9 @@
   --color-info-dark: var(--info-dark);
   --color-brand-dark: var(--brand-dark);
   --color-destructive-dark: var(--destructive-dark);
+  --color-overlay: var(--overlay);
+  --color-variable-pill: var(--variable-pill);
+  --color-variable-pill-foreground: var(--variable-pill-foreground);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -63,9 +66,8 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  /* Paliers d'arrondi en valeurs littérales : postcss-smooth-corners ne sait
-     agrandir un rayon pour les coins squircle que s'il connaît sa valeur
-     (voir css/smooth-corners.cjs). */
+  /* Valeur des rayons. Leur style (arrondi ou squircle) est à part :
+     `--corner-shape` et `--corner-scale` dans tokens.css. */
   --radius-sm: 0.375rem;
   --radius-md: 0.5rem;
   --radius-lg: 0.625rem;

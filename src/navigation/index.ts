@@ -37,5 +37,3 @@ export type { AppSidebarViewProps } from './app-sidebar-view';
 export { OrganisationSwitcher } from './organisation-switcher';
 export type { OrganisationSwitcherProps, Organisation } from './organisation-switcher';
 
-export { NavWorkspace } from './nav-workspace';
-export type { NavWorkspaceProps } from './nav-workspace';

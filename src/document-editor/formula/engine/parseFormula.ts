@@ -3,14 +3,14 @@ import { FormulaError } from './FormulaError';
 import type { FormulaNode, FormulaOperator, FormulaVariable } from './formulaTree';
 
 /**
- * Lit une formule telle que l'organisme l'écrit dans un modèle :
+ * Lit une formule telle que l'auteur du modèle l'écrit dans un modèle :
  * `{{training_hours}} ÷ 7`, `({{training_cost}} − {{advance_payment}}) ÷ {{training_attendees_count}}`.
  *
  * Une donnée s'écrit `{{clé}}` (c'est ce que l'éditeur insère quand on la
  * choisit), un nombre à la française (`7`, `7,5`), les opérations `+ − × ÷`
  * (ou `- * /`), avec des parenthèses. Rien d'autre : pas de fonction, et rien
  * n'est jamais exécuté comme du code. Le résultat est un arbre, ou l'erreur
- * qui dit à l'organisme quoi corriger.
+ * qui dit à l'auteur quoi corriger.
  */
 export function parseFormula(
   source: string,

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Mail, Plus } from '../icons';
-import { Button } from './button';
+import { ArrowRight, Mail, Plus } from '../icons';
+import { Button, ButtonCircleIcon } from './button';
 
 const meta = {
   title: 'Atomes/Button',
@@ -84,6 +84,29 @@ export const Large: Story = {
   },
 };
 
+/** Les quatre tailles côte à côte : hauteur, marge et rayon croissent ensemble. */
+export const Sizes: Story = {
+  render: (args) => (
+    <div className="flex flex-col items-start gap-4">
+      {(['xs', 'sm', 'default', 'lg'] as const).map((size) => (
+        <div key={size} className="flex items-center gap-3">
+          <Button {...args} size={size}>Continuer</Button>
+          <Button {...args} size={size}>
+            <Plus />
+            Ajouter
+          </Button>
+          <Button {...args} size={size}>
+            Suivant
+            <ButtonCircleIcon>
+              <ArrowRight />
+            </ButtonCircleIcon>
+          </Button>
+        </div>
+      ))}
+    </div>
+  ),
+};
+
 export const Icon: Story = {
   args: {
     size: 'icon',
@@ -113,4 +136,45 @@ export const Disabled: Story = {
     children: 'Disabled',
     disabled: true,
   },
+};
+
+/**
+ * Icône ronde (`ButtonCircleIcon`) : elle se loge, concentrique, dans
+ * l'extrémité du bouton. Le côté texte reçoit la compensation optique, quel
+ * que soit le côté de l'icône, et sans icône.
+ */
+export const WithCircleIcon: Story = {
+  render: (args) => (
+    <div className="flex flex-col items-start gap-4">
+      {(['sm', 'default', 'lg'] as const).map((size) => (
+        <div key={size} className="flex flex-wrap items-center gap-3">
+          <Button {...args} size={size}>
+            <ButtonCircleIcon>
+              <Mail />
+            </ButtonCircleIcon>
+            Envoyer
+          </Button>
+          <Button {...args} size={size}>
+            Continuer
+            <ButtonCircleIcon>
+              <ArrowRight />
+            </ButtonCircleIcon>
+          </Button>
+          <Button {...args} size={size}>
+            <Mail />
+            Icône nue
+          </Button>
+          <Button {...args} size={size}>
+            Sans icône
+          </Button>
+          <Button {...args} size={size} variant="outline">
+            <ButtonCircleIcon>
+              <Plus />
+            </ButtonCircleIcon>
+            Ajouter
+          </Button>
+        </div>
+      ))}
+    </div>
+  ),
 };
