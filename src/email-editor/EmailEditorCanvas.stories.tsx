@@ -12,10 +12,20 @@ import type { EmailTemplateTheme } from './emailTemplateTheme';
  * dans une iframe et remplace la cellule de sa carte par la surface de
  * rédaction. On rédige donc sur le rendu réel de l'e-mail.
  *
+ * **Se compose de** :
+ * - `EmailComposer` : l'iframe du gabarit, et l'éditeur TipTap monté dans sa carte ;
+ * - `createEmailEditorExtensions` : le schéma (paragraphes, titres, listes, liens,
+ *   `EmailButton`, `EmailImage`, `EmailVariable`) ;
+ * - `FloatingToolbar` (Briques/Barre flottante) qui porte `EmailEditorToolbar`
+ *   (Éditeur d’e-mails/Barre d’outils) au-dessus du bloc sélectionné ;
+ * - `EmailTemplateTheme` (Éditeur d’e-mails/Thème du gabarit) : les classes et les
+ *   couleurs du gabarit de l'application.
+ *
+ * L'objet se saisit à part, avec `EmailSubjectField` (Éditeur d’e-mails/Objet).
  * Les gabarits de ces stories sont dans `.storybook/public/`.
  */
 const meta = {
-  title: 'Éditeurs/Éditeur d’e-mails',
+  title: 'Éditeurs/Éditeur d’e-mails/Éditeur complet',
   component: EmailEditorCanvas,
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof EmailEditorCanvas>;

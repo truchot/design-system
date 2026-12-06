@@ -1,0 +1,154 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as ThemeStories from './EmailTemplateTheme.stories';
+
+<Meta of={ThemeStories} />
+
+# Thème du gabarit d’e-mail
+
+L’éditeur d’e-mails ne recopie pas le gabarit d’envoi de l’application : il **écrit dedans**. L’application sert
+son gabarit à une adresse de même origine (`previewUrl`), l’éditeur le charge dans une iframe et monte la surface
+de rédaction dans la carte du gabarit. Ce qu’on rédige a donc l’allure exacte de l’e-mail reçu.
+
+Pour cela, l’éditeur et le gabarit doivent s’entendre sur **des classes** et **des couleurs**. C’est le rôle de
+`EmailTemplateTheme`.
+
+<Canvas of={ThemeStories.Playground} />
+
+<Controls of={ThemeStories.Playground} />
+
+## Le type
+
+```ts
+import type { EmailTemplateTheme } from '@truchot/design-system/email-editor';
+
+interface EmailTemplateTheme {
+  classPrefix: string;        // « acme » → acme-card, acme-button, acme-link, acme-variable
+  accentColor: string;        // liens, contour du bloc sélectionné, texte des pastilles
+  variableBackground: string; // fond des pastilles de variables
+  buttonBackground?: string;  // fond du bouton (noir par défaut)
+  buttonColor?: string;       // texte du bouton (blanc par défaut)
+}
+```
+
+Sans thème, l’éditeur prend `DEFAULT_EMAIL_TEMPLATE_THEME` :
+
+```ts
+{
+  classPrefix: 'email',
+  accentColor: '#1A444A',
+  variableBackground: '#E6F0EF',
+  buttonBackground: '#000000',
+  buttonColor: '#ffffff',
+}
+```
+
+## Ce que chaque réglage change
+
+<table>
+  <thead>
+    <tr><th>Réglage</th><th>Dans la rédaction</th><th>Dans l’e-mail envoyé</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>classPrefix</code></td>
+      <td>La carte où l’éditeur se monte (<code>.&lt;préfixe&gt;-card</code>) et les classes posées sur le bouton, les liens et les pastilles.</td>
+      <td>Rien par lui-même : ce sont les classes que la feuille du gabarit connaît, mode sombre compris.</td>
+    </tr>
+    <tr>
+      <td><code>accentColor</code></td>
+      <td>Couleur des liens, du texte des pastilles et du contour du bouton ou de l’image sélectionnés.</td>
+      <td>À reprendre dans le gabarit pour les liens, sinon la rédaction et l’envoi divergent.</td>
+    </tr>
+    <tr>
+      <td><code>variableBackground</code></td>
+      <td>Fond des pastilles de variables.</td>
+      <td>Aucun : à l’envoi, la variable est remplacée par sa valeur.</td>
+    </tr>
+    <tr>
+      <td><code>buttonBackground</code>, <code>buttonColor</code></td>
+      <td>Couleurs du bouton, posées en ligne sur le bouton, comme dans l’e-mail.</td>
+      <td>Doivent être celles du bouton du gabarit d’envoi.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Le contrat avec le gabarit
+
+1. **Même origine.** L’éditeur lit le document de l’iframe : `previewUrl` doit être servie par la même origine que
+   la page (une route d’aperçu de l’application, ou une URL `blob:` créée par la page).
+2. **Une carte en tableau.** Le gabarit contient `table.<préfixe>-card`, dont la **première cellule** (`td`)
+   reçoit la rédaction. L’éditeur vide cette cellule et s’y monte. Si la carte est introuvable, l’éditeur ne
+   s’attache pas : l’écran reste un aperçu, et le défaut se voit tout de suite.
+3. **Les classes.** Le gabarit stylise `.<préfixe>-button`, `.<préfixe>-link` et `.<préfixe>-variable` s’il le
+   souhaite, en particulier pour le mode sombre : le bouton garde ses couleurs en ligne, la feuille du gabarit peut
+   les repeindre avec `!important`.
+4. **La feuille de rédaction.** L’éditeur ajoute dans le `<head>` du gabarit une feuille (`composerStyles(theme)`)
+   pour la typographie des blocs, le curseur, les pastilles et les contours de sélection. Elle reprend la
+   typographie du contenu envoyé (`EMAIL_CONTENT_TYPOGRAPHY`).
+
+Un gabarit minimal qui respecte le contrat :
+
+```html
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body { background: #eef2ff; font-family: system-ui, sans-serif; }
+      table.acme-card { width: 600px; margin: 0 auto; background: #fffffe; border-radius: 12px; }
+      table.acme-card td { padding: 32px 40px; font-size: 16px; line-height: 1.6; }
+      @media (prefers-color-scheme: dark) {
+        .acme-button { background-color: #c7d2fe !important; color: #1e1b4b !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <table class="acme-card" role="presentation"><tbody><tr><td><!-- la rédaction --></td></tr></tbody></table>
+  </body>
+</html>
+```
+
+## Brancher le thème
+
+Le thème se passe à l’éditeur complet. Il est lu **au montage** : pour en changer, remontez l’éditeur (une `key`).
+
+```tsx
+import { EmailEditorCanvas, type EmailTemplateTheme } from '@truchot/design-system/email-editor';
+
+const ACME_THEME: EmailTemplateTheme = {
+  classPrefix: 'acme',
+  accentColor: '#4338CA',
+  variableBackground: '#E0E7FF',
+  buttonBackground: '#4338CA',
+  buttonColor: '#ffffff',
+};
+
+<EmailEditorCanvas
+  previewUrl="/emails/apercu"
+  content={content}
+  onUpdate={setContent}
+  reloadToken={0}
+  features={features}
+  toolbarLabel="Mise en forme de l’e-mail"
+  theme={ACME_THEME}
+/>;
+```
+
+Pour assembler soi-même l’éditeur (sans `EmailEditorCanvas`), le thème va aux deux endroits qui le lisent :
+
+```tsx
+const extensions = createEmailEditorExtensions(features, ACME_THEME); // classes et couleurs du bouton
+<EmailComposer extensions={extensions} theme={ACME_THEME} {...rest} />;  // carte et feuille de rédaction
+```
+
+`emailTemplateClasses(theme)` renvoie les quatre classes (`card`, `button`, `link`, `variable`), pour les
+réutiliser dans le gabarit ou dans ses tests.
+
+## Ce que le thème ne fait pas
+
+- Il ne rend pas l’e-mail envoyé : c’est le gabarit de l’application (React Email pour Owlic) qui le fait, à
+  partir du contenu (`@truchot/design-system/email-editor/content`).
+- Il ne vérifie pas que le gabarit et l’éditeur ont les mêmes couleurs : un test de parité, côté application,
+  rend le vrai bouton du gabarit et le compare à celui de l’éditeur.
+
+<Canvas of={ThemeStories.Acme} />

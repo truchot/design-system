@@ -9,5 +9,5 @@
     "types": ["node"]
   },
   "include": ["src"],
-  "exclude": ["**/*.test.ts", "**/*.test.tsx", "**/*.stories.tsx", "**/__tests__/**", "**/__fixtures__/**", "src/_stories/**"]
+  "exclude": ["**/*.test.ts", "**/*.test.tsx", "**/*.stories.tsx", "**/__tests__/**", "**/__fixtures__/**", "**/_stories/**", "**/*.mdx"]
 }

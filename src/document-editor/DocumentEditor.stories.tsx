@@ -16,9 +16,18 @@ import type { TiptapDocument, TiptapNode } from './model/TemplateContent';
  * variables, le catalogue des données chiffrées et leurs valeurs d'exemple,
  * l'enregistrement des formules, le logo. Ces stories prennent un dossier de
  * formation pour exemple et gardent les formules en mémoire.
+ *
+ * **Se compose de** :
+ * - la surface TipTap et ses blocs : pages (`page`, `pageFooter`), `organizationLogo`,
+ *   `signatureBlock`, `templateVariable` (Éditeur de documents/Blocs) ;
+ * - la pagination automatique (`AutoPagination`) et le saut de page (`PageBreakCommands`) ;
+ * - `FloatingToolbar` (Briques/Barre flottante) qui porte `DocumentEditorToolbar`
+ *   (Éditeur de documents/Barre d’outils) ;
+ * - `FormulaComposer` et `CalculationCard` (Éditeur de documents/Formules), ouverts
+ *   depuis le menu des variables ou en tapant « = ».
  */
 const meta = {
-  title: 'Éditeurs/Éditeur de documents',
+  title: 'Éditeurs/Éditeur de documents/Éditeur complet',
   component: DocumentEditor,
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof DocumentEditor>;
