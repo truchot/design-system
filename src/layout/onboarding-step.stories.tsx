@@ -3,7 +3,6 @@ import { OnboardingStep } from './onboarding-step';
 import { UncontrolledInput } from '../primitives/uncontrolled-input';
 import { Button } from '../primitives/button';
 import { Card } from '../display/card';
-import { DashboardPreviewBackground } from '../decorative/dashboard-preview-background';
 
 const meta = {
   title: 'Templates/OnboardingStep',
@@ -11,7 +10,7 @@ const meta = {
   tags: ['autodocs'],
   parameters: { layout: 'fullscreen' },
   args: {
-    aside: <DashboardPreviewBackground className="h-full" filterId="filter0_f_onboarding_step" />,
+    aside: <div className="h-full rounded-3xl bg-muted" />,
   },
 } satisfies Meta<typeof OnboardingStep>;
 
