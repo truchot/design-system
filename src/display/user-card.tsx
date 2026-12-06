@@ -1,6 +1,6 @@
 'use client';
 
-import { Avatar, AvatarFallback, AvatarImage } from '../primitives/avatar';
+import { Avatar } from '../primitives/avatar';
 import { cn } from '../utils';
 
 export interface UserCardProps {
@@ -19,21 +19,6 @@ export interface UserCardProps {
   children?: React.ReactNode; // Pour ajouter des éléments personnalisés (actions, rôles, etc.)
 }
 
-function getInitials(name: string): string {
-  return name
-    .split(' ')
-    .map((part) => part.charAt(0))
-    .join('')
-    .toUpperCase()
-    .slice(0, 2);
-}
-
-const avatarSizes = {
-  sm: 'h-6 w-6',
-  md: 'h-8 w-8',
-  lg: 'h-10 w-10'
-};
-
 export function UserCard({
   user,
   avatarSize = 'md',
@@ -47,15 +32,14 @@ export function UserCard({
 
   return (
     <div className={cn("flex items-center gap-3", className)}>
-      <Avatar className={cn(avatarSizes[avatarSize], "rounded-lg", avatarClassName)}>
-        <AvatarImage
-          src={avatarSrc || undefined}
-          alt={user.name}
-        />
-        <AvatarFallback className="rounded-lg bg-sidebar-accent text-sidebar-accent-foreground">
-          {getInitials(user.name) || '?'}
-        </AvatarFallback>
-      </Avatar>
+      <Avatar
+        name={user.name}
+        fallback="?"
+        src={avatarSrc || undefined}
+        size={avatarSize}
+        shape="rounded"
+        className={cn("border-0 bg-sidebar-accent font-normal text-sidebar-accent-foreground", avatarClassName)}
+      />
 
       <div className={cn("flex-1 min-w-0", textClassName)}>
         <div className="font-medium text-sm truncate">

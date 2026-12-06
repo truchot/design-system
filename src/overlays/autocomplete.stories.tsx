@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { Autocomplete } from './autocomplete';
-import { InitialsAvatar } from '../primitives/initials-avatar';
+import { Avatar } from '../primitives/avatar';
 import { Badge } from '../primitives/badge';
 
 interface Person {
@@ -72,7 +72,7 @@ export const CustomRows: Story = {
         onSelect={() => {}}
         renderItem={(p) => (
           <div className="flex w-full items-center gap-3">
-            <InitialsAvatar name={p.name} size="sm" />
+            <Avatar name={p.name} size="sm" />
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-medium">{p.name}</p>
               <p className="text-muted-foreground truncate text-xs">{p.email}</p>

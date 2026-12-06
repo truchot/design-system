@@ -69,9 +69,8 @@ export {
 } from './skeleton';
 
 // ─── Avatar ───
-export { Avatar, AvatarImage, AvatarFallback } from './avatar';
-export { InitialsAvatar, AvatarGroup, getInitials } from './initials-avatar';
-export type { InitialsAvatarProps, AvatarGroupProps } from './initials-avatar';
+export { Avatar, AvatarGroup, getInitials } from './avatar';
+export type { AvatarProps, AvatarGroupProps } from './avatar';
 
 export { PasswordInput } from './password-input';
 export type { PasswordInputProps } from './password-input';
