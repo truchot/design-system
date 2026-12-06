@@ -80,7 +80,9 @@ export function LinkPopover({ editor, linkVariables }: LinkPopoverProps) {
             l'interaction. */}
         <BlockToolbarButton label="Lien" icon={Link} pressed={isLinkActive} />
       </PopoverTrigger>
-      <PopoverContent sideOffset={FLOATING_TOOLBAR_MENU_OFFSET} className="grid w-80 gap-3 border-toolbar-border">
+      {/* La fenêtre prend la largeur de sa rangée de boutons, au moins 20rem :
+          une largeur fixe ferait déborder les champs dès que les boutons grandissent. */}
+      <PopoverContent sideOffset={FLOATING_TOOLBAR_MENU_OFFSET} className="grid w-max min-w-80 gap-3 border-toolbar-border">
         <LinkTargetField
           label="Adresse du lien"
           value={href}
