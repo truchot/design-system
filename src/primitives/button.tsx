@@ -8,9 +8,9 @@ import { focusRing } from "../tokens/focus"
 /**
  * Les marges de tout bouton. Trois règles, voir CLAUDE.md (« Boutons ») :
  *
- * 1. Compensation optique du côté texte : l'arrondi mange les coins, le côté
- *    texte paraît plus serré. On ajoute à sa marge rayon × (1 − π/4), avec le
- *    palier de rayon du bouton, jamais 999px.
+ * 1. Marge du texte : 1,5 fois le blanc au-dessus des capitales,
+ *    (hauteur − 1cap) / 2. Le blanc horizontal reste plus large que le
+ *    vertical, dans la même proportion à toutes les tailles.
  * 2. Côté icône : une icône nue garde sa marge resserrée ; une icône ronde
  *    (`ButtonCircleIcon`) se loge en bout, concentrique : même écart en haut,
  *    en bas et sur le côté, bordure comprise.
@@ -18,17 +18,18 @@ import { focusRing } from "../tokens/focus"
  *    `:first-child` et `:last-child`, pour que les règles tiennent quand
  *    l'icône change de côté ou disparaît.
  *
- * Chaque taille déclare `--btn-h` (hauteur d'une ligne de texte), `--btn-r` (rayon), `--btn-pi`
- * (marge du texte), `--btn-pi-icon` (marge d'une icône nue) et `--btn-circle`
- * (diamètre de l'icône ronde).
+ * Chaque taille déclare `--btn-h` (hauteur d'une ligne de texte),
+ * `--btn-pad-ratio` (marge du texte rapportée à (hauteur − 1cap), 0,75 pour
+ * 1,5 fois le blanc), `--btn-pi-icon` (marge d'une icône nue) et
+ * `--btn-circle` (diamètre de l'icône ronde).
  */
 const EDGES = cn(
   // La hauteur vient du padding, calculé pour qu'une ligne de texte donne
   // `--btn-h` : un appelant qui fixe son propre `py-*`, ou un contenu sur deux
   // lignes, garde une hauteur à sa mesure, comme avant les tailles calculées.
   "[--btn-py:calc((var(--btn-h)-1lh)/2)] py-(--btn-py) [--btn-border:0px]",
-  // 1. Marge du texte + compensation optique.
-  "[--btn-pad:calc(var(--btn-pi)+var(--btn-r)*(1-pi/4))] px-(--btn-pad)",
+  // 1. Marge du texte : 1,5 fois le blanc vertical au-dessus des capitales.
+  "[--btn-pad:calc((var(--btn-h)-1cap)*var(--btn-pad-ratio))] px-(--btn-pad)",
   // 2. Une icône nue en bout : on la ramène à sa marge resserrée.
   "[--btn-icon-pull:calc(var(--btn-pi-icon)-var(--btn-pad))]",
   "[&>svg:first-child]:ms-(--btn-icon-pull) [&>svg:last-child]:me-(--btn-icon-pull)",
@@ -78,11 +79,11 @@ const buttonVariants = cva(
       },
       size: {
         default:
-          "text-base [--btn-h:2.75rem] [--btn-r:var(--radius-sm)] [--btn-pi:1rem] [--btn-pi-icon:0.75rem] [--btn-circle:1.875rem]",
-        xs: "gap-1 text-xs [--btn-h:1.75rem] [--btn-r:var(--radius-sm)] [--btn-pi:0.625rem] [--btn-pi-icon:0.5rem] [--btn-circle:1.25rem]",
-        sm: "gap-1.5 text-base [--btn-h:2.5rem] [--btn-r:var(--radius-sm)] [--btn-pi:0.75rem] [--btn-pi-icon:0.625rem] [--btn-circle:1.75rem]",
-        lg: "text-lg [--btn-h:3rem] [--btn-r:var(--radius-sm)] [--btn-pi:1.5rem] [--btn-pi-icon:1rem] [--btn-circle:2rem]",
-        icon: "size-9 [--btn-h:2.25rem] [--btn-r:0px] [--btn-pi:0px] [--btn-pi-icon:0px] [--btn-circle:1.5rem] [&_svg]:opacity-100",
+          "text-base [--btn-h:2.75rem] [--btn-pad-ratio:0.75] [--btn-pi-icon:0.75rem] [--btn-circle:1.875rem]",
+        xs: "gap-1 text-xs [--btn-h:1.75rem] [--btn-pad-ratio:0.75] [--btn-pi-icon:0.5rem] [--btn-circle:1.25rem]",
+        sm: "gap-1.5 text-base [--btn-h:2.5rem] [--btn-pad-ratio:0.75] [--btn-pi-icon:0.625rem] [--btn-circle:1.75rem]",
+        lg: "text-lg [--btn-h:3rem] [--btn-pad-ratio:0.75] [--btn-pi-icon:1rem] [--btn-circle:2rem]",
+        icon: "size-9 [--btn-h:2.25rem] [--btn-pad-ratio:0] [--btn-pi-icon:0px] [--btn-circle:1.5rem] [&_svg]:opacity-100",
       },
     },
     defaultVariants: {

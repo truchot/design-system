@@ -10,12 +10,12 @@ choisi par `data-corner-style`) sont deux choses distinctes : voir `src/css/toke
 
 ## Boutons
 
-Tout bouton (`<Button>`) suit ces trois règles, quelle que soit sa taille et son rayon :
+Tout bouton (`<Button>`) suit ces trois règles, quelle que soit sa taille :
 
-1. **Compensation optique du côté texte** : l'arrondi mange les coins, le côté texte paraît donc
-   plus serré. On ajoute à sa marge rayon × (1 − π/4), avec le palier de rayon du bouton
-   (`--btn-r`), jamais 999px. Elle s'applique de chaque côté où il y a du texte : icône à gauche,
-   icône à droite ou pas d'icône.
+1. **Marge du texte** : 1,5 fois le blanc vertical au-dessus des capitales, soit
+   (hauteur − 1cap) / 2 × 1,5. Le blanc horizontal reste plus large que le vertical, dans la même
+   proportion à toutes les tailles. Elle s'applique de chaque côté où il y a du texte : icône à
+   gauche, icône à droite ou pas d'icône.
 2. **Côté icône** : une icône nue garde sa marge resserrée (`--btn-pi-icon`) ; une icône dans un
    cercle (`ButtonCircleIcon`) se loge en bout, concentrique : même écart en haut, en bas et sur
    le côté, bordure comprise.
@@ -26,7 +26,7 @@ Tout bouton (`<Button>`) suit ces trois règles, quelle que soit sa taille et so
 
 Il n'y a pas de bouton « pilule » à part : un bouton avec une icône ronde est un bouton comme un
 autre. Mise en œuvre : `src/primitives/button.tsx` (`EDGES`). Une nouvelle taille déclare sa
-hauteur `--btn-h`, son rayon `--btn-r`, sa marge de texte `--btn-pi`, sa marge d'icône
+hauteur `--btn-h`, le rapport de sa marge de texte `--btn-pad-ratio` (0,75), sa marge d'icône
 `--btn-pi-icon` et le diamètre de l'icône ronde `--btn-circle` ; une variante à bordure déclare
 `--btn-border`.
 
