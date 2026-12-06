@@ -82,7 +82,7 @@ function IconographyDisplay() {
               fontWeight: 600,
               margin: 0,
               marginBottom: '0.75rem',
-              color: '#1A444A',
+              color: 'var(--foreground)',
               textTransform: 'uppercase',
               letterSpacing: '0.05em',
             }}

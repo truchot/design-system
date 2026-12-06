@@ -23,8 +23,8 @@ export interface EmailTemplateTheme {
 
 export const DEFAULT_EMAIL_TEMPLATE_THEME: EmailTemplateTheme = {
   classPrefix: 'email',
-  accentColor: '#1A444A',
-  variableBackground: '#E6F0EF',
+  accentColor: '#1A1A1A',
+  variableBackground: '#EEEEEE',
   buttonBackground: '#000000',
   buttonColor: '#ffffff',
 };

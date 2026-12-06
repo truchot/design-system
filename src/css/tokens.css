@@ -60,7 +60,9 @@
 
 :root,
 .light {
-  --background: oklch(0.9695 0.0067 97.35);
+  /* Neutre, noir et blanc : une application y met sa marque en redéfinissant
+     --background, --brand, --ring et les tokens --sidebar-*. */
+  --background: oklch(0.97 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
@@ -88,7 +90,7 @@
   --warning-foreground: oklch(0.985 0 0);
   --info: oklch(0.546 0.245 262.881);
   --info-foreground: oklch(0.985 0 0);
-  --brand: var(--color-purple-600);
+  --brand: oklch(0.205 0 0);
   --brand-foreground: oklch(0.985 0 0);
   /* `-dark` = texte posé sur la teinte de son ton (`bg-<ton>/8`, `/10`), comme
      dans StatusPill et Callout. Chacun doit y tenir 4,5:1 (WCAG AA), sur
@@ -97,7 +99,7 @@
   --success-dark: var(--color-green-800);
   --warning-dark: oklch(0.5 0.15 48.998);
   --info-dark: oklch(0.488 0.217 264.376);
-  --brand-dark: var(--color-purple-800);
+  --brand-dark: oklch(0.205 0 0);
   --destructive-dark: var(--color-red-700);
   --border: oklch(0.922 0 0);
   /* Contour et séparateurs des barres d'outils flottantes et de leurs menus :
@@ -105,17 +107,19 @@
      du texte. */
   --toolbar-border: oklch(0.708 0 0);
   --input: oklch(1 0 0);
-  --ring: var(--color-purple-600);
+  --ring: oklch(0.556 0 0);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.3598 0.0473 207.97);
+  /* Barre latérale neutre, noire au texte blanc : une application y met sa
+     couleur en redéfinissant ces tokens. */
+  --sidebar: oklch(0.205 0 0);
   --sidebar-foreground: oklch(0.985 0 0);
   --sidebar-primary: oklch(0.205 0 0);
   --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0.0351 207.52);
+  --sidebar-accent: oklch(0.269 0 0);
   --sidebar-accent-foreground: oklch(1 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
@@ -128,8 +132,8 @@
   /* Le voile posé sous une fenêtre, et la pastille d'une variable de modèle :
      les mêmes dans les deux modes (la pastille annonce un gabarit toujours clair). */
   --overlay: oklch(0 0 0);
-  --variable-pill: #e6f0ef;
-  --variable-pill-foreground: #1a444a;
+  --variable-pill: oklch(0.94 0 0);
+  --variable-pill-foreground: oklch(0.205 0 0);
 }
 
 .dark {
@@ -152,11 +156,12 @@
   --success: var(--color-green-400);
   --warning: oklch(0.828 0.189 84.429);
   --info: oklch(0.707 0.165 254.624);
-  --brand: var(--color-purple-400);
+  --brand: oklch(0.922 0 0);
+  --brand-foreground: oklch(0.205 0 0);
   --success-dark: var(--color-green-300);
   --warning-dark: oklch(0.85 0.16 80);
   --info-dark: oklch(0.75 0.14 254);
-  --brand-dark: var(--color-purple-300);
+  --brand-dark: oklch(0.922 0 0);
   --destructive-dark: var(--color-red-300);
   --border: oklch(1 0 0 / 10%);
   --toolbar-border: oklch(0.556 0 0);
