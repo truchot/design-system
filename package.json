@@ -65,6 +65,7 @@
   },
   "scripts": {
     "build": "rm -rf dist && vite build && tsc -p tsconfig.build.json && node scripts/copy-css.mjs",
+    "prepare": "npm run build",
     "type:check": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
