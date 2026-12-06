@@ -66,7 +66,7 @@ export function CheckboxButton({
         className={cn(
           inputClassName,
           "focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-ring",
-          disabled && "opacity-50 cursor-not-allowed hover:border-gray-200 hover:bg-transparent"
+          disabled && "opacity-50 cursor-not-allowed hover:border-border hover:bg-transparent"
         )}
       >
         <div className="flex items-center gap-3">

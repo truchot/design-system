@@ -2,6 +2,28 @@ import type { Preview } from '@storybook/react-vite';
 import './preview.css';
 
 const preview: Preview = {
+  // Clair ou sombre, depuis la barre d'outils : `.dark` sur <html>, comme dans une application.
+  globalTypes: {
+    theme: {
+      description: 'Mode clair ou sombre',
+      toolbar: {
+        title: 'Mode',
+        icon: 'mirror',
+        items: [
+          { value: 'light', title: 'Clair', icon: 'sun' },
+          { value: 'dark', title: 'Sombre', icon: 'moon' },
+        ],
+        dynamicTitle: true,
+      },
+    },
+  },
+  initialGlobals: { theme: 'light' },
+  decorators: [
+    (Story, context) => {
+      document.documentElement.classList.toggle('dark', context.globals.theme === 'dark');
+      return Story();
+    },
+  ],
   parameters: {
     options: {
       storySort: {

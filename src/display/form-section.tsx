@@ -52,7 +52,7 @@ export function FormSection({
           {title && (
             <Label className="text-base font-semibold">
               {title}
-              {required && <span className="text-red-500 ml-1">*</span>}
+              {required && <span className="text-destructive ml-1">*</span>}
             </Label>
           )}
           {description && (

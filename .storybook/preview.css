@@ -1,2 +1,8 @@
 /* Storybook charge la feuille globale du design system, comme une application. */
 @import "../src/css/globals.css";
+
+/* Le fond du canevas suit le mode, comme le <body> d'une application. */
+body {
+  background: var(--background);
+  color: var(--foreground);
+}

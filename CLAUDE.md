@@ -24,3 +24,22 @@ Tout bouton pilule (`<Button shape="pill">`) suit ces trois règles :
 Mise en œuvre : `src/primitives/button.tsx` (`PILL`). Une nouvelle taille de pilule déclare sa
 hauteur `--pill-h`, sa marge de texte `--pill-pi` et le diamètre de l'icône `--pill-icon` ; une
 variante à bordure déclare `--pill-border`.
+
+## Clair et sombre
+
+Le design system est prêt pour le mode sombre par construction : tout composant
+doit s'afficher juste en clair comme en sombre, sans retouche de l'application.
+
+- **Couleurs : des tokens, jamais de valeurs.** Pas de `bg-white`, `text-black`,
+  `bg-red-500`, de hex ni de `rgb()` dans un composant. On utilise les tokens
+  sémantiques (`bg-card`, `text-foreground`, `bg-destructive`, `bg-overlay/50`…).
+  Une teinte d'état s'écrit `bg-<ton>/15 border-<ton>/30 text-<ton>-dark`.
+- **Un token = deux valeurs.** Tout token de `:root, .light` a sa valeur dans
+  `.dark` (`tokens.css`).
+- **`.dark` sur un ancêtre** active le mode sombre ; **`.light`** force le clair
+  dans un sous-arbre. Les pages imprimées (feuilles de l'éditeur de documents)
+  et les e-mails envoyés restent en `.light`.
+- Le test `src/css/__tests__/dark-mode-ready.test.ts` bloque toute couleur en dur
+  hors de la courte liste de fichiers autorisés (tokens, thèmes d'e-mail et de
+  document).
+- Storybook : le bouton « Mode » de la barre d'outils bascule clair / sombre.

@@ -38,7 +38,7 @@ const sizeConfig: Record<AvatarSize, { box: string; text: string; overlap: strin
 
 /** Fond et encre de l'avatar : portés par la racine, que l'appelant peut remplacer par `className`. */
 const toneClasses =
-  "bg-white text-secondary-foreground font-medium"
+  "bg-card text-secondary-foreground font-medium"
 
 const shapeClasses: Record<AvatarShape, string> = {
   circle: "rounded-full",
@@ -142,7 +142,7 @@ function AvatarGroup({
     hidden > 0 ? (
       <span
         className={cn(
-          "relative z-10 ring-white inline-flex items-center justify-center rounded-full border border-border ring-2",
+          "relative z-10 ring-card inline-flex items-center justify-center rounded-full border border-border ring-2",
           toneClasses,
           cfg.box,
           cfg.text
@@ -159,7 +159,7 @@ function AvatarGroup({
           key={`${item.name ?? item.fallback ?? ""}-${i}`}
           {...item}
           size={size}
-          className={cn("ring-white ring-2", item.className)}
+          className={cn("ring-card ring-2", item.className)}
         />
       ))}
       {overflow &&

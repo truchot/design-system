@@ -10,19 +10,19 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default:
-          "border-transparent bg-purple-200 text-purple-900 border-1 border-purple-300 [a&]:hover:bg-primary/90",
+          "bg-brand/15 text-brand-dark border-1 border-brand/30 [a&]:hover:bg-primary/90",
         secondary:
           "border-transparent bg-secondary border-1 border-border text-secondary-foreground [a&]:hover:bg-secondary/90",
         destructive:
-          "border-transparent bg-destructive/10 text-red-900 border-1 border-red-200 [a&]:hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
+          "border-transparent bg-destructive/10 text-destructive-dark border-1 border-destructive/20 [a&]:hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
         outline:
-          "bg-white text-foreground border-1 border-border [a&]:hover:bg-accent [a&]:hover:text-accent-foreground",
+          "bg-card text-foreground border-1 border-border [a&]:hover:bg-accent [a&]:hover:text-accent-foreground",
         success:
-          "border-transparent bg-green-200 border-green-300 text-green-800",
+          "bg-success/15 border-1 border-success/30 text-success-dark",
         warning:
-          "border-transparent bg-yellow-100 border-yellow-300 text-yellow-800",
+          "bg-warning/15 border-1 border-warning/30 text-warning-dark",
         info:
-          "border-transparent bg-blue-100 border-blue-300 text-blue-800",
+          "bg-info/15 border-1 border-info/30 text-info-dark",
       },
     },
     defaultVariants: {

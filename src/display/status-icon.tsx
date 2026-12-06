@@ -22,16 +22,16 @@ const statusIconVariants = cva(
     variants: {
       variant: {
         // Workflow statuses
-        completed: "bg-green-100 border-green-300",
-        "in-progress": "bg-yellow-100 border-yellow-300",
-        pending: "bg-red-100 border-red-300",
-        blocked: "bg-transparent border-gray-200",
+        completed: "bg-success/15 border-success/30",
+        "in-progress": "bg-warning/15 border-warning/30",
+        pending: "bg-destructive/15 border-destructive/30",
+        blocked: "bg-transparent border-border",
         // Semantic statuses
-        success: "bg-green-100 border-green-300",
-        error: "bg-red-100 border-red-300",
-        warning: "bg-yellow-100 border-yellow-300",
-        info: "bg-blue-100 border-blue-300",
-        default: "bg-gray-100 border-gray-300",
+        success: "bg-success/15 border-success/30",
+        error: "bg-destructive/15 border-destructive/30",
+        warning: "bg-warning/15 border-warning/30",
+        info: "bg-info/15 border-info/30",
+        default: "bg-muted border-border",
       },
       size: {
         xs: "size-4",
@@ -53,15 +53,15 @@ const statusIconVariants = cva(
 )
 
 const statusIconColorVariants: Record<NonNullable<StatusIconVariant>, string> = {
-  completed: "text-green-700",
-  "in-progress": "text-yellow-600",
-  pending: "text-red-600",
-  blocked: "text-gray-400",
-  success: "text-green-700",
-  error: "text-red-700",
-  warning: "text-yellow-700",
-  info: "text-blue-700",
-  default: "text-gray-700",
+  completed: "text-success-dark",
+  "in-progress": "text-warning-dark",
+  pending: "text-destructive-dark",
+  blocked: "text-muted-foreground",
+  success: "text-success-dark",
+  error: "text-destructive-dark",
+  warning: "text-warning-dark",
+  info: "text-info-dark",
+  default: "text-foreground",
 }
 
 type StatusIconVariant = VariantProps<typeof statusIconVariants>["variant"]

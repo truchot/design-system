@@ -193,7 +193,7 @@ export function OrganisationSwitcher({
         {menu(
             <SidebarMenuButton
               size="lg"
-              className="bg-white/8 border border-white/12 hover:bg-white/19 hover:border-white/38 data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+              className="bg-sidebar-foreground/8 border border-sidebar-foreground/12 hover:bg-sidebar-foreground/19 hover:border-sidebar-foreground/38 data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
               disabled={isLoading}
             >
               <div className="flex aspect-square size-8 items-center justify-center rounded-sm bg-sidebar-primary text-sidebar-primary-foreground">

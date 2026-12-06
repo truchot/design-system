@@ -20,8 +20,7 @@ export interface FullPageStateProps extends Omit<EmptyStateProps, "className"> {
  * - un disque blanc centré qui détoure la grille derrière le contenu
  * - l'`EmptyState` (illustration + titre + description + action) au-dessus
  *
- * Le disque est blanc, en couleur fixe : la composition est pensée pour le
- * thème clair.
+ * Le disque prend la couleur des cartes (--card), dans les deux modes.
  *
  * @example Page publique
  * ```tsx
@@ -52,7 +51,7 @@ export function FullPageState({ header, className, background, action, ...state 
         <span
           aria-hidden="true"
           data-slot="full-page-state-disc"
-          className="z-0 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white rounded-full aspect-square w-full max-w-[80%] h-auto lg:w-auto lg:max-w-none lg:h-full lg:max-h-[80%]"
+          className="z-0 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-card rounded-full aspect-square w-full max-w-[80%] h-auto lg:w-auto lg:max-w-none lg:h-full lg:max-h-[80%]"
         />
 
         <div className="relative z-1">

@@ -50,6 +50,9 @@
   --color-info-dark: var(--info-dark);
   --color-brand-dark: var(--brand-dark);
   --color-destructive-dark: var(--destructive-dark);
+  --color-overlay: var(--overlay);
+  --color-variable-pill: var(--variable-pill);
+  --color-variable-pill-foreground: var(--variable-pill-foreground);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);

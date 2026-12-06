@@ -24,22 +24,22 @@ export const createCustomToast = (options: CustomToastOptions) => {
 
   return toast.custom(
     (t) => (
-      <div className="pointer-events-auto w-full max-w-sm overflow-hidden rounded-lg bg-white shadow-lg ring-1 ring-black/5 dark:bg-gray-800 dark:ring-white/10">
+      <div className="pointer-events-auto w-full max-w-sm overflow-hidden rounded-lg bg-popover text-popover-foreground shadow-lg ring-1 ring-border">
         <div className="p-4">
           <div className="flex items-start">
                          {icon && (
                <div className="shrink-0">
-                 <div className="size-6 text-gray-400 dark:text-gray-500" aria-hidden="true">
+                 <div className="size-6 text-muted-foreground" aria-hidden="true">
                    {icon}
                  </div>
                </div>
              )}
             <div className={`w-0 flex-1 pt-0.5 ${icon ? 'ml-3' : ''}`}>
-              <p className="text-sm font-medium text-gray-900 dark:text-gray-100">
+              <p className="text-sm font-medium">
                 {title}
               </p>
               {description && (
-                <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                <p className="mt-1 text-sm text-muted-foreground">
                   {description}
                 </p>
               )}
@@ -53,10 +53,10 @@ export const createCustomToast = (options: CustomToastOptions) => {
                         action.onClick()
                         toast.dismiss(t)
                       }}
-                      className={`rounded-md bg-white dark:bg-gray-800 text-sm font-medium focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:outline-hidden transition-colors ${
+                      className={`rounded-md bg-popover text-sm font-medium focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-hidden transition-colors ${
                         action.variant === "primary"
-                          ? "text-indigo-600 hover:text-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300"
-                          : "text-gray-700 hover:text-gray-500 dark:text-gray-300 dark:hover:text-gray-400"
+                          ? "text-brand hover:text-brand/80"
+                          : "text-foreground hover:text-muted-foreground"
                       }`}
                     >
                       {action.label}
@@ -69,7 +69,7 @@ export const createCustomToast = (options: CustomToastOptions) => {
               <button
                 type="button"
                 onClick={() => toast.dismiss(t)}
-                className="inline-flex rounded-md bg-white dark:bg-gray-800 text-gray-400 hover:text-gray-500 dark:text-gray-500 dark:hover:text-gray-400 focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:outline-hidden transition-colors"
+                className="inline-flex rounded-md bg-popover text-muted-foreground hover:text-foreground focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-hidden transition-colors"
               >
                 <span className="sr-only">Fermer</span>
                 <X aria-hidden="true" className="size-5" />

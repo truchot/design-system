@@ -39,7 +39,7 @@ const itemVariants = cva(
         outline: "border-border",
         muted: "bg-muted/50",
         background: "bg-background",
-        card: "bg-white border-border",
+        card: "bg-card border-border",
       },
       size: {
         default: "p-4 gap-4 ",

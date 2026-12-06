@@ -66,7 +66,7 @@ export function CategorySidebar({
       <div className="px-4 lg:px-6 flex flex-col gap-3">
         {/* Header */}
         <div className="h-7 flex items-center px-2 py-1">
-          <span className="text-sm font-medium text-[#a3a7b0] uppercase">
+          <span className="text-sm font-medium text-muted-foreground uppercase">
             {title}
           </span>
         </div>
@@ -81,8 +81,8 @@ export function CategorySidebar({
               className={cn(
                 'flex items-center justify-start p-2 rounded text-sm font-medium text-left w-full transition-colors',
                 selectedId === category.id
-                  ? 'bg-white text-black'
-                  : 'text-muted-foreground hover:bg-white/50'
+                  ? 'bg-card text-foreground'
+                  : 'text-muted-foreground hover:bg-card/50'
               )}
             >
               {category.label}
