@@ -34,27 +34,33 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
     },
     "./icons": {
       "types": "./dist/icons/index.d.ts",
-      "import": "./dist/icons/index.js"
+      "import": "./dist/icons/index.js",
+      "default": "./dist/icons/index.js"
     },
     "./icons/catalog": {
       "types": "./dist/icons/catalog.d.ts",
-      "import": "./dist/icons/catalog.js"
+      "import": "./dist/icons/catalog.js",
+      "default": "./dist/icons/catalog.js"
     },
     "./email-editor": {
       "types": "./dist/email-editor/index.d.ts",
-      "import": "./dist/email-editor/index.js"
+      "import": "./dist/email-editor/index.js",
+      "default": "./dist/email-editor/index.js"
     },
     "./email-editor/content": {
       "types": "./dist/email-editor/content/index.d.ts",
-      "import": "./dist/email-editor/content/index.js"
+      "import": "./dist/email-editor/content/index.js",
+      "default": "./dist/email-editor/content/index.js"
     },
     "./document-editor": {
       "types": "./dist/document-editor/index.d.ts",
-      "import": "./dist/document-editor/index.js"
+      "import": "./dist/document-editor/index.js",
+      "default": "./dist/document-editor/index.js"
     },
     "./css/*": "./dist/css/*",
     "./styles.css": "./dist/css/globals.css",
