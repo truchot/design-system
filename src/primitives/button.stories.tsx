@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Mail, Plus } from '../icons';
-import { Button } from './button';
+import { ArrowRight, Mail, Plus } from '../icons';
+import { Button, ButtonCircleIcon } from './button';
 
 const meta = {
   title: 'Atomes/Button',
@@ -14,6 +14,10 @@ const meta = {
     size: {
       control: 'select',
       options: ['default', 'sm', 'lg', 'icon'],
+    },
+    shape: {
+      control: 'select',
+      options: ['default', 'pill'],
     },
     disabled: {
       control: 'boolean',
@@ -113,4 +117,44 @@ export const Disabled: Story = {
     children: 'Disabled',
     disabled: true,
   },
+};
+
+/**
+ * Bouton pilule (`shape="pill"`) : l'icône ronde se loge dans l'extrémité,
+ * le côté texte reçoit la compensation optique, quel que soit le côté de
+ * l'icône, et sans icône.
+ */
+export const Pill: Story = {
+  args: {
+    shape: 'pill',
+  },
+  render: (args) => (
+    <div className="flex flex-col items-start gap-4">
+      {(['sm', 'default', 'lg'] as const).map((size) => (
+        <div key={size} className="flex flex-wrap items-center gap-3">
+          <Button {...args} size={size}>
+            <ButtonCircleIcon>
+              <Mail />
+            </ButtonCircleIcon>
+            Envoyer
+          </Button>
+          <Button {...args} size={size}>
+            Continuer
+            <ButtonCircleIcon>
+              <ArrowRight />
+            </ButtonCircleIcon>
+          </Button>
+          <Button {...args} size={size}>
+            Sans icône
+          </Button>
+          <Button {...args} size={size} variant="outline">
+            <ButtonCircleIcon>
+              <Plus />
+            </ButtonCircleIcon>
+            Ajouter
+          </Button>
+        </div>
+      ))}
+    </div>
+  ),
 };

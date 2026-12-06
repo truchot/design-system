@@ -5,7 +5,7 @@
  */
 
 // ─── Button ───
-export { Button, buttonVariants } from './button';
+export { Button, ButtonCircleIcon, buttonVariants } from './button';
 
 // ─── Badge ───
 export { Badge, badgeVariants } from './badge';
