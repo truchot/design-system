@@ -1,10 +1,10 @@
 /**
- * Les marges d'un bouton — marge du texte et icône d'un côté, de l'autre ou d'aucun.
+ * Les marges d'un bouton — compensation optique et icône d'un côté, de l'autre ou d'aucun.
  *
  * Feature: Une icône d'un côté, de l'autre ou d'aucun
  *   En tant que personne qui compose un bouton
  *   Je veux placer l'icône avant ou après le texte, ou ne pas en mettre
- *   Afin que la marge d'icône et la marge du texte suivent toujours
+ *   Afin que la marge d'icône et la compensation optique du texte suivent toujours
  *
  * Les marges d'icône tiennent à `:first-child` et `:last-child`, qui ignorent
  * les nœuds texte : le texte nu doit donc devenir un élément.
@@ -54,20 +54,17 @@ describe('Feature: Une icône d\'un côté, de l\'autre ou d\'aucun', () => {
   });
 });
 
-describe('Feature: Marge du texte proportionnelle au blanc vertical, sur tout bouton', () => {
+describe('Feature: Compensation optique du côté texte, sur tout bouton', () => {
   it.each(['default', 'xs', 'sm', 'lg'] as const)(
-    'Given la taille %s, Then la marge du texte vaut 1,5 fois le blanc au-dessus des capitales',
+    'Given la taille %s, Then la marge du texte ajoute rayon × (1 − π/4) au palier de rayon',
     (size) => {
       const classes = buttonVariants({ size });
 
-      expect(classes).toContain('[--btn-pad:calc((var(--btn-h)-1cap)*var(--btn-pad-ratio))]');
-      expect(classes).toContain('[--btn-pad-ratio:0.75]');
+      expect(classes).toContain('[--btn-pad:calc(var(--btn-pi)+var(--btn-r)*(1-pi/4))]');
+      expect(classes).toMatch(/\[--btn-r:var\(--radius-(sm|md)\)\]/);
+      expect(classes).not.toContain('999');
     },
   );
-
-  it('Given la taille icon, Then le texte n\'a pas de marge', () => {
-    expect(buttonVariants({ size: 'icon' })).toContain('[--btn-pad-ratio:0]');
-  });
 
   it('Given une variante à bordure, Then l\'écart de l\'icône ronde compte la bordure', () => {
     expect(buttonVariants({ variant: 'outline' })).toContain('[--btn-border:1px]');

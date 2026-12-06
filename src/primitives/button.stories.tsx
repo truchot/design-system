@@ -140,8 +140,8 @@ export const Disabled: Story = {
 
 /**
  * Icône ronde (`ButtonCircleIcon`) : elle se loge, concentrique, dans
- * l'extrémité du bouton. Le côté texte garde sa marge, 1,5 fois le blanc
- * vertical, quel que soit le côté de l'icône, et sans icône.
+ * l'extrémité du bouton. Le côté texte reçoit la compensation optique, quel
+ * que soit le côté de l'icône, et sans icône.
  */
 export const WithCircleIcon: Story = {
   render: (args) => (
