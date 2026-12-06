@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { PasswordInput } from './password-input';
 
 const meta = {
-  title: 'Atomes/PasswordInput',
+  title: 'Molécules/PasswordInput',
   component: PasswordInput,
   tags: ['autodocs'],
   args: {

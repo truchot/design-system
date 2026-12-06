@@ -48,3 +48,14 @@ doit s'afficher juste en clair comme en sombre, sans retouche de l'application.
   hors de la courte liste de fichiers autorisés (tokens, thèmes d'e-mail et de
   document).
 - Storybook : le bouton « Mode » de la barre d'outils bascule clair / sombre.
+
+## Rangement dans Storybook
+
+- **Atome** : un seul élément visible, qu'on ne peut pas décomposer (Button,
+  Input, Toggle, Badge…).
+- **Molécule** : plusieurs atomes visibles qui servent un seul but (un champ
+  avec sa barre d'outils, un champ avec son bouton, une zone de dépôt avec sa
+  progression). Dès qu'un composant importe un autre composant visible du
+  design system, ce n'est plus un atome.
+- **Organisme** : une section autonome faite de molécules (Dialog, Sidebar,
+  Form, Table…).
