@@ -20,7 +20,7 @@ import { useStoryDocumentEditor } from './_stories/useStoryDocumentEditor';
  * Dans le pied de page, le type de bloc ne se change pas.
  */
 const meta = {
-  title: 'Éditeurs/Éditeur de documents/Barre d’outils',
+  title: 'Organismes/Éditeurs/Éditeur de documents/Barre d’outils',
   component: DocumentEditorToolbar,
   parameters: { layout: 'centered' },
 } satisfies Meta<typeof DocumentEditorToolbar>;

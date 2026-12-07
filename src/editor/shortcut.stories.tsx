@@ -20,7 +20,7 @@ const LABELS: Record<keyof typeof BLOCK_SHORTCUTS, string> = {
 };
 
 const meta = {
-  title: 'Éditeurs/Briques/Raccourci clavier',
+  title: 'Organismes/Éditeurs/Briques/Raccourci clavier',
   component: ShortcutKeys,
   tags: ['autodocs'],
   args: { shortcut: 'Mod-b' },

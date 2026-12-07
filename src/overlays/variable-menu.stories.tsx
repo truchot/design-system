@@ -3,7 +3,7 @@ import { Plus } from '../icons';
 import { VariableMenu } from './variable-menu';
 
 const meta = {
-  title: 'Éditeurs/Briques/Menu des variables',
+  title: 'Organismes/Éditeurs/Briques/Menu des variables',
   component: VariableMenu,
   tags: ['autodocs'],
   args: { onSelect: () => {}, showKeys: true },

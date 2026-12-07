@@ -17,7 +17,7 @@ import { STORY_FEATURES } from './_stories/StoryEmailSurface';
  * `Field`/`Input`, `FormError`, `Button`.
  */
 const meta = {
-  title: 'Éditeurs/Éditeur d’e-mails/Image',
+  title: 'Organismes/Éditeurs/Éditeur d’e-mails/Image',
   component: InsertImageDialog,
   parameters: { layout: 'centered' },
 } satisfies Meta<typeof InsertImageDialog>;

@@ -27,7 +27,7 @@ import type { TiptapDocument, TiptapNode } from './model/TemplateContent';
  *   depuis le menu des variables ou en tapant « = ».
  */
 const meta = {
-  title: 'Éditeurs/Éditeur de documents/Éditeur complet',
+  title: 'Organismes/Éditeurs/Éditeur de documents/Éditeur complet',
   component: DocumentEditor,
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof DocumentEditor>;

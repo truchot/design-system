@@ -12,7 +12,7 @@ import { EmailSubjectField, EmailSubjectValue } from './EmailSubjectField';
  * ligne), `Button` et `DropdownMenu` pour insérer une variable.
  */
 const meta = {
-  title: 'Éditeurs/Éditeur d’e-mails/Objet',
+  title: 'Organismes/Éditeurs/Éditeur d’e-mails/Objet',
   component: EmailSubjectField,
   parameters: { layout: 'centered' },
 } satisfies Meta<typeof EmailSubjectField>;

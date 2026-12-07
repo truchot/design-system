@@ -20,7 +20,7 @@ import { STORY_FEATURES, StoryEmailSurface, useStoryEmailEditor, type StorySelec
  * Un outil que l'usage n'autorise pas (`features`) n'est pas affiché.
  */
 const meta = {
-  title: 'Éditeurs/Éditeur d’e-mails/Barre d’outils',
+  title: 'Organismes/Éditeurs/Éditeur d’e-mails/Barre d’outils',
   component: EmailEditorToolbar,
   parameters: { layout: 'centered' },
 } satisfies Meta<typeof EmailEditorToolbar>;

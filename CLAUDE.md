@@ -59,3 +59,5 @@ doit s'afficher juste en clair comme en sombre, sans retouche de l'application.
   design system, ce n'est plus un atome.
 - **Organisme** : une section autonome faite de molécules (Dialog, Sidebar,
   Form, Table…).
+  Les éditeurs (e-mails, documents) et leurs briques sont des organismes,
+  rangés dans le dossier `Organismes/Éditeurs` : pas de catégorie à part.

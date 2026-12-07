@@ -15,7 +15,7 @@ import {
 import { BLOCK_SHORTCUTS } from './block-actions';
 
 const meta = {
-  title: 'Éditeurs/Briques/Barre d’outils',
+  title: 'Organismes/Éditeurs/Briques/Barre d’outils',
   component: BlockToolbar,
   tags: ['autodocs'],
   parameters: {
