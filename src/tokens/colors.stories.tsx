@@ -23,9 +23,23 @@ const NOT_A_COLOR = new Set(['radius']);
 
 const PALETTE_STEPS = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'];
 
+/** Primitives : valeurs brutes (`--neutral-150`, `--amber-600`), lues par les seuls thèmes. */
+const PRIMITIVE = /^(neutral|amber|blue|red)-(\d+)$/;
+
 const semanticTokens = [...cssTokens.values()].filter(
-  (token) => token.file === 'css/tokens.css' && !token.name.startsWith('color-') && !NOT_A_COLOR.has(token.name),
+  (token) =>
+    token.file === 'css/tokens.css' &&
+    !token.name.startsWith('color-') &&
+    !PRIMITIVE.test(token.name) &&
+    !NOT_A_COLOR.has(token.name),
 );
+
+const primitiveFamilies = ['neutral', 'amber', 'blue', 'red'].map((family) => ({
+  family,
+  tokens: [...cssTokens.values()]
+    .filter((token) => PRIMITIVE.exec(token.name)?.[1] === family)
+    .sort((a, b) => Number(PRIMITIVE.exec(a.name)?.[2]) - Number(PRIMITIVE.exec(b.name)?.[2])),
+}));
 
 /** `success-foreground`, `success-dark` → `success` : regroupe un ton et ses variantes. */
 const familyOf = (name: string) => name.replace(/-(foreground|dark)$/, '');
@@ -121,6 +135,22 @@ function PaletteRow({ family, compact = false }: { family: string; compact?: boo
   );
 }
 
+function PrimitiveRow({ family, tokens }: { family: string; tokens: CssToken[] }) {
+  return (
+    <div className="flex flex-col gap-2">
+      <h3 className="text-sm font-medium capitalize">{family}</h3>
+      <div className="flex flex-wrap gap-2">
+        {tokens.map((token) => (
+          <div key={token.name} className="flex w-16 flex-col gap-1" title={`--${token.name}: ${token.value}`}>
+            <Swatch color={token.value} size="h-14 w-16" />
+            <span className="text-xs font-medium">{token.name.replace(`${family}-`, '')}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function ColorsPage() {
   return (
     <TokenPage
@@ -150,6 +180,21 @@ function ColorsPage() {
               ))}
             </TokenTable>
           </div>
+        ))}
+      </TokenSection>
+
+      <TokenSection
+        title="Primitives"
+        description={
+          <p>
+            Les valeurs brutes. Seuls les thèmes les lisent (<code>:root, .light</code> et <code>.dark</code> dans{' '}
+            <code>css/tokens.css</code>, ou le thème d’une application) ; un composant lit toujours une couleur
+            sémantique.
+          </p>
+        }
+      >
+        {primitiveFamilies.map(({ family, tokens }) => (
+          <PrimitiveRow key={family} family={family} tokens={tokens} />
         ))}
       </TokenSection>
 
