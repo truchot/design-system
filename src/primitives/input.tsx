@@ -10,15 +10,10 @@ export const inputClassName = cn(
 );
 
 /**
- * @deprecated Use ControlledInput or UncontrolledInput instead to avoid React warnings
- *
- * Generic Input component - Can be controlled or uncontrolled.
- *
- * For new code, prefer:
- * - ControlledInput: When you need to control the value with React state
- * - UncontrolledInput: When you want to use defaultValue and refs
- *
- * This component is kept for backward compatibility.
+ * Champ de saisie : un seul composant, contrôlé ou non, comme un `<input>` React.
+ * - Contrôlé : `value` + `onChange` (avec React Hook Form, `value={field.value ?? ''}`).
+ * - Non contrôlé : `defaultValue`, et la valeur se lit par `ref` ou au submit.
+ * Ne pas passer de l'un à l'autre en cours de vie : `value` ne doit jamais devenir `undefined`.
  */
 function Input({ className, type, ...props }: React.ComponentProps<"input">) {
   return (

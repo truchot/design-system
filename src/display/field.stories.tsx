@@ -11,7 +11,7 @@ import {
   FieldContent,
   FieldTitle,
 } from './field';
-import { UncontrolledInput } from '../primitives/uncontrolled-input';
+import { Input } from '../primitives/input';
 import { Checkbox } from '../primitives/checkbox';
 import { Switch } from '../primitives/switch';
 
@@ -39,7 +39,7 @@ export const Default: Story = {
     <div className="w-80">
       <Field>
         <FieldLabel htmlFor="default-name">Nom de l’organisme</FieldLabel>
-        <UncontrolledInput id="default-name" placeholder="Formation Excellence" />
+        <Input id="default-name" placeholder="Formation Excellence" />
       </Field>
     </div>
   ),
@@ -51,7 +51,7 @@ export const WithDescription: Story = {
     <div className="w-80">
       <Field>
         <FieldLabel htmlFor="description-siret">SIRET</FieldLabel>
-        <UncontrolledInput id="description-siret" inputMode="numeric" placeholder="732 829 320 00074" />
+        <Input id="description-siret" inputMode="numeric" placeholder="732 829 320 00074" />
         <FieldDescription>14 chiffres.</FieldDescription>
       </Field>
     </div>
@@ -65,7 +65,7 @@ export const Vertical: Story = {
       <Field orientation="vertical">
         <FieldLabel htmlFor="name">Nom complet</FieldLabel>
         <FieldContent>
-          <UncontrolledInput id="name" placeholder="Jean Dupont" />
+          <Input id="name" placeholder="Jean Dupont" />
           <FieldDescription>Entrez votre nom tel qu'il apparaît sur vos documents officiels.</FieldDescription>
         </FieldContent>
       </Field>
@@ -80,7 +80,7 @@ export const WithError: Story = {
       <Field orientation="vertical" data-invalid="true">
         <FieldLabel htmlFor="required">Champ obligatoire</FieldLabel>
         <FieldContent>
-          <UncontrolledInput id="required" aria-invalid />
+          <Input id="required" aria-invalid />
           <FieldError>Ce champ est obligatoire.</FieldError>
         </FieldContent>
       </Field>
@@ -94,7 +94,7 @@ export const WithErrorReplacingDescription: Story = {
     <div className="w-80">
       <Field orientation="vertical" data-invalid="true">
         <FieldLabel htmlFor="siret">SIRET</FieldLabel>
-        <UncontrolledInput id="siret" aria-invalid defaultValue="1234" />
+        <Input id="siret" aria-invalid defaultValue="1234" />
         <FieldDescription>14 chiffres.</FieldDescription>
         <FieldError>Le SIRET compte 14 chiffres. Vous le trouverez sur l’avis de situation INSEE de votre organisme.</FieldError>
       </Field>
@@ -108,7 +108,7 @@ export const WithSeveralErrors: Story = {
     <div className="w-80">
       <Field data-invalid="true">
         <FieldLabel htmlFor="password">Mot de passe</FieldLabel>
-        <UncontrolledInput id="password" type="password" aria-invalid defaultValue="abc" />
+        <Input id="password" type="password" aria-invalid defaultValue="abc" />
         <FieldDescription>12 caractères au moins.</FieldDescription>
         <FieldError
           errors={[
@@ -128,7 +128,7 @@ export const Disabled: Story = {
     <div className="w-80">
       <Field data-disabled="true">
         <FieldLabel htmlFor="disabled-email">E-mail</FieldLabel>
-        <UncontrolledInput id="disabled-email" disabled defaultValue="camille@example.fr" />
+        <Input id="disabled-email" disabled defaultValue="camille@example.fr" />
         <FieldDescription>Modifiable par le propriétaire de l’organisme.</FieldDescription>
       </Field>
     </div>
@@ -142,7 +142,7 @@ export const Horizontal: Story = {
       <Field orientation="horizontal">
         <FieldLabel htmlFor="email">Email</FieldLabel>
         <FieldContent>
-          <UncontrolledInput id="email" type="email" placeholder="jean@exemple.fr" />
+          <Input id="email" type="email" placeholder="jean@exemple.fr" />
         </FieldContent>
       </Field>
     </div>
@@ -186,7 +186,7 @@ export const Responsive: Story = {
       <FieldGroup>
         <Field orientation="responsive">
           <FieldLabel htmlFor="responsive-city">Ville</FieldLabel>
-          <UncontrolledInput id="responsive-city" placeholder="Lyon" />
+          <Input id="responsive-city" placeholder="Lyon" />
         </Field>
       </FieldGroup>
     </div>
@@ -229,14 +229,14 @@ export const FieldSetWithGroup: Story = {
           <Field>
             <FieldTitle>Prénom</FieldTitle>
             <FieldContent>
-              <UncontrolledInput defaultValue="Jean" />
+              <Input defaultValue="Jean" />
             </FieldContent>
           </Field>
           <FieldSeparator>ou</FieldSeparator>
           <Field>
             <FieldTitle>Nom</FieldTitle>
             <FieldContent>
-              <UncontrolledInput defaultValue="Dupont" />
+              <Input defaultValue="Dupont" />
             </FieldContent>
           </Field>
         </FieldGroup>
@@ -274,36 +274,36 @@ export const AllStates: Story = {
     <div className="grid w-[56rem] grid-cols-3 gap-x-8 gap-y-10">
       <Field>
         <FieldLabel htmlFor="all-default">Par défaut</FieldLabel>
-        <UncontrolledInput id="all-default" placeholder="Formation Excellence" />
+        <Input id="all-default" placeholder="Formation Excellence" />
       </Field>
       <Field>
         <FieldLabel htmlFor="all-filled">Rempli</FieldLabel>
-        <UncontrolledInput id="all-filled" defaultValue="Formation Excellence" />
+        <Input id="all-filled" defaultValue="Formation Excellence" />
       </Field>
       <Field>
         <FieldLabel htmlFor="all-description">Avec description</FieldLabel>
-        <UncontrolledInput id="all-description" defaultValue="73282932000074" />
+        <Input id="all-description" defaultValue="73282932000074" />
         <FieldDescription>14 chiffres.</FieldDescription>
       </Field>
       <Field data-invalid="true">
         <FieldLabel htmlFor="all-error">En erreur</FieldLabel>
-        <UncontrolledInput id="all-error" aria-invalid />
+        <Input id="all-error" aria-invalid />
         <FieldError>Ce champ est obligatoire.</FieldError>
       </Field>
       <Field data-invalid="true">
         <FieldLabel htmlFor="all-error-description">Erreur à la place de la description</FieldLabel>
-        <UncontrolledInput id="all-error-description" aria-invalid defaultValue="1234" />
+        <Input id="all-error-description" aria-invalid defaultValue="1234" />
         <FieldDescription>14 chiffres.</FieldDescription>
         <FieldError>Le SIRET compte 14 chiffres. Vous le trouverez sur l’avis de situation INSEE de votre organisme.</FieldError>
       </Field>
       <Field data-invalid="true">
         <FieldLabel htmlFor="all-errors">Plusieurs erreurs</FieldLabel>
-        <UncontrolledInput id="all-errors" type="password" aria-invalid defaultValue="abc" />
+        <Input id="all-errors" type="password" aria-invalid defaultValue="abc" />
         <FieldError errors={[{ message: 'Au moins 12 caractères.' }, { message: 'Au moins un chiffre.' }]} />
       </Field>
       <Field data-disabled="true">
         <FieldLabel htmlFor="all-disabled">Désactivé</FieldLabel>
-        <UncontrolledInput id="all-disabled" disabled defaultValue="camille@example.fr" />
+        <Input id="all-disabled" disabled defaultValue="camille@example.fr" />
         <FieldDescription>Modifiable par le propriétaire.</FieldDescription>
       </Field>
       <Field orientation="horizontal">

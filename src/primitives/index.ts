@@ -14,8 +14,6 @@ export { Badge, badgeVariants } from './badge';
 
 // ─── Input ───
 export { Input, inputClassName } from './input';
-export { ControlledInput, type ControlledInputProps } from './controlled-input';
-export { UncontrolledInput, type UncontrolledInputProps } from './uncontrolled-input';
 
 // ─── Label ───
 export { Label } from './label';
