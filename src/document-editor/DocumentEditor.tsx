@@ -442,7 +442,7 @@ export interface DocumentEditorProps {
   calculations?: EditorCalculations;
   /** Adresse de l'image de chaque variable image (`kind: 'image'`) : `null` aucune, absente tant qu'elle n'est pas connue. */
   imageValues?: Readonly<Record<string, string | null | undefined>>;
-  /** Remplace l'image d'une variable image depuis un bloc Image ; absent, « Remplacer » n'est pas proposé pour elle. */
+  /** Remplace l'image d'une variable image depuis un bloc Image ; absent, le menu « Modifier l’image » ne propose pas de la remplacer. */
   onReplaceVariableImage?: ReplaceVariableImage;
   /** Dépose un fichier pour un bloc Image ; absent, « Déposer une image » n'est pas proposé. */
   onUploadImage?: UploadImage;

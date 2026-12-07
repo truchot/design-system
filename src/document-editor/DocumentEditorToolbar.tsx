@@ -14,6 +14,7 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
   FLOATING_TOOLBAR_MENU_OFFSET,
   VariableMenu,
@@ -165,8 +166,9 @@ function setBlockType(editor: Editor, id: string): void {
  * - **Bloc** : son type (paragraphe, titre, liste), l'insertion d'une image
  *   ou d'un saut de page au curseur, et les flèches qui le déplacent ;
  * - **Image**, quand le bloc sélectionné est une image : « Modifier l’image »,
- *   qui choisit sa source (une variable image ou un fichier), et « Remplacer » (le texte n'y a rien à
- *   mettre en forme : gras, italique et variables disparaissent) ;
+ *   un seul menu pour changer de source (une variable image ou un fichier)
+ *   ou remplacer l'image de la variable (le texte n'y a rien à mettre en
+ *   forme : gras, italique et variables disparaissent) ;
  * - **Mise en forme** : gras, italique ;
  * - **Variables**, qui offre aussi « Créer une formule personnalisée » ;
  * - **Options du bloc** (⋮) : copier, couper, dupliquer, insérer, supprimer.
@@ -243,21 +245,21 @@ export const DocumentEditorToolbar = memo(function DocumentEditorToolbar({ edito
 });
 
 /**
- * Outils du bloc Image : « Modifier l'image », qui choisit sa source (les
- * variables image, ou un fichier ; la source actuelle est dans l'infobulle), et
- * « Remplacer », qui remplace l'image de la variable (là où l'application la
- * garde) ou dépose un nouveau fichier pour ce document.
+ * Outils du bloc Image : un seul bouton, « Modifier l'image », dont le menu
+ * propose une autre variable image, un fichier déposé pour ce document, ou le
+ * remplacement de l'image de la variable (là où l'application la garde, donc
+ * partout où elle sert). La source actuelle est dans l'infobulle.
  */
 function ImageTools({ editor, image }: { editor: Editor; image: ImageAttributes }) {
   const { variables, uploadImage, replaceVariableImage } = useImageEditing();
   const input = useRef<HTMLInputElement>(null);
   const [sending, setSending] = useState(false);
-  // Le fichier choisi devient la source (menu Source) ou remplace l'image actuelle (« Remplacer »).
-  const intent = useRef<'source' | 'replace'>('replace');
+  // Le fichier choisi devient la source du bloc (« Déposer un fichier ») ou l'image de la variable (« Remplacer »).
+  const intent = useRef<'source' | 'replace'>('source');
   const variable = image.variable ? variables.find((candidate) => candidate.key === image.variable) : undefined;
   const sourceLabel = variable?.label ?? (image.src ? 'Fichier' : 'Aucune');
-  // Un bloc vide n'a rien à remplacer : il se remplit par le menu Source (ou par ses propres boutons).
-  const canReplace = variable ? Boolean(replaceVariableImage) : Boolean(image.src && uploadImage);
+  const canReplaceVariable = Boolean(variable && replaceVariableImage);
+  const label = `Modifier l’image (source : ${sourceLabel})`;
 
   const send = async (file: File) => {
     setSending(true);
@@ -273,15 +275,22 @@ function ImageTools({ editor, image }: { editor: Editor; image: ImageAttributes 
     }
   };
 
+  const pickFile = (next: 'source' | 'replace') => {
+    intent.current = next;
+    input.current?.click();
+  };
+
   return (
     <BlockToolbarGroup label="Image">
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <BlockToolbarButton
-            label={`Modifier l’image (source : ${sourceLabel})`}
-            aria-label={`Modifier l’image (source : ${sourceLabel})`}
-            icon={ImageIcon}
+            label={label}
+            aria-label={label}
+            icon={sending ? Loader2 : ImageIcon}
             text="Modifier l’image"
+            disabled={sending}
+            className={sending ? '[&_svg:first-child]:animate-spin' : undefined}
             menu
           />
         </DropdownMenuTrigger>
@@ -297,34 +306,22 @@ function ImageTools({ editor, image }: { editor: Editor; image: ImageAttributes 
               {candidate.label}
             </DropdownMenuItem>
           ))}
+          {(uploadImage || canReplaceVariable) && variables.length > 0 && <DropdownMenuSeparator />}
           {uploadImage && (
-            <DropdownMenuItem
-              onSelect={() => {
-                intent.current = 'source';
-                input.current?.click();
-              }}
-            >
+            <DropdownMenuItem onSelect={() => pickFile('source')}>
               <Upload className="size-4" />
               Déposer un fichier…
             </DropdownMenuItem>
           )}
+          {canReplaceVariable && variable && (
+            <DropdownMenuItem onSelect={() => pickFile('replace')}>
+              <Upload className="size-4" />
+              Remplacer « {variable.label} »…
+            </DropdownMenuItem>
+          )}
         </DropdownMenuContent>
       </DropdownMenu>
-      {canReplace && (
-        <BlockToolbarButton
-          label="Remplacer l’image"
-          aria-label="Remplacer l’image"
-          text="Remplacer"
-          icon={sending ? Loader2 : Upload}
-          disabled={sending}
-          className={sending ? '[&_svg]:animate-spin' : undefined}
-          onClick={() => {
-            intent.current = 'replace';
-            input.current?.click();
-          }}
-        />
-      )}
-      {(uploadImage || canReplace) && <ImageFileInput ref={input} onFile={(file) => void send(file)} />}
+      {(uploadImage || canReplaceVariable) && <ImageFileInput ref={input} onFile={(file) => void send(file)} />}
     </BlockToolbarGroup>
   );
 }
