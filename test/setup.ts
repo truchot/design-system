@@ -16,6 +16,18 @@ if (typeof Element !== 'undefined') {
   Element.prototype.scrollIntoView ??= function scrollIntoView(): void {};
 }
 
+// ProseMirror mesure la sélection (coordsAtPos) quand un éditeur la fait
+// défiler en vue : jsdom n'a pas Range.getClientRects, et l'erreur, levée
+// hors du test, faisait échouer `npm test` une fois sur deux.
+if (typeof Range !== 'undefined') {
+  Range.prototype.getClientRects ??= function getClientRects(): DOMRectList {
+    return Object.assign([], { item: () => null }) as unknown as DOMRectList;
+  };
+  Range.prototype.getBoundingClientRect ??= function getBoundingClientRect(): DOMRect {
+    return new DOMRect(0, 0, 0, 0);
+  };
+}
+
 afterEach(() => {
   cleanup();
 });
