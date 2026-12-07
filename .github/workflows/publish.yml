@@ -1,0 +1,82 @@
+# Publie le package sur npm dès qu'une nouvelle version arrive sur main.
+#
+# À chaque push sur main, le job lit la version de package.json et regarde si
+# elle existe déjà sur npm. Si oui, il s'arrête là. Sinon, il vérifie le code
+# (types, tests, build : script prepublishOnly), publie, puis pose le tag
+# vX.Y.Z et crée la release GitHub.
+#
+# Authentification : « trusted publishing » npm (OIDC), sans jeton stocké.
+# La provenance est ajoutée automatiquement (dépôt et package publics).
+# Le nom de ce fichier (publish.yml) est déclaré côté npmjs.com : ne pas le
+# renommer sans mettre à jour le « Trusted Publisher » du package.
+name: Publication npm
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # tag et release GitHub
+      id-token: write # OIDC pour npm (trusted publishing)
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          # Le trusted publishing demande npm >= 11.5.1 : Node 24 l'embarque.
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          cache: npm
+
+      - name: Version déjà publiée ?
+        id: version
+        run: |
+          NAME=$(node -p "require('./package.json').name")
+          VERSION=$(node -p "require('./package.json').version")
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if [ "$(npm view "$NAME@$VERSION" version 2>/dev/null || true)" = "$VERSION" ]; then
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::$NAME@$VERSION est déjà sur npm, rien à publier."
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::$NAME@$VERSION n'est pas sur npm, publication."
+          fi
+          # Une préversion (1.0.0-beta.1) part sur le tag « next », pas « latest ».
+          case "$VERSION" in
+            *-*) echo "dist_tag=next" >> "$GITHUB_OUTPUT" ;;
+            *) echo "dist_tag=latest" >> "$GITHUB_OUTPUT" ;;
+          esac
+
+      - name: Installer
+        if: steps.version.outputs.publish == 'true'
+        run: npm ci
+
+      - name: Publier sur npm
+        if: steps.version.outputs.publish == 'true'
+        # prepublishOnly lance type:check, test et build avant l'envoi.
+        run: npm publish --tag "${{ steps.version.outputs.dist_tag }}"
+
+      - name: Tag et release GitHub
+        if: steps.version.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v${{ steps.version.outputs.version }}
+          PRERELEASE: ${{ steps.version.outputs.dist_tag == 'next' && '--prerelease' || '' }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "::notice::La release $TAG existe déjà."
+          else
+            gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" --generate-notes $PRERELEASE
+          fi
