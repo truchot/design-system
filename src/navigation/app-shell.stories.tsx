@@ -282,14 +282,12 @@ function PlaceholderContent() {
 interface AppShellProps {
   variant?: Variant;
   collapsible?: 'offcanvas' | 'icon' | 'none';
-  side?: 'left' | 'right';
   defaultOpen?: boolean;
 }
 
 function AppShell({
   variant = 'sidebar',
   collapsible = 'offcanvas',
-  side = 'left',
   defaultOpen = true,
 }: AppShellProps) {
   return (
@@ -301,7 +299,6 @@ function AppShell({
       <Sidebar
         variant={variant}
         collapsible={collapsible}
-        side={side}
         className={cn(
           variant === 'sidebar' && 'border-sidebar-border bg-sidebar',
           variant === 'floating' && '[&_[data-slot=sidebar-inner]]:bg-sidebar',
@@ -323,7 +320,6 @@ function AppShell({
         className={cn(
           'bg-background',
           variant === 'inset' && 'md:rounded-xl md:shadow-sm',
-          side === 'right' && 'order-first',
         )}
       >
         <PageHeader />
@@ -356,12 +352,6 @@ export const Flottante: Story = {
 export const RepliableEnIcones: Story = {
   name: 'Repliable en icônes',
   render: () => <AppShell variant="inset" collapsible="icon" defaultOpen={false} />,
-};
-
-/** La barre latérale à droite du contenu. */
-export const ADroite: Story = {
-  name: 'À droite',
-  render: () => <AppShell side="right" />,
 };
 
 /** Une barre d'en-tête pleine largeur, la barre latérale dessous. */
