@@ -48,7 +48,7 @@ export interface OrganisationSwitcherProps {
    */
   addOrganisationHref?: string
   /**
-   * `sidebar` (default): trigger styled for the dark app sidebar, rendered
+   * `sidebar` (default): trigger styled for the app sidebar, rendered
    * inside a `SidebarProvider`. `surface`: trigger styled for a light surface
    * (page content, cards), usable without any sidebar context; the menu opens
    * below the trigger.

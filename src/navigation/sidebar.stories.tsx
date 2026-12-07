@@ -55,7 +55,7 @@ export const Default: Story = {
           <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton size="lg">
-                <div className="flex size-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
+                <div className="flex size-8 items-center justify-center rounded-md bg-sidebar-foreground text-sidebar">
                   O
                 </div>
                 <div className="flex flex-col">
@@ -119,7 +119,7 @@ export const WithSubmenu: Story = {
           <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton size="lg">
-                <div className="flex size-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
+                <div className="flex size-8 items-center justify-center rounded-md bg-sidebar-foreground text-sidebar">
                   O
                 </div>
                 <span className="font-semibold">Acme</span>
