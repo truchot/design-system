@@ -11,22 +11,22 @@ export class DocumentEditorDsl {
     await this.driver.open(setup);
   }
 
-  async theLogoBlockShowsTheImage(url: string): Promise<void> {
-    expect(await this.driver.logoImage()).toBe(url);
+  async theImageBlockShows(url: string, name: string): Promise<void> {
+    expect(await this.driver.shownImage()).toBe(url);
+    expect(await this.driver.shownImageName()).toBe(name);
   }
 
-  async theLogoBlockShowsTheExample(text: string): Promise<void> {
-    expect(await this.driver.logoImage()).toBeNull();
-    expect(await this.driver.logoExample()).toBe(text);
+  async theImageBlockShowsTheExample(text: string): Promise<void> {
+    expect(await this.driver.shownImage()).toBeNull();
+    expect(await this.driver.imageExample()).toBe(text);
   }
 
-  async theLogoBlockIsCalled(label: string): Promise<void> {
-    expect(await this.driver.logoImageName()).toBe(label);
+  async theMissingImageSays(hint: string): Promise<void> {
+    expect(await this.driver.imageHint()).toBe(hint);
+  }
+
+  async theBlockTypesInclude(label: string): Promise<void> {
     expect(await this.driver.blockTypes()).toContain(label);
-  }
-
-  async theMissingLogoSays(hint: string): Promise<void> {
-    expect(await this.driver.logoHint()).toBe(hint);
   }
 
   async theDocumentShowsThePills(labels: string[]): Promise<void> {

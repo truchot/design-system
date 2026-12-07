@@ -19,8 +19,8 @@ import { PageFooter } from './extensions/PageFooter';
 import { AutoPagination } from './extensions/AutoPagination';
 import { PAGE_GAP_PX, PAGE_HEIGHT_PX } from './model/PageGeometry';
 import { SignatureBlock } from './extensions/SignatureBlock';
-import { OrganizationLogo } from './extensions/OrganizationLogo';
-import { DEFAULT_LOGO_HINT, DEFAULT_LOGO_LABEL, DocumentLogoContext } from './extensions/OrganizationLogoView';
+import { ImageBlock } from './extensions/ImageBlock';
+import { ImageEditingContext, type ImageEditing, type ReplaceVariableImage, type UploadImage } from './imageEditing';
 import { FormulaCatalogContext } from './formula/formulaCatalog';
 import { StyledParagraph } from './extensions/ParagraphStyle';
 import { emptyPageDocument, type TiptapDocument } from './model/TemplateContent';
@@ -262,8 +262,73 @@ function generateEditorCSS(
       pointer-events: none;
     }
 
-    /* Logo : l'exemple montré tant qu'aucun logo n'est connu */
-    ${s('.organization-logo-example')} {
+    /* Bloc Image : il épouse l'image, sa sélection l'entoure, pas toute la largeur de la page */
+    ${s('[data-type="image"]')} {
+      width: fit-content;
+      max-width: 100%;
+    }
+    ${s('.image-block-frame')} {
+      position: relative;
+      display: block;
+    }
+    /* Comme Figma : survol = contour fin, sélection = cadre fin collé à l'image, sans arrondi */
+    ${s('[data-type="image"]:hover .image-block-frame')} {
+      outline: 1px solid var(--ring, #6366f1);
+    }
+    ${s('.ProseMirror-selectednode > [data-type="image"]')} {
+      outline: 1px solid var(--ring, #6366f1);
+      outline-offset: 0;
+    }
+    /* Une poignée carrée à chaque coin, centrée sur le coin ; glisser redimensionne, proportions gardées */
+    ${s('.image-block-handle')} {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border: 1px solid var(--ring, #6366f1);
+      border-radius: 1px;
+      background: white;
+      touch-action: none;
+      z-index: 1;
+    }
+    ${s('.image-block-handle.is-top')} { top: -4px; }
+    ${s('.image-block-handle.is-bottom')} { bottom: -4px; }
+    ${s('.image-block-handle.is-left')} { left: -4px; }
+    ${s('.image-block-handle.is-right')} { right: -4px; }
+    ${s('.image-block-handle.is-top.is-left')}, ${s('.image-block-handle.is-bottom.is-right')} { cursor: nwse-resize; }
+    ${s('.image-block-handle.is-top.is-right')}, ${s('.image-block-handle.is-bottom.is-left')} { cursor: nesw-resize; }
+    /* Zone de prise plus large que le carré, surtout au doigt */
+    ${s('.image-block-handle')}::before {
+      content: '';
+      position: absolute;
+      inset: -8px;
+    }
+    @media (pointer: coarse) {
+      ${s('.image-block-handle')} { width: 12px; height: 12px; }
+      ${s('.image-block-handle.is-top')} { top: -6px; }
+      ${s('.image-block-handle.is-bottom')} { bottom: -6px; }
+      ${s('.image-block-handle.is-left')} { left: -6px; }
+      ${s('.image-block-handle.is-right')} { right: -6px; }
+      ${s('.image-block-handle')}::before { inset: -14px; }
+    }
+    /* La taille sous le calque, comme Figma : pastille pleine, chiffres tabulaires */
+    ${s('.image-block-size')} {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 1px 4px;
+      border-radius: 2px;
+      background: var(--ring, #6366f1);
+      color: white;
+      font: 500 11px/16px var(--font-sans, system-ui), sans-serif;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+    }
+    /* L'exemple montré tant que la variable n'a pas d'image */
+    ${s('.image-block-example')} {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -273,10 +338,25 @@ function generateEditorCSS(
       font-size: 12px;
       user-select: none;
     }
-    ${s('[data-type="organization-logo"].ProseMirror-selectednode')} {
-      outline: 2px solid var(--ring, #6366f1);
-      outline-offset: 4px;
-      border-radius: 4px;
+    /* Bloc vide : choisir une image */
+    ${s('.image-block-empty')} {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 16px;
+      border: 1px dashed var(--border, #d1d5db);
+      border-radius: 8px;
+      user-select: none;
+    }
+    ${s('.image-block-empty-title')} {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted-foreground, #6b7280);
+    }
+    ${s('.image-block-empty-choices')} {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     /* Signature block */
@@ -360,12 +440,14 @@ export interface DocumentEditorProps {
   onInsertVariable?: (key: string) => void;
   /** Les calculs enregistrés et leur catalogue : avec eux, l'éditeur propose « Formule » (ou « = ») et la carte d'une pastille de calcul. */
   calculations?: EditorCalculations;
-  /** L'image que montre le bloc « Logo » (`null` : aucune). */
-  logoUrl?: string | null;
-  /** Le nom du bloc logo : dans le menu des types de bloc et en texte alternatif (« Logo » par défaut). */
-  logoLabel?: string;
-  /** La consigne au survol du bloc logo quand il n'y a pas de logo (où le déposer, par exemple). */
-  logoHint?: string;
+  /** Adresse de l'image de chaque variable image (`kind: 'image'`) : `null` aucune, absente tant qu'elle n'est pas connue. */
+  imageValues?: Readonly<Record<string, string | null | undefined>>;
+  /** Remplace l'image d'une variable image depuis un bloc Image ; absent, le menu « Modifier l’image » ne propose pas de la remplacer. */
+  onReplaceVariableImage?: ReplaceVariableImage;
+  /** Dépose un fichier pour un bloc Image ; absent, « Déposer une image » n'est pas proposé. */
+  onUploadImage?: UploadImage;
+  /** La variable image que devient un ancien bloc logo (`organizationLogo`) d'un document enregistré avant le bloc Image. */
+  logoVariable?: string;
   /** Texte d'attente d'une page vide. */
   placeholder?: string;
   /** Texte d'attente du pied de page. */
@@ -390,9 +472,10 @@ export function DocumentEditor({
   variables,
   onInsertVariable,
   calculations,
-  logoUrl,
-  logoLabel = DEFAULT_LOGO_LABEL,
-  logoHint = DEFAULT_LOGO_HINT,
+  imageValues,
+  onReplaceVariableImage,
+  onUploadImage,
+  logoVariable,
   placeholder = 'Commencez \u00e0 r\u00e9diger votre document...',
   footerPlaceholder = 'Pied de page \u2014 coordonn\u00e9es, mentions l\u00e9gales...',
   className = 'h-[calc(100vh-10rem)]',
@@ -400,7 +483,7 @@ export function DocumentEditor({
   const uid = useId();
   const scopeClass = `doc-editor-${uid.replace(/:/g, '')}`;
   const editorCSS = useMemo(() => generateEditorCSS(scopeClass, documentStyle), [scopeClass, documentStyle]);
-  const logo = useMemo(() => ({ url: logoUrl, label: logoLabel, hint: logoHint }), [logoUrl, logoLabel, logoHint]);
+  const documentOptions = useMemo(() => ({ logoVariable }), [logoVariable]);
 
   // Stable ref for onUpdate to avoid Tiptap listener re-attachment on every render
   const onUpdateRef = useRef(onUpdate);
@@ -441,7 +524,7 @@ export function DocumentEditor({
       PageFooter,
       AutoPagination,
       SignatureBlock,
-      OrganizationLogo,
+      ImageBlock,
       // Les blocs d'un modèle sont les enfants d'une page ou de son pied de
       // page : ils se déplacent, se dupliquent et se suppriment là, sans en sortir.
       BlockActions.configure({ containers: ['page', 'pageFooter'] }),
@@ -460,7 +543,7 @@ export function DocumentEditor({
         includeChildren: true,
       }),
     ],
-    content: toEditorDocument(content ?? emptyPageDoc),
+    content: toEditorDocument(content ?? emptyPageDoc, documentOptions),
     editable,
     // Les feuilles s'impriment en clair : elles restent claires en mode sombre,
     // et ce qu'elles contiennent (pastilles de variable…) aussi. La barre
@@ -474,10 +557,10 @@ export function DocumentEditor({
   useEffect(() => {
     if (editor && content) {
       if (!isContentEqual(toStoredDocument(editor.getJSON() as TiptapDocument), content)) {
-        editor.commands.setContent(toEditorDocument(content));
+        editor.commands.setContent(toEditorDocument(content, documentOptions));
       }
     }
-  }, [editor, content]);
+  }, [editor, content, documentOptions]);
 
   // The generated page-simulation CSS is injected here rather than rendered
   // as JSX `<style nonce={...}>`.
@@ -528,6 +611,19 @@ export function DocumentEditor({
     if (tr.docChanged) editor.view.dispatch(tr.setMeta('addToHistory', false).setMeta('preventUpdate', true));
   }, [editor, labelsSignature]);
 
+  // Les variables image et ce que l'application sait en faire, pour les blocs Image et leur barre.
+  const imageEditing = useMemo<ImageEditing>(
+    () => ({
+      variables: (variables ?? [])
+        .filter((variable) => variable.kind === 'image')
+        .map((variable) => ({ key: variable.key, label: variable.label, url: imageValues?.[variable.key] })),
+      uploadImage: onUploadImage,
+      replaceVariableImage: onReplaceVariableImage,
+    }),
+    [variables, imageValues, onUploadImage, onReplaceVariableImage],
+  );
+  const textVariables = useMemo(() => variables?.filter((variable) => variable.kind !== 'image'), [variables]);
+
   const surfaceRef = useRef<HTMLDivElement>(null);
   const blockAnchor = useSelectedBlockAnchor(editor, surfaceRef);
   const pointed = usePointedCalculation(editor, surfaceRef, calculations?.saved ?? []);
@@ -569,20 +665,19 @@ export function DocumentEditor({
         {/* The formatting toolbar floats over the block being written, in the
             same coordinates as the pages: it scrolls with them. */}
         <div ref={surfaceRef} data-document-surface className="relative">
-          <DocumentLogoContext.Provider value={logo}>
+          <ImageEditingContext.Provider value={imageEditing}>
             <EditorContent editor={editor} />
-          </DocumentLogoContext.Provider>
-          {editable && blockAnchor !== null && (
-            <FloatingToolbar anchor={blockAnchor}>
-              <DocumentEditorToolbar
-                editor={editor}
-                variables={variables}
-                onInsertVariable={onInsertVariable ?? handleInsertVariable}
-                onOpenFormula={calculations ? () => setComposer({ editing: null }) : undefined}
-                logoLabel={logoLabel}
-              />
-            </FloatingToolbar>
-          )}
+            {editable && blockAnchor !== null && (
+              <FloatingToolbar anchor={blockAnchor}>
+                <DocumentEditorToolbar
+                  editor={editor}
+                  variables={textVariables}
+                  onInsertVariable={onInsertVariable ?? handleInsertVariable}
+                  onOpenFormula={calculations ? () => setComposer({ editing: null }) : undefined}
+                />
+              </FloatingToolbar>
+            )}
+          </ImageEditingContext.Provider>
           {calculations && composer && (
             <FormulaCatalogContext.Provider value={calculations.catalog}>
             <FormulaComposer

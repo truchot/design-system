@@ -15,4 +15,9 @@ export interface TemplateVariableData {
   defaultValue?: string;
   /** Titre de la section du menu Variables où elle se range (« Vos formules ») ; aucun pour les données. */
   group?: string;
+  /**
+   * `image` : une image (son adresse), source d'un bloc Image, jamais écrite
+   * dans le texte ; `text` (par défaut) : un texte, inséré dans le texte.
+   */
+  kind?: 'text' | 'image';
 }

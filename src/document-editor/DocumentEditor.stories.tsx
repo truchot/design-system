@@ -2,23 +2,25 @@ import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { DocumentEditor } from './DocumentEditor';
-import { trainingFormulaCatalog, trainingVariables } from './__fixtures__/trainingCatalog';
+import { trainingFormulaCatalog, trainingImageVariables, trainingVariables } from './__fixtures__/trainingCatalog';
+import type { UploadImage } from './imageEditing';
 import type { EditorCalculation, EditorCalculations } from './formula/editorCalculations';
 import { normalizeCalculationName } from './formula/engine/calculationName';
 import type { TiptapDocument, TiptapNode } from './model/TemplateContent';
 
 /**
  * L'éditeur de modèles de documents : des pages A4 qui se paginent seules, un
- * pied de page répété, un bloc logo, des blocs signature, des variables en
- * pastilles et des formules calculées.
+ * pied de page répété, des blocs Image redimensionnables, des blocs
+ * signature, des variables en pastilles et des formules calculées.
  *
  * Tout ce qui est métier vient de l'application, par les props : les
  * variables, le catalogue des données chiffrées et leurs valeurs d'exemple,
- * l'enregistrement des formules, le logo. Ces stories prennent un dossier de
- * formation pour exemple et gardent les formules en mémoire.
+ * l'enregistrement des formules, les images et leur dépôt. Ces stories
+ * prennent un dossier de formation pour exemple et gardent formules et images
+ * en mémoire.
  *
  * **Se compose de** :
- * - la surface TipTap et ses blocs : pages (`page`, `pageFooter`), `organizationLogo`,
+ * - la surface TipTap et ses blocs : pages (`page`, `pageFooter`), `image`,
  *   `signatureBlock`, `templateVariable` (Éditeur de documents/Blocs) ;
  * - la pagination automatique (`AutoPagination`) et le saut de page (`PageBreakCommands`) ;
  * - `FloatingToolbar` (Briques/Barre flottante) qui porte `DocumentEditorToolbar`
@@ -49,7 +51,7 @@ const CONTRACT: TiptapDocument = {
     {
       type: 'page',
       content: [
-        { type: 'organizationLogo' },
+        { type: 'image', attrs: { variable: 'org_logo', src: null, width: null } },
         { type: 'heading', attrs: { level: 1 }, content: [text('Convention de formation professionnelle')] },
         paragraph(text('Entre l’organisme '), text('{{org_name}}'), text(', SIRET '), text('{{org_siret}}'), text(', et le client signataire.')),
         { type: 'heading', attrs: { level: 2 }, content: [text('Article 1 — Objet')] },
@@ -88,10 +90,15 @@ function useInMemoryCalculations(): EditorCalculations {
   };
 }
 
+/** Ce que fait une application : elle garde les images déposées (ici, en mémoire du navigateur). */
+const uploadInMemory: UploadImage = async (file) => ({ url: URL.createObjectURL(file) });
+
 function Playground({ content, withLogo }: { content: TiptapDocument | null; withLogo: boolean }) {
   const calculations = useInMemoryCalculations();
+  const [logo, setLogo] = React.useState<string | null>(withLogo ? '/logo.svg' : null);
   const variables = [
     ...trainingVariables,
+    ...trainingImageVariables,
     ...calculations.saved.map((calculation) => ({ key: calculation.key, label: calculation.name, group: 'Vos formules' })),
   ];
   return (
@@ -101,7 +108,12 @@ function Playground({ content, withLogo }: { content: TiptapDocument | null; wit
         onUpdate={() => undefined}
         variables={variables}
         calculations={calculations}
-        logoUrl={withLogo ? '/logo.svg' : null}
+        imageValues={{ org_logo: logo }}
+        onUploadImage={uploadInMemory}
+        onReplaceVariableImage={async (_key, file) => {
+          setLogo(URL.createObjectURL(file));
+          return null;
+        }}
         placeholder="Rédigez votre convention…"
         className="h-[calc(100svh-3rem)]"
       />
@@ -117,7 +129,7 @@ export const Default: Story = {
   render: () => <Playground content={CONTRACT} withLogo />,
 };
 
-/** Sans logo fourni, le bloc logo montre un exemple à la place. */
+/** Sans image pour sa variable, le bloc Image montre un exemple à sa place. */
 export const WithoutLogo: Story = {
   name: 'Sans logo',
   args,

@@ -28,3 +28,6 @@ export const trainingFormulaCatalog: FormulaCatalog = {
 
 /** Les variables que le menu « Variables » propose. */
 export const trainingVariables: TemplateVariableData[] = DATA.map(({ key, label }) => ({ key, label }));
+
+/** Les variables image, sources des blocs Image ; l'application donne leur adresse (`imageValues`). */
+export const trainingImageVariables: TemplateVariableData[] = [{ key: 'org_logo', label: 'Logo de l’organisme', kind: 'image' }];

@@ -2,52 +2,58 @@ import { describe, test } from 'vitest';
 import { withDocumentEditor } from './document-editor.dsl';
 
 // Layer 1 — test cases in the words of an application that embeds the
-// document editor: it hands over its content, its variables, its logo and,
+// document editor: it hands over its content, its variables, its images and,
 // if it wants, its formulas. The editor knows no business of its own.
 
 const VARIABLES = [
   { key: 'org_name', label: 'Nom de l’organisme' },
   { key: 'training_title', label: 'Intitulé de la formation' },
 ];
+const IMAGE_VARIABLES = [{ key: 'org_logo', label: 'Logo de l’organisme' }];
 
 describe('Éditeur de documents, tel qu’une application l’embarque — acceptance', () => {
-  test('AC-D1: le bloc « Logo » montre l’image que l’application donne', async () => {
-    await withDocumentEditor(async (app) => {
-      await app.aDocument({ paragraphs: ['Convention'], withLogoBlock: true, logoUrl: 'https://example.com/logo.png' });
-
-      await app.theLogoBlockShowsTheImage('https://example.com/logo.png');
-    });
-  });
-
-  test('AC-D2: sans logo, un exemple de même taille tient sa place', async () => {
-    await withDocumentEditor(async (app) => {
-      await app.aDocument({ paragraphs: ['Convention'], withLogoBlock: true, logoUrl: null });
-
-      await app.theLogoBlockShowsTheExample('Votre logo');
-    });
-  });
-
-  test('AC-D7: le bloc logo porte le nom que l’application lui donne, et dit où déposer le logo', async () => {
+  test('AC-D1: un bloc Image montre l’image que l’application donne pour sa variable, nommée par son libellé', async () => {
     await withDocumentEditor(async (app) => {
       await app.aDocument({
         paragraphs: ['Convention'],
-        withLogoBlock: true,
-        logoUrl: 'https://example.com/logo.png',
-        logoLabel: 'Logo de l’organisme',
+        withImageBlockOf: 'org_logo',
+        imageVariables: IMAGE_VARIABLES,
+        imageValues: { org_logo: 'https://example.com/logo.png' },
       });
+
+      await app.theImageBlockShows('https://example.com/logo.png', 'Logo de l’organisme');
+    });
+  });
+
+  test('AC-D2: sans image pour sa variable, un exemple à son nom tient sa place et dit où la déposer', async () => {
+    await withDocumentEditor(async (app) => {
+      await app.aDocument({
+        paragraphs: ['Convention'],
+        withImageBlockOf: 'org_logo',
+        imageVariables: IMAGE_VARIABLES,
+        imageValues: { org_logo: null },
+      });
+
+      await app.theImageBlockShowsTheExample('Logo de l’organisme');
+      await app.theMissingImageSays('Aucune image pour « Logo de l’organisme » : déposez-la pour qu’elle s’imprime ici.');
+    });
+  });
+
+  test('AC-D7: un ancien bloc logo s’ouvre en bloc Image de la variable que l’application désigne ; les variables image restent hors du menu « Variables »', async () => {
+    await withDocumentEditor(async (app) => {
+      await app.aDocument({
+        paragraphs: ['Convention'],
+        withLegacyLogoBlock: true,
+        variables: VARIABLES,
+        imageVariables: IMAGE_VARIABLES,
+        imageValues: { org_logo: 'https://example.com/logo.png' },
+        logoVariable: 'org_logo',
+      });
+
+      await app.theImageBlockShows('https://example.com/logo.png', 'Logo de l’organisme');
       await app.theAuthorEntersTheDocument();
-
-      await app.theLogoBlockIsCalled('Logo de l’organisme');
-    });
-    await withDocumentEditor(async (app) => {
-      await app.aDocument({
-        paragraphs: ['Convention'],
-        withLogoBlock: true,
-        logoUrl: null,
-        logoHint: 'Déposez votre logo dans Paramètres : il s’imprimera ici.',
-      });
-
-      await app.theMissingLogoSays('Déposez votre logo dans Paramètres : il s’imprimera ici.');
+      await app.theBlockTypesInclude('Image');
+      await app.theVariablesMenuOffers(['Nom de l’organisme', 'Intitulé de la formation']);
     });
   });
 

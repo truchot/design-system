@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { DocumentEditor } from './DocumentEditor';
-import { trainingVariables } from './__fixtures__/trainingCatalog';
+import { trainingImageVariables, trainingVariables } from './__fixtures__/trainingCatalog';
 import type { TiptapDocument, TiptapNode } from './model/TemplateContent';
 
 /**
@@ -24,25 +24,54 @@ function page(...content: TiptapNode[]): TiptapDocument {
 function Example({ content, logoUrl }: { content: TiptapDocument; logoUrl?: string | null }) {
   return (
     <div className="bg-muted/40 p-6">
-      <DocumentEditor content={content} onUpdate={() => undefined} variables={trainingVariables} logoUrl={logoUrl} className="h-[560px]" />
+      <DocumentEditor
+        content={content}
+        onUpdate={() => undefined}
+        variables={[...trainingVariables, ...trainingImageVariables]}
+        imageValues={{ org_logo: logoUrl }}
+        onUploadImage={async (file) => ({ url: URL.createObjectURL(file) })}
+        className="h-[560px]"
+      />
     </div>
   );
 }
 
+function image(attrs: { variable?: string; src?: string; width?: number }): TiptapNode {
+  return { type: 'image', attrs: { variable: attrs.variable ?? null, src: attrs.src ?? null, width: attrs.width ?? null } };
+}
+
 const args = { content: null, onUpdate: () => undefined };
 
-/** `organizationLogo` : le logo fourni par l'application (`logoUrl`), dans une boîte fixe. */
-export const Logo: Story = {
-  name: 'Bloc logo',
+/**
+ * `image` d'une variable image : l'image que l'application donne pour elle
+ * (`imageValues`), dans une boîte par défaut ; sélectionnée, ses coins la
+ * redimensionnent, proportions gardées.
+ */
+export const Image: Story = {
+  name: 'Bloc Image',
   args,
-  render: () => <Example content={page({ type: 'organizationLogo' })} logoUrl="/logo.svg" />,
+  render: () => <Example content={page(image({ variable: 'org_logo' }))} logoUrl="/logo.svg" />,
 };
 
-/** Sans logo fourni, le bloc montre un exemple : la place est réservée. */
-export const LogoExample: Story = {
-  name: 'Bloc logo, sans logo fourni',
+/** Sans image pour sa variable, le bloc montre un exemple à son nom : la place est réservée. */
+export const ImageExample: Story = {
+  name: 'Bloc Image, sans image fournie',
   args,
-  render: () => <Example content={page({ type: 'organizationLogo' })} logoUrl={null} />,
+  render: () => <Example content={page(image({ variable: 'org_logo' }))} logoUrl={null} />,
+};
+
+/** Un bloc Image vide propose les variables image et, si l'application le permet, le dépôt d'un fichier. */
+export const EmptyImage: Story = {
+  name: 'Bloc Image vide',
+  args,
+  render: () => <Example content={page(image({}))} logoUrl="/logo.svg" />,
+};
+
+/** Une largeur choisie (en points) : la hauteur suit les proportions de l'image. */
+export const SizedImage: Story = {
+  name: 'Bloc Image, largeur choisie',
+  args,
+  render: () => <Example content={page(image({ variable: 'org_logo', width: 200 }))} logoUrl="/logo.svg" />,
 };
 
 /** `signatureBlock` : deux colonnes de signature, aux titres modifiables (variables comprises). */
