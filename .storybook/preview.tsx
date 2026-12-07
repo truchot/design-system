@@ -4,10 +4,37 @@ import './preview.css';
 
 /**
  * Les deux modes côte à côte : chaque moitié porte `.light` ou `.dark`, que les
- * tokens et la variante `dark:` savent lire sur n'importe quel ancêtre. Les
- * fenêtres, menus et toasts s'ouvrent dans <body>, hors des deux moitiés : ils
- * restent en clair, choisir « Sombre » pour les voir en sombre.
+ * tokens et la variante `dark:` savent lire sur n'importe quel ancêtre.
+ *
+ * Les tooltips, menus, fenêtres et toasts s'ouvrent dans un portail sous <body>,
+ * hors des deux moitiés. Pour qu'ils prennent le mode de la moitié d'où ils
+ * viennent, on retient la moitié du dernier survol, clic ou focus, et on pose
+ * `.light` ou `.dark` sur chaque portail ajouté à <body>.
  */
+let sideBySide = false;
+let lastHalf: 'light' | 'dark' = 'light';
+
+if (typeof document !== 'undefined') {
+  const track = (e: Event) => {
+    const el = e.target instanceof Element ? e.target : null;
+    const half = el?.closest('.sb-side-by-side > .light, .sb-side-by-side > .dark');
+    if (half) lastHalf = half.classList.contains('dark') ? 'dark' : 'light';
+  };
+  for (const type of ['pointerover', 'pointerdown', 'focusin']) {
+    document.addEventListener(type, track, true);
+  }
+  new MutationObserver((records) => {
+    if (!sideBySide) return;
+    for (const r of records) {
+      for (const node of r.addedNodes) {
+        if (!(node instanceof HTMLElement) || node.id === 'storybook-root' || node.tagName === 'SCRIPT') continue;
+        node.classList.remove('light', 'dark');
+        node.classList.add(lastHalf);
+      }
+    }
+  }).observe(document.body, { childList: true });
+}
+
 function SideBySide({ children }: { children: () => React.ReactNode }) {
   return (
     <div className="sb-side-by-side">
@@ -40,6 +67,7 @@ const preview: Preview = {
     (Story, context) => {
       const theme = context.globals.theme;
       document.documentElement.classList.toggle('dark', theme === 'dark');
+      sideBySide = theme === 'side-by-side';
       if (theme !== 'side-by-side') return <Story />;
       return <SideBySide>{() => <Story />}</SideBySide>;
     },
