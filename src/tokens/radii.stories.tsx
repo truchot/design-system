@@ -1,8 +1,27 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { tokensWithPrefix } from './_docs/css-tokens';
-import { stepOf, TokenPage, TokenSection, TokenSource, TokenValue } from './_docs/token-kit';
+import { stepOf, TokenName, TokenPage, TokenSection, TokenSource, TokenValue } from './_docs/token-kit';
 
-const radii = tokensWithPrefix('radius-');
+/** Rayons nommés par rôle : ce que lit un composant. */
+const ROLES = [
+  { name: 'control', use: 'Bouton, champ, case' },
+  { name: 'surface', use: 'Carte, panneau' },
+  { name: 'overlay', use: 'Menu, fenêtre, info-bulle' },
+  { name: 'pill', use: 'Pastille, badge' },
+] as const;
+
+/** La classe de chaque rôle, écrite en entier pour que Tailwind la génère. */
+const ROLE_CLASS: Record<(typeof ROLES)[number]['name'], string> = {
+  control: 'rounded-(--radius-control)',
+  surface: 'rounded-(--radius-surface)',
+  overlay: 'rounded-(--radius-overlay)',
+  pill: 'rounded-(--radius-pill)',
+};
+
+const roleTokens = new Map(tokensWithPrefix('radius-').map((token) => [token.name, token]));
+
+/** Paliers de Tailwind (`rounded-sm`…), hors primitives (`--radius-1`) et rôles. */
+const radii = tokensWithPrefix('radius-').filter((token) => /^radius-(\d?xs|\d?xl|sm|md|lg)$/.test(token.name));
 
 /**
  * Chaque palier s'affiche avec sa vraie classe `rounded-*`, écrite en entier
@@ -40,6 +59,26 @@ function RadiiPage() {
         </p>
       }
     >
+      <TokenSection title="Rôles : ce que lit un composant">
+        <p className="text-sm text-muted-foreground">
+          Un composant écrit <code>rounded-(--radius-control)</code>, pas <code>rounded-sm</code> : le rôle se lit dans
+          le code, et un thème change tous les boutons d&apos;un coup. Chaque rôle pointe sur une primitive,{' '}
+          <code>--radius-1</code> à <code>--radius-4</code> ou <code>--radius-full</code>.
+        </p>
+        <div className="flex flex-wrap gap-6">
+          {ROLES.map(({ name, use }) => {
+            const token = roleTokens.get(`radius-${name}`);
+            return (
+              <div key={name} className="flex w-40 flex-col gap-2">
+                <div className={`h-24 w-32 border border-brand/40 bg-brand/15 ${ROLE_CLASS[name]}`} />
+                <TokenName name={`radius-${name}`} />
+                <span className="text-sm text-muted-foreground">{use}</span>
+                {token && <TokenValue value={token.value} />}
+              </div>
+            );
+          })}
+        </div>
+      </TokenSection>
       {CORNER_STYLES.map(({ style, title }) => (
         <TokenSection key={style} title={title}>
           <div data-corner-style={style} className="flex flex-wrap gap-6">

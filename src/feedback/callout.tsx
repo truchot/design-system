@@ -23,15 +23,15 @@ import { cn } from "../utils"
  */
 const calloutVariants = cva("relative flex w-full", {
   variants: {
-    // Le texte du ton prend sa nuance `-dark`, la seule qui tienne 4,5:1 sur
+    // Le texte du ton prend sa nuance `-strong`, la seule qui tienne 4,5:1 sur
     // la teinte du fond ; la couleur du ton elle-même reste aux icônes
     // (`toneMarker`). Même règle que StatusPill.
     tone: {
-      info: "text-info-dark",
-      success: "text-success-dark",
-      warning: "text-warning-dark",
-      danger: "text-destructive-dark",
-      brand: "text-brand-dark",
+      info: "text-info-strong",
+      success: "text-success-strong",
+      warning: "text-warning-strong",
+      danger: "text-destructive-strong",
+      brand: "text-brand-strong",
       neutral: "text-foreground",
     },
     appearance: {
@@ -98,7 +98,7 @@ const iconSizeClass: Record<NonNullable<CalloutProps["size"]>, string> = {
 export interface CalloutProps
   extends Omit<React.HTMLAttributes<HTMLDivElement>, "title">,
     VariantProps<typeof calloutVariants> {
-  /** Heading rendered in the tone's `-dark` text color. */
+  /** Heading rendered in the tone's `-strong` text color. */
   title?: React.ReactNode
   /** Override the default tone icon, or pass `false` to hide it. */
   icon?: LucideIcon | false

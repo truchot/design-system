@@ -38,7 +38,7 @@ doit s'afficher juste en clair comme en sombre, sans retouche de l'application.
 - **Couleurs : des tokens, jamais de valeurs.** Pas de `bg-white`, `text-black`,
   `bg-red-500`, de hex ni de `rgb()` dans un composant. On utilise les tokens
   sémantiques (`bg-card`, `text-foreground`, `bg-destructive`, `bg-overlay/50`…).
-  Une teinte d'état s'écrit `bg-<ton>/15 border-<ton>/30 text-<ton>-dark`.
+  Une teinte d'état s'écrit `bg-<ton>/15 border-<ton>/30 text-<ton>-strong`.
 - **Un token = deux valeurs.** Tout token de `:root, .light` a sa valeur dans
   `.dark` (`tokens.css`).
 - **`.dark` sur un ancêtre** active le mode sombre ; **`.light`** force le clair

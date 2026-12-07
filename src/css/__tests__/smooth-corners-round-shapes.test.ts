@@ -99,4 +99,35 @@ describe("Feature: Des avatars et des pastilles toujours ronds", () => {
       },
     );
   });
+
+  describe("Scenario: un rayon lu dans un token", () => {
+    it("Given une pastille en var(--radius-pill), Then elle reste ronde", async () => {
+      const rule = ruleOf(
+        await compileCss(`.pill {\n  border-radius: var(--radius-pill);\n}`),
+        "pill",
+      );
+
+      expect(rule).toMatch(/corner-shape:\s*round/);
+      expect(rule).not.toMatch(/squircle/);
+    });
+
+    it("Given un bouton en var(--radius-control), Then il prend le style de coin du thème et garde la variable", async () => {
+      const rule = ruleOf(
+        await compileCss(`.control {\n  border-radius: var(--radius-control);\n}`),
+        "control",
+      );
+
+      expect(rule).toMatch(/corner-shape:\s*var\(--corner-shape/);
+      expect(rule).toMatch(/border-radius:\s*calc\(var\(--radius-control\) \* var\(--corner-scale/);
+    });
+
+    it("Given un petit carré en rounded-xl, Then il reste rond comme avec un rayon écrit en clair", async () => {
+      const rule = ruleOf(
+        await compileCss(`.dot {\n  width: 1.5rem;\n  height: 1.5rem;\n  border-radius: var(--radius-4);\n}`),
+        "dot",
+      );
+
+      expect(rule).toMatch(/corner-shape:\s*round/);
+    });
+  });
 });

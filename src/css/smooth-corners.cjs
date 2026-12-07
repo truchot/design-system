@@ -26,6 +26,11 @@
  *
  * Une règle qui écrit son propre `corner-shape` n'est pas touchée.
  *
+ * Un rayon lu dans un token (`var(--radius-control)`, ou `rounded-sm` qui lit
+ * `var(--radius-1)`) est mesuré à sa valeur dans `tokens.css`, posé à côté de
+ * ce fichier : un cercle ou un petit coin écrits par un token sont reconnus
+ * comme les autres. La déclaration, elle, garde la variable.
+ *
  * En CommonJS parce que Next.js charge les plugins PostCSS par `require()` et
  * n'accepte qu'un nom ou un chemin, pas une fonction.
  */
@@ -42,6 +47,36 @@ const SIZE_PROPS = new Set(['block-size', 'height', 'inline-size', 'width']);
 const LENGTH = /^(-?\d*\.?\d+(?:e[+-]?\d+)?)(px|rem|em)?$/i;
 const STYLED_SHAPE = 'var(--corner-shape, round)';
 const SCALE = 'var(--corner-scale, 1)';
+
+/** Les rayons déclarés dans `tokens.css` (`--radius-1: 0.375rem`…), par nom. */
+function readRadiusTokens() {
+  const tokens = new Map();
+  try {
+    const css = require('node:fs').readFileSync(require('node:path').join(__dirname, 'tokens.css'), 'utf8');
+    for (const match of css.matchAll(/(--radius-[\w-]+)\s*:\s*([^;}]+);/g)) {
+      if (!tokens.has(match[1])) tokens.set(match[1], match[2].trim());
+    }
+  } catch {
+    // Sans tokens.css, un rayon en variable n'est pas mesuré : il prend le style du thème.
+  }
+  return tokens;
+}
+
+const RADIUS_TOKENS = readRadiusTokens();
+const VAR = /var\(\s*(--[\w-]+)\s*(?:,\s*([^()]*))?\)/;
+
+/** La valeur à mesurer : chaque `var(--radius-…)` remplacé par sa valeur, de proche en proche. */
+function resolved(value) {
+  let current = value;
+  for (let depth = 0; depth < 8; depth += 1) {
+    const match = current.match(VAR);
+    if (!match) return current;
+    const replacement = RADIUS_TOKENS.get(match[1]) ?? match[2];
+    if (replacement === undefined) return current;
+    current = current.replace(match[0], replacement.trim());
+  }
+  return current;
+}
 
 /** Une longueur littérale en px, ou `undefined` si ce n'en est pas une. */
 function toPixels(term) {
@@ -106,9 +141,11 @@ const cornerStyles = () => ({
     const siblings = decl.parent.nodes.filter((node) => node.type === 'decl');
     const shape = siblings.find((node) => node.prop === 'corner-shape');
 
+    const measured = resolved(decl.value);
+
     // Un second rayon de la même règle (`rounded-t-md`) : le style est déjà posé.
     if (shape && shape.value === STYLED_SHAPE) {
-      if (!isTooSmall(decl.value)) decl.value = scaled(decl.value);
+      if (!isTooSmall(measured)) decl.value = scaled(decl.value);
       return;
     }
     if (shape) return;
@@ -118,11 +155,11 @@ const cornerStyles = () => ({
       return;
     }
     const sizes = siblings.filter((node) => SIZE_PROPS.has(node.prop)).map((node) => node.value);
-    if (isRound(decl.value, sizes)) {
+    if (isRound(measured, sizes)) {
       decl.cloneBefore({ prop: 'corner-shape', value: 'round' });
       return;
     }
-    if (isTooSmall(decl.value)) return;
+    if (isTooSmall(measured)) return;
 
     decl.cloneBefore({ prop: 'corner-shape', value: STYLED_SHAPE });
     decl.value = scaled(decl.value);

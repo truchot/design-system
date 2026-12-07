@@ -53,14 +53,14 @@ const statusIconVariants = cva(
 )
 
 const statusIconColorVariants: Record<NonNullable<StatusIconVariant>, string> = {
-  completed: "text-success-dark",
-  "in-progress": "text-warning-dark",
-  pending: "text-destructive-dark",
+  completed: "text-success-strong",
+  "in-progress": "text-warning-strong",
+  pending: "text-destructive-strong",
   blocked: "text-muted-foreground",
-  success: "text-success-dark",
-  error: "text-destructive-dark",
-  warning: "text-warning-dark",
-  info: "text-info-dark",
+  success: "text-success-strong",
+  error: "text-destructive-strong",
+  warning: "text-warning-strong",
+  info: "text-info-strong",
   default: "text-foreground",
 }
 
