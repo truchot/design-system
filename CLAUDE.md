@@ -47,7 +47,7 @@ doit s'afficher juste en clair comme en sombre, sans retouche de l'application.
 - Le test `src/css/__tests__/dark-mode-ready.test.ts` bloque toute couleur en dur
   hors de la courte liste de fichiers autorisés (tokens, thèmes d'e-mail et de
   document).
-- Storybook : le bouton « Mode » de la barre d'outils montre par défaut les deux modes côte à côte ; « Clair » ou « Sombre » pour un seul. Les fenêtres, menus et toasts s'ouvrent hors des deux moitiés et restent en clair en mode côte à côte.
+- Storybook : le bouton « Mode » de la barre d'outils montre par défaut les deux modes côte à côte ; « Clair » ou « Sombre » pour un seul. En mode côte à côte, les tooltips, menus, fenêtres et toasts prennent le mode de la moitié d'où ils s'ouvrent (`.storybook/preview.tsx`).
 
 ## Rangement dans Storybook
 
