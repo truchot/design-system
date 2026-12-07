@@ -15,5 +15,15 @@ export {
   DataTableCustomizeColumns,
   DataTableHeader,
   DataTablePagination,
+  DataTableRows,
+  DataTableRowsHeader,
+  DataTableRow,
+  DataTableRowCell,
+  dataTableRowVariants,
 } from './data-table';
-export type { DataTableCoreProps, DataTableCoreResult } from './data-table';
+export type {
+  DataTableCoreProps,
+  DataTableCoreResult,
+  DataTableRowsProps,
+  DataTableRowProps,
+} from './data-table';

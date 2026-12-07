@@ -6,3 +6,5 @@ export { DataTableCustomizeColumns } from './DataTableCustomizeColumns';
 export { DataTableHeader } from './DataTableHeader';
 export { DataTablePagination } from './DataTablePagination';
 export type { DataTablePaginationProps, DataTablePaginationLinkComponent } from './DataTablePagination';
+export { DataTableRows, DataTableRowsHeader, DataTableRow, DataTableRowCell, dataTableRowVariants } from './DataTableRows';
+export type { DataTableRowsProps, DataTableRowProps } from './DataTableRows';
