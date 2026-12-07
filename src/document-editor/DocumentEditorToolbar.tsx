@@ -164,8 +164,8 @@ function setBlockType(editor: Editor, id: string): void {
  *
  * - **Bloc** : son type (paragraphe, titre, liste), l'insertion d'une image
  *   ou d'un saut de page au curseur, et les flèches qui le déplacent ;
- * - **Image**, quand le bloc sélectionné est une image : sa source (une
- *   variable image ou un fichier) et « Remplacer » (le texte n'y a rien à
+ * - **Image**, quand le bloc sélectionné est une image : « Modifier l’image »,
+ *   qui choisit sa source (une variable image ou un fichier), et « Remplacer » (le texte n'y a rien à
  *   mettre en forme : gras, italique et variables disparaissent) ;
  * - **Mise en forme** : gras, italique ;
  * - **Variables**, qui offre aussi « Créer une formule personnalisée » ;
@@ -243,7 +243,8 @@ export const DocumentEditorToolbar = memo(function DocumentEditorToolbar({ edito
 });
 
 /**
- * Outils du bloc Image : sa source (les variables image, ou un fichier) et
+ * Outils du bloc Image : « Modifier l'image », qui choisit sa source (les
+ * variables image, ou un fichier ; la source actuelle est dans l'infobulle), et
  * « Remplacer », qui remplace l'image de la variable (là où l'application la
  * garde) ou dépose un nouveau fichier pour ce document.
  */
@@ -276,7 +277,13 @@ function ImageTools({ editor, image }: { editor: Editor; image: ImageAttributes 
     <BlockToolbarGroup label="Image">
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <BlockToolbarButton label={`Source : ${sourceLabel}`} aria-label={`Source : ${sourceLabel}`} icon={ImageIcon} text={sourceLabel} menu />
+          <BlockToolbarButton
+            label={`Modifier l’image (source : ${sourceLabel})`}
+            aria-label={`Modifier l’image (source : ${sourceLabel})`}
+            icon={ImageIcon}
+            text="Modifier l’image"
+            menu
+          />
         </DropdownMenuTrigger>
         <DropdownMenuContent
           sideOffset={FLOATING_TOOLBAR_MENU_OFFSET}
