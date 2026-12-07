@@ -139,6 +139,7 @@ export const iconCatalog = {
     Award: 'Medal',
     Circle: 'Circle',
     Globe: 'Globe',
+    GoogleLogo: 'GoogleLogo',
     Lightbulb: 'Lightbulb',
     MapPin: 'MapPin',
     Settings: 'Gear',

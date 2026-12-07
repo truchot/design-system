@@ -83,6 +83,7 @@ export { FunnelX as FilterX } from '@phosphor-icons/react/ssr';
 export { Gear as Settings } from '@phosphor-icons/react/ssr';
 export { GitBranch } from '@phosphor-icons/react/ssr';
 export { Globe } from '@phosphor-icons/react/ssr';
+export { GoogleLogo } from '@phosphor-icons/react/ssr';
 export { GraduationCap } from '@phosphor-icons/react/ssr';
 export { GridNine as Grid3X3 } from '@phosphor-icons/react/ssr';
 export { Handshake } from '@phosphor-icons/react/ssr';

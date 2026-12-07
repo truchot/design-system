@@ -66,6 +66,7 @@ const preview: Preview = {
             ['Éditeur complet', 'Barre d’outils', 'Blocs', 'Formules'],
           ],
           'Templates',
+          'Pages',
         ],
       },
     },
