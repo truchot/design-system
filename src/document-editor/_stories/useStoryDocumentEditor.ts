@@ -7,7 +7,7 @@ import { PageBreakCommands, Page, PageDocument } from '../extensions/PageBreak';
 import { PageFooter } from '../extensions/PageFooter';
 import { StyledParagraph } from '../extensions/ParagraphStyle';
 import { SignatureBlock } from '../extensions/SignatureBlock';
-import { OrganizationLogo } from '../extensions/OrganizationLogo';
+import { ImageBlock } from '../extensions/ImageBlock';
 import { TemplateVariableNode } from '../extensions/TemplateVariableNode';
 import { trainingVariables } from '../__fixtures__/trainingCatalog';
 import type { TiptapDocument } from '../model/TemplateContent';
@@ -47,7 +47,7 @@ export function useStoryDocumentEditor(): Editor | null {
       PageBreakCommands,
       PageFooter,
       SignatureBlock,
-      OrganizationLogo,
+      ImageBlock,
       BlockActions.configure({ containers: ['page', 'pageFooter'] }),
       TemplateVariableNode.configure({ getVariables: () => trainingVariables }),
     ],

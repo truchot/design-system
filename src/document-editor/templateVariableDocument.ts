@@ -1,6 +1,13 @@
 import type { TiptapDocument, TiptapNode } from './model/TemplateContent';
 import { templateVariablePattern } from './model/TemplateVariable';
 import { TEMPLATE_VARIABLE_NODE } from './extensions/TemplateVariableNode';
+import { IMAGE_NODE } from './extensions/ImageBlock';
+
+/** Comment lire un document enregistré avant le bloc Image. */
+export interface EditorDocumentOptions {
+  /** La variable image que devient un ancien bloc logo (`organizationLogo`) ; absente, il devient un bloc Image vide. */
+  logoVariable?: string;
+}
 
 /** Blocs dont le contenu n'admet que du texte : leurs `{{clé}}` restent du texte. */
 const TEXT_ONLY_BLOCKS = new Set(['codeBlock']);
@@ -22,17 +29,21 @@ function splitText(node: TiptapNode): TiptapNode[] {
   return parts;
 }
 
-function toEditorNode(node: TiptapNode): TiptapNode {
+function toEditorNode(node: TiptapNode, options: EditorDocumentOptions): TiptapNode {
+  // Le bloc logo des documents enregistrés avant le bloc Image : une image de la variable logo.
+  if (node.type === 'organizationLogo') {
+    return { type: IMAGE_NODE, attrs: { variable: options.logoVariable ?? null, src: null, width: null } };
+  }
   if (node.content === undefined || TEXT_ONLY_BLOCKS.has(node.type)) return node;
   return {
     ...node,
-    content: node.content.flatMap((child) => (child.type === 'text' ? splitText(child) : [toEditorNode(child)])),
+    content: node.content.flatMap((child) => (child.type === 'text' ? splitText(child) : [toEditorNode(child, options)])),
   };
 }
 
-/** Le document tel que l'éditeur l'affiche : chaque `{{clé}}` devient une pastille. */
-export function toEditorDocument(document: TiptapDocument): TiptapDocument {
-  return { ...document, content: document.content.map(toEditorNode) };
+/** Le document tel que l'éditeur l'affiche : chaque `{{clé}}` devient une pastille, un ancien bloc logo un bloc Image. */
+export function toEditorDocument(document: TiptapDocument, options: EditorDocumentOptions = {}): TiptapDocument {
+  return { ...document, content: document.content.map((node) => toEditorNode(node, options)) };
 }
 
 function sameMarks(a: TiptapNode, b: TiptapNode): boolean {

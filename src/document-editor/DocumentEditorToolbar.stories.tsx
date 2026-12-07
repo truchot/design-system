@@ -12,7 +12,7 @@ import { useStoryDocumentEditor } from './_stories/useStoryDocumentEditor';
  *
  * **Se compose de**, segment par segment :
  * - **Bloc** : `BlockTypeMenu` (titres 1 à 6, paragraphe, listes, et l'insertion d'un saut de
- *   page ou du bloc logo) et `BlockPositionControls` (`BlockMover`) ;
+ *   page ou d’un bloc Image) et `BlockPositionControls` (`BlockMover`) ;
  * - **Mise en forme** : deux `BlockToolbarButton` à bascule (gras, italique) ;
  * - **Variables** : `VariableMenu`, avec « Créer une formule personnalisée » quand l'application fournit des calculs ;
  * - **Options du bloc** : `BlockOptionsMenu` (`BlockActionsMenu`).

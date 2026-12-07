@@ -20,7 +20,8 @@ export class UiDocumentEditorDriver implements DocumentEditorDriver {
 
   async open(setup: DocumentSetup): Promise<void> {
     const page: TiptapNode[] = [
-      ...(setup.withLogoBlock ? [{ type: 'organizationLogo' }] : []),
+      ...(setup.withImageBlockOf ? [{ type: 'image', attrs: { variable: setup.withImageBlockOf, src: null, width: null } }] : []),
+      ...(setup.withLegacyLogoBlock ? [{ type: 'organizationLogo' }] : []),
       ...setup.paragraphs.map((text) => (text === '' ? { type: 'paragraph' } : { type: 'paragraph', content: [{ type: 'text', text }] })),
       { type: 'pageFooter', content: [{ type: 'paragraph' }] },
     ];
@@ -40,12 +41,11 @@ export class UiDocumentEditorDriver implements DocumentEditorDriver {
         onUpdate={(document) => {
           this.stored = document;
         }}
-        variables={setup.variables}
-        logoUrl={setup.logoUrl}
+        variables={[...(setup.variables ?? []), ...(setup.imageVariables ?? []).map((variable) => ({ ...variable, kind: 'image' as const }))]}
+        imageValues={setup.imageValues}
+        logoVariable={setup.logoVariable}
         calculations={calculations}
         placeholder={setup.placeholder}
-        logoLabel={setup.logoLabel}
-        logoHint={setup.logoHint}
       />,
     );
     await waitFor(() => {
@@ -59,20 +59,20 @@ export class UiDocumentEditorDriver implements DocumentEditorDriver {
     return element;
   }
 
-  async logoImage(): Promise<string | null> {
-    return this.surface().querySelector('[data-type="organization-logo"] img')?.getAttribute('src') ?? null;
+  async shownImage(): Promise<string | null> {
+    return this.surface().querySelector('[data-type="image"] img')?.getAttribute('src') ?? null;
   }
 
-  async logoExample(): Promise<string | null> {
-    return this.surface().querySelector('.organization-logo-example')?.textContent ?? null;
+  async shownImageName(): Promise<string | null> {
+    return this.surface().querySelector('[data-type="image"] img')?.getAttribute('alt') ?? null;
   }
 
-  async logoImageName(): Promise<string | null> {
-    return this.surface().querySelector('[data-type="organization-logo"] img')?.getAttribute('alt') ?? null;
+  async imageExample(): Promise<string | null> {
+    return this.surface().querySelector('.image-block-example')?.textContent ?? null;
   }
 
-  async logoHint(): Promise<string | null> {
-    return this.surface().querySelector('.organization-logo-example')?.getAttribute('title') ?? null;
+  async imageHint(): Promise<string | null> {
+    return this.surface().querySelector('.image-block-example')?.getAttribute('title') ?? null;
   }
 
   async blockTypes(): Promise<string[]> {
