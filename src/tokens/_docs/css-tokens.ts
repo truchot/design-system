@@ -90,7 +90,9 @@ function buildRegistry(): Map<string, CssToken> {
 
   // 2. Tokens du design system. `@property` enregistre une variable, il n'en déclare pas.
   for (const { name, value, context } of readDeclarations(owlicTokens)) {
-    const selector = context[context.length - 1] ?? '';
+    // `:root, .light` déclare le thème clair : un sélecteur se lit élément par élément.
+    const selectors = (context[context.length - 1] ?? '').split(',').map((part) => part.trim());
+    const selector = selectors.includes(':root') ? ':root' : selectors.join(',');
     if (selector === '.dark') {
       const token = registry.get(name);
       if (token) token.dark = value;
