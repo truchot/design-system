@@ -10,7 +10,7 @@ import {
   FormDescription,
   FormMessage,
 } from './form';
-import { ControlledInput } from '../primitives/controlled-input';
+import { Input } from '../primitives/input';
 import { Button } from '../primitives/button';
 
 const meta = {
@@ -42,7 +42,7 @@ function SimpleFormDemo() {
             <FormItem>
               <FormLabel required>Nom</FormLabel>
               <FormControl>
-                <ControlledInput placeholder="Jean Dupont" {...field} value={field.value ?? ''} />
+                <Input placeholder="Jean Dupont" {...field} value={field.value ?? ''} />
               </FormControl>
               <FormDescription>Votre nom complet.</FormDescription>
               <FormMessage />
@@ -60,7 +60,7 @@ function SimpleFormDemo() {
             <FormItem>
               <FormLabel required>Email</FormLabel>
               <FormControl>
-                <ControlledInput type="email" placeholder="jean@exemple.fr" {...field} value={field.value ?? ''} />
+                <Input type="email" placeholder="jean@exemple.fr" {...field} value={field.value ?? ''} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -96,7 +96,7 @@ function FormWithErrorsDemo() {
             <FormItem>
               <FormLabel required>Nom</FormLabel>
               <FormControl>
-                <ControlledInput {...field} value={field.value ?? ''} />
+                <Input {...field} value={field.value ?? ''} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -112,7 +112,7 @@ function FormWithErrorsDemo() {
             <FormItem>
               <FormLabel>Email</FormLabel>
               <FormControl>
-                <ControlledInput {...field} value={field.value ?? ''} />
+                <Input {...field} value={field.value ?? ''} />
               </FormControl>
               <FormMessage />
             </FormItem>

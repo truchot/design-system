@@ -12,7 +12,7 @@ import { LinkTargetField, linkTargetError } from './LinkTargetField';
  * **Se compose de** : `Field`, `FieldLabel`, `Input`, `Select`.
  */
 const meta = {
-  title: 'Éditeurs/Éditeur d’e-mails/Cible d’un lien',
+  title: 'Organismes/Éditeurs/Éditeur d’e-mails/Cible d’un lien',
   component: LinkTargetField,
   tags: ['autodocs'],
   parameters: { layout: 'centered' },

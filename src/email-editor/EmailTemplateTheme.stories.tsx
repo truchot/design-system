@@ -14,7 +14,7 @@ import { STORY_FEATURES } from './_stories/StoryEmailSurface';
 type ThemeArgs = Required<EmailTemplateTheme> & { pageBackground: string };
 
 const meta: Meta<ThemeArgs> = {
-  title: 'Éditeurs/Éditeur d’e-mails/Thème du gabarit',
+  title: 'Organismes/Éditeurs/Éditeur d’e-mails/Thème du gabarit',
   parameters: { layout: 'fullscreen' },
   argTypes: {
     classPrefix: { control: 'text', description: 'Préfixe des classes du gabarit.' },

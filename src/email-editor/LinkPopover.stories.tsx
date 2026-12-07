@@ -16,7 +16,7 @@ import { linkVariablesOf } from './emailEditorFeatures';
  * `FormError` et trois `Button` (Retirer, Annuler, Appliquer).
  */
 const meta = {
-  title: 'Éditeurs/Éditeur d’e-mails/Lien',
+  title: 'Organismes/Éditeurs/Éditeur d’e-mails/Lien',
   component: LinkPopover,
   parameters: { layout: 'centered' },
 } satisfies Meta<typeof LinkPopover>;

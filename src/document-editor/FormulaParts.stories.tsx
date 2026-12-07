@@ -13,7 +13,7 @@ import { trainingFormulaCatalog } from './__fixtures__/trainingCatalog';
  * de `calculations.catalog` ; ici, un dossier de formation d'exemple.
  */
 const meta = {
-  title: 'Éditeurs/Éditeur de documents/Formules',
+  title: 'Organismes/Éditeurs/Éditeur de documents/Formules',
   component: FormulaComposer,
   parameters: { layout: 'padded' },
   decorators: [

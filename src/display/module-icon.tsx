@@ -56,7 +56,7 @@ export function ModuleIcon({
         container,
         disabled
           ? "bg-transparent border border-border"
-          : "bg-background",
+          : "bg-surface-alt",
         className
       )}
     >

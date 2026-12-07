@@ -9,7 +9,7 @@ import type { TiptapDocument, TiptapNode } from './model/TemplateContent';
  * TipTap, rendus par l'éditeur ; leurs noms sont ceux qu'on enregistre.
  */
 const meta = {
-  title: 'Éditeurs/Éditeur de documents/Blocs',
+  title: 'Organismes/Éditeurs/Éditeur de documents/Blocs',
   component: DocumentEditor,
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof DocumentEditor>;

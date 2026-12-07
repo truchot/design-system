@@ -10,7 +10,7 @@ import { BlockActionsMenu, BlockMover, BlockToolbar, BlockToolbarGroup, BlockTyp
  * TipTap : ils reçoivent un état et des rappels.
  */
 const meta = {
-  title: 'Éditeurs/Briques/Segments de la barre',
+  title: 'Organismes/Éditeurs/Briques/Segments de la barre',
   component: BlockToolbar,
   parameters: { layout: 'centered' },
   decorators: [

@@ -25,7 +25,7 @@ import type { EmailTemplateTheme } from './emailTemplateTheme';
  * Les gabarits de ces stories sont dans `.storybook/public/`.
  */
 const meta = {
-  title: 'Éditeurs/Éditeur d’e-mails/Éditeur complet',
+  title: 'Organismes/Éditeurs/Éditeur d’e-mails/Éditeur complet',
   component: EmailEditorCanvas,
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof EmailEditorCanvas>;

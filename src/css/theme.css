@@ -10,6 +10,7 @@
  */
 @theme inline {
   --color-background: var(--background);
+  --color-surface-alt: var(--surface-alt);
   --color-foreground: var(--foreground);
   /* The app sets --font-family-brand (e.g. via next/font); otherwise the
      system sans-serif is used. */

@@ -14,7 +14,7 @@ import { BlockToolbar, BlockToolbarButton, BlockToolbarGroup } from './block-too
  * le raccourci formaté par `formatShortcut` (Briques/Raccourci clavier).
  */
 const meta = {
-  title: 'Éditeurs/Briques/Bouton d’outil',
+  title: 'Organismes/Éditeurs/Briques/Bouton d’outil',
   component: BlockToolbarButton,
   tags: ['autodocs'],
   args: { label: 'Gras', shortcut: 'Mod-b', icon: Bold },

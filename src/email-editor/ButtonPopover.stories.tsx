@@ -21,7 +21,7 @@ import { ButtonLinkPopover, MakeButtonPopover, type ButtonTargets } from './Butt
  * `LinkTargetField` pour la cible, `FormError`, `Button`.
  */
 const meta = {
-  title: 'Éditeurs/Éditeur d’e-mails/Bouton',
+  title: 'Organismes/Éditeurs/Éditeur d’e-mails/Bouton',
   component: ButtonLinkPopover,
   parameters: { layout: 'centered' },
 } satisfies Meta<typeof ButtonLinkPopover>;

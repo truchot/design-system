@@ -10,7 +10,7 @@ import { FloatingToolbar } from './floating-toolbar';
  * au-dessus, ou dessous s'il n'y a pas la place, sans sortir du conteneur.
  */
 const meta = {
-  title: 'Éditeurs/Briques/Barre flottante',
+  title: 'Organismes/Éditeurs/Briques/Barre flottante',
   component: FloatingToolbar,
   parameters: { layout: 'padded' },
 } satisfies Meta<typeof FloatingToolbar>;
