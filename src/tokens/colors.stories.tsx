@@ -245,6 +245,10 @@ const meta = {
   title: 'Tokens/Couleurs',
   component: ColorsPage,
   parameters: { layout: 'padded' },
+  // La page montre déjà chaque token en clair et en sombre : en côte à côte, ses
+  // tableaux, coupés en deux moitiés trop étroites, débordaient et cachaient la
+  // colonne des pastilles. Elle s'affiche donc toujours sur une seule largeur.
+  globals: { theme: 'light' },
 } satisfies Meta<typeof ColorsPage>;
 
 export default meta;
