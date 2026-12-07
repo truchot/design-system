@@ -3,6 +3,41 @@
  * Source of truth for all color, spacing, and theme variables.
  */
 
+/*
+ * Primitives — valeurs brutes, lues par les seuls thèmes (`:root, .light` et
+ * `.dark` plus bas, ou le thème d'une application). Un composant ne les lit
+ * jamais : il lit les tokens sémantiques (`--background`, `--muted-foreground`…).
+ * Les neutres sont nommés par palier, de 0 (blanc) à 1000 (noir).
+ */
+:root {
+  --neutral-0: oklch(1 0 0);
+  --neutral-25: oklch(0.985 0 0);
+  --neutral-50: oklch(0.97 0 0);
+  --neutral-100: oklch(0.94 0 0);
+  --neutral-150: oklch(0.922 0 0);
+  --neutral-200: oklch(0.9 0 0);
+  --neutral-400: oklch(0.708 0 0);
+  --neutral-500: oklch(0.556 0 0);
+  --neutral-550: oklch(0.51 0 0);
+  --neutral-700: oklch(0.32 0 0);
+  --neutral-800: oklch(0.269 0 0);
+  --neutral-900: oklch(0.205 0 0);
+  --neutral-950: oklch(0.145 0 0);
+  --neutral-1000: oklch(0 0 0);
+
+  --amber-300: oklch(0.85 0.16 80);
+  --amber-400: oklch(0.828 0.189 84.429);
+  --amber-600: oklch(0.666 0.179 58.318);
+  --amber-800: oklch(0.5 0.15 48.998);
+
+  --blue-300: oklch(0.75 0.14 254);
+  --blue-400: oklch(0.707 0.165 254.624);
+  --blue-600: oklch(0.546 0.245 262.881);
+  --blue-700: oklch(0.488 0.217 264.376);
+
+  --red-350: oklch(0.704 0.191 22.216);
+}
+
 :root {
   --color-purple-100: oklch(0.9477 0.0361 314.64);
   --color-purple-200: oklch(0.8968 0.0723 315.82);
@@ -62,67 +97,67 @@
 .light {
   /* Neutre, noir et blanc : une application y met sa marque en redéfinissant
      --background, --brand, --ring et les tokens --sidebar-*. */
-  --background: oklch(0.97 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
+  --background: var(--neutral-50);
+  --foreground: var(--neutral-950);
+  --card: var(--neutral-0);
+  --card-foreground: var(--neutral-950);
+  --popover: var(--neutral-0);
+  --popover-foreground: var(--neutral-950);
+  --primary: var(--neutral-900);
+  --primary-foreground: var(--neutral-25);
+  --secondary: var(--neutral-50);
+  --secondary-foreground: var(--neutral-900);
+  --muted: var(--neutral-50);
   /* Survol d'un fond --muted (lien de source…) : un gris à peine plus soutenu. */
-  --muted-hover: oklch(0.93 0 0);
+  --muted-hover: var(--neutral-150);
   /* Texte secondaire : 5,27:1 sur --background et --muted, 5,75:1 sur --card,
      encore au-dessus de 4,5:1 sur un bg-black/5 posé sur le fond crème.
      L'ancienne valeur (0.556, celle de shadcn) tombait à 4,33:1 sur le fond
      crème, sous le seuil AA de 4,5:1. */
-  --muted-foreground: oklch(0.51 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --muted-foreground: var(--neutral-550);
+  --accent: var(--neutral-50);
+  --accent-foreground: var(--neutral-900);
   --destructive: var(--color-red-600);
-  --destructive-foreground: oklch(0.985 0 0);
+  --destructive-foreground: var(--neutral-25);
   --success: var(--color-green-600);
-  --success-foreground: oklch(0.985 0 0);
-  --warning: oklch(0.666 0.179 58.318);
-  --warning-foreground: oklch(0.985 0 0);
-  --info: oklch(0.546 0.245 262.881);
-  --info-foreground: oklch(0.985 0 0);
-  --brand: oklch(0.205 0 0);
-  --brand-foreground: oklch(0.985 0 0);
+  --success-foreground: var(--neutral-25);
+  --warning: var(--amber-600);
+  --warning-foreground: var(--neutral-25);
+  --info: var(--blue-600);
+  --info-foreground: var(--neutral-25);
+  --brand: var(--neutral-900);
+  --brand-foreground: var(--neutral-25);
   /* `-dark` = texte posé sur la teinte de son ton (`bg-<ton>/8`, `/10`), comme
      dans StatusPill et Callout. Chacun doit y tenir 4,5:1 (WCAG AA), sur
      `--background` comme sur du blanc : green-700, purple-700 et l'ancien
      orange plafonnaient entre 3,6 et 4,2:1. */
   --success-dark: var(--color-green-800);
-  --warning-dark: oklch(0.5 0.15 48.998);
-  --info-dark: oklch(0.488 0.217 264.376);
-  --brand-dark: oklch(0.205 0 0);
+  --warning-dark: var(--amber-800);
+  --info-dark: var(--blue-700);
+  --brand-dark: var(--neutral-900);
   --destructive-dark: var(--color-red-700);
-  --border: oklch(0.922 0 0);
+  --border: var(--neutral-150);
   /* Contour et séparateurs des barres d'outils flottantes et de leurs menus :
      plus marqués que --border pour détacher la barre du document, sans le noir
      du texte. */
-  --toolbar-border: oklch(0.708 0 0);
-  --input: oklch(1 0 0);
-  --ring: oklch(0.556 0 0);
+  --toolbar-border: var(--neutral-400);
+  --input: var(--neutral-0);
+  --ring: var(--neutral-500);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-4: var(--amber-400);
   --chart-5: oklch(0.769 0.188 70.08);
-  /* Barre latérale neutre, noire au texte blanc : une application y met sa
-     couleur en redéfinissant ces tokens. */
-  --sidebar: oklch(0.94 0 0);
-  --sidebar-foreground: oklch(0.205 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.9 0 0);
-  --sidebar-accent-foreground: oklch(0.145 0 0);
-  --sidebar-border: oklch(0.89 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  /* Barre latérale neutre, gris clair au texte foncé : une application y met
+     sa couleur en redéfinissant ces tokens. */
+  --sidebar: var(--neutral-100);
+  --sidebar-foreground: var(--neutral-900);
+  --sidebar-primary: var(--neutral-900);
+  --sidebar-primary-foreground: var(--neutral-25);
+  --sidebar-accent: var(--neutral-200);
+  --sidebar-accent-foreground: var(--neutral-950);
+  --sidebar-border: var(--neutral-200);
+  --sidebar-ring: var(--neutral-400);
   /* StarRating gradient stops — interpolated per-star via color-mix(). */
   --star-rose: oklch(0.7 0.1908 350.55);
   --star-mauve: oklch(0.6268 0.2325 303.9);
@@ -131,55 +166,55 @@
   --star-sky: oklch(0.7451 0.1441 232.66);
   /* Le voile posé sous une fenêtre, et la pastille d'une variable de modèle :
      les mêmes dans les deux modes (la pastille annonce un gabarit toujours clair). */
-  --overlay: oklch(0 0 0);
-  --variable-pill: oklch(0.94 0 0);
-  --variable-pill-foreground: oklch(0.205 0 0);
+  --overlay: var(--neutral-1000);
+  --variable-pill: var(--neutral-100);
+  --variable-pill-foreground: var(--neutral-900);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-hover: oklch(0.32 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
+  --background: var(--neutral-950);
+  --foreground: var(--neutral-25);
+  --card: var(--neutral-900);
+  --card-foreground: var(--neutral-25);
+  --popover: var(--neutral-900);
+  --popover-foreground: var(--neutral-25);
+  --primary: var(--neutral-150);
+  --primary-foreground: var(--neutral-900);
+  --secondary: var(--neutral-800);
+  --secondary-foreground: var(--neutral-25);
+  --muted: var(--neutral-800);
+  --muted-hover: var(--neutral-700);
+  --muted-foreground: var(--neutral-400);
+  --accent: var(--neutral-800);
+  --accent-foreground: var(--neutral-25);
+  --destructive: var(--red-350);
   --success: var(--color-green-400);
-  --warning: oklch(0.828 0.189 84.429);
-  --info: oklch(0.707 0.165 254.624);
-  --brand: oklch(0.922 0 0);
-  --brand-foreground: oklch(0.205 0 0);
+  --warning: var(--amber-400);
+  --info: var(--blue-400);
+  --brand: var(--neutral-150);
+  --brand-foreground: var(--neutral-900);
   --success-dark: var(--color-green-300);
-  --warning-dark: oklch(0.85 0.16 80);
-  --info-dark: oklch(0.75 0.14 254);
-  --brand-dark: oklch(0.922 0 0);
+  --warning-dark: var(--amber-300);
+  --info-dark: var(--blue-300);
+  --brand-dark: var(--neutral-150);
   --destructive-dark: var(--color-red-300);
-  --border: oklch(1 0 0 / 10%);
-  --toolbar-border: oklch(0.556 0 0);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  --border: color-mix(in oklch, var(--neutral-0) 10%, transparent);
+  --toolbar-border: var(--neutral-500);
+  --input: color-mix(in oklch, var(--neutral-0) 15%, transparent);
+  --ring: var(--neutral-500);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
   --chart-4: oklch(0.627 0.265 303.9);
   --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.922 0 0);
-  --sidebar-primary-foreground: oklch(0.205 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --sidebar: var(--neutral-900);
+  --sidebar-foreground: var(--neutral-25);
+  --sidebar-primary: var(--neutral-150);
+  --sidebar-primary-foreground: var(--neutral-900);
+  --sidebar-accent: var(--neutral-800);
+  --sidebar-accent-foreground: var(--neutral-25);
+  --sidebar-border: color-mix(in oklch, var(--neutral-0) 10%, transparent);
+  --sidebar-ring: var(--neutral-500);
 }
 
 /**
