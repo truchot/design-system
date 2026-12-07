@@ -4,4 +4,4 @@
  * ring color, width and offset across buttons, inputs, selects, toggles, etc.
  */
 export const focusRing =
-  "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+  "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background";
