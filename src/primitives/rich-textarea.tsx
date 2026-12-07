@@ -196,7 +196,8 @@ export function RichTextarea({
       aria-invalid={ariaInvalid || undefined}
       className={cn(
         textareaClassNames,
-        "flex-col p-0 focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50",
+        // Le focus est dans l'éditeur, pas sur ce cadre : il prend l'anneau de focusRing (celui de Textarea) par focus-within.
+        "flex-col p-0 focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 ring-offset-background",
         className
       )}
     >
