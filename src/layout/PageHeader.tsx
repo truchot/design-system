@@ -23,7 +23,7 @@ interface PageHeaderProps {
  */
 export function PageHeader({ title, before, status, center, children, className }: PageHeaderProps) {
   return (
-    <header className={cn('border-b border px-4 lg:px-6 lg:relative', className)}>
+    <header className={cn('border-b border px-4 lg:px-6', className)}>
       {/*
         Sous lg, une grille à deux colonnes : le titre et le `status` partagent
         la première ligne, le CTA occupe la seconde grâce à `col-span-2` — il ne
@@ -34,13 +34,13 @@ export function PageHeader({ title, before, status, center, children, className 
         rangée : aucun ne pouvait se réduire, et le CTA sortait de l'écran.
       */}
       <div className="grid grid-cols-[1fr_auto] items-center gap-3 py-4 lg:flex lg:items-center lg:justify-between lg:gap-4 lg:py-6">
-        <div className="flex min-w-0 items-center gap-2 lg:shrink-0">
+        <div className="flex min-w-0 items-center gap-2 lg:order-1 lg:shrink-0">
           {before}
           <Heading size="2xl" weight="medium" className="flex items-center">
             {title}
           </Heading>
         </div>
-        {status && <div className="justify-self-end lg:shrink-0">{status}</div>}
+        {status && <div className="justify-self-end lg:order-2 lg:shrink-0">{status}</div>}
         {/*
           Sous lg le CTA occupe toute la largeur : sur sa propre ligne, un
           bouton à largeur naturelle laisserait un vide à sa droite, et la cible
@@ -48,16 +48,22 @@ export function PageHeader({ title, before, status, center, children, className 
           inline-flex et ne suivrait pas son conteneur.
         */}
         {children && (
-          <div className="col-span-2 w-full [&>*]:w-full lg:col-span-1 lg:w-auto lg:shrink-0 lg:[&>*]:w-auto">
+          <div className="col-span-2 w-full [&>*]:w-full lg:order-4 lg:col-span-1 lg:w-auto lg:shrink-0 lg:[&>*]:w-auto">
             {children}
           </div>
         )}
+        {/*
+          `center` (une recherche, par exemple) est un élément de la rangée :
+          il prend la place laissée entre le titre et le CTA et rétrécit avec
+          elle. Positionné en absolu sur tout l'en-tête, il recouvrait le titre
+          dès que la place manquait (« Dossiers de formation » à 1440 px).
+        */}
+        {center && (
+          <div className="col-span-2 flex justify-center lg:order-3 lg:min-w-0 lg:flex-1">
+            <div className="w-full max-w-[792px]">{center}</div>
+          </div>
+        )}
       </div>
-      {center && (
-        <div className="pt-2 pb-0 lg:absolute lg:inset-0 lg:flex lg:items-center lg:justify-center lg:px-6 lg:pt-0 lg:pointer-events-none lg:z-20">
-          <div className="max-w-[792px] w-full lg:pointer-events-auto">{center}</div>
-        </div>
-      )}
     </header>
   );
 }
