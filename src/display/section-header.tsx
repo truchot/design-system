@@ -16,7 +16,7 @@ export interface SectionHeaderProps {
  * SectionHeader — Molecule: title + completion badge
  *
  * Exact reproduction from `SectionHeader.tsx` in the app.
- * Badge is always purple: `bg-brand/15 text-brand-dark border-brand/30`.
+ * Badge is always purple: `bg-brand/15 text-brand-strong border-brand/30`.
  *
  * @example
  * ```tsx
@@ -35,7 +35,7 @@ export function SectionHeader({
     <div className={cn("flex items-center justify-between", className)}>
       <h3 className="text-lg font-medium">{title}</h3>
       {showBadge && (
-        <Badge className="text-sm bg-brand/15 text-brand-dark border-1 border-brand/30">
+        <Badge className="text-sm bg-brand/15 text-brand-strong border-1 border-brand/30">
           {completedCount}/{totalCount}
         </Badge>
       )}

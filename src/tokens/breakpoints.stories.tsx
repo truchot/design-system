@@ -38,7 +38,7 @@ function BreakpointsPage() {
                 </TableCell>
                 <TableCell className="w-full min-w-48">
                   <span
-                    className="flex h-6 items-center justify-end rounded-xs bg-brand/15 px-2 text-xs text-brand-dark"
+                    className="flex h-6 items-center justify-end rounded-xs bg-brand/15 px-2 text-xs text-brand-strong"
                     style={{ width: px ? `${(px / widest) * 100}%` : undefined }}
                   >
                     {px ? `${px}px` : token.value}

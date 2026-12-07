@@ -79,7 +79,7 @@ function SpacingPage() {
                 </TableCell>
                 <TableCell className="w-full">
                   <span
-                    className="flex h-6 items-center justify-end rounded-xs bg-brand/15 px-2 text-xs text-brand-dark"
+                    className="flex h-6 items-center justify-end rounded-xs bg-brand/15 px-2 text-xs text-brand-strong"
                     style={{ width: px ? `${(px / widestContainer) * 100}%` : undefined }}
                   >
                     {stepOf(token, 'container-')}

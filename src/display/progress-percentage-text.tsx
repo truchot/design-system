@@ -10,7 +10,7 @@ export function ProgressPercentageText({ progress }: ProgressPercentageTextProps
   const displayProgress = Number.isFinite(safeProgress) ? safeProgress : 0;
 
   return (
-    <span className="text-sm font-medium text-success-dark flex-shrink-0">
+    <span className="text-sm font-medium text-success-strong flex-shrink-0">
       {displayProgress.toFixed(0)}% done
     </span>
   );

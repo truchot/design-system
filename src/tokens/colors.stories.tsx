@@ -12,14 +12,14 @@ const SEMANTIC_GROUPS: { title: string; match: RegExp }[] = [
   { title: 'Surfaces et texte', match: /^(background|foreground|card|popover)(-|$)/ },
   { title: 'Actions', match: /^(primary|secondary|muted|accent)(-|$)/ },
   { title: 'Statuts', match: /^(destructive|success|warning|info|brand)(-|$)/ },
-  { title: 'Traits et focus', match: /^(border|input|ring)$/ },
+  { title: 'Traits et focus', match: /^(border|border-strong|input|ring)$/ },
   { title: 'Barre latérale', match: /^sidebar(-|$)/ },
   { title: 'Graphiques', match: /^chart-/ },
   { title: 'Étoiles de notation', match: /^star-/ },
 ];
 
-/** Tokens de `:root` qui ne sont pas des couleurs. */
-const NOT_A_COLOR = new Set(['radius']);
+/** Tokens de `:root` qui ne sont pas des couleurs : rayons et ombres ont leur page. */
+const NOT_A_COLOR = /^(radius|shadow)(-|$)/;
 
 const PALETTE_STEPS = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'];
 
@@ -31,7 +31,7 @@ const semanticTokens = [...cssTokens.values()].filter(
     token.file === 'css/tokens.css' &&
     !token.name.startsWith('color-') &&
     !PRIMITIVE.test(token.name) &&
-    !NOT_A_COLOR.has(token.name),
+    !NOT_A_COLOR.test(token.name),
 );
 
 const primitiveFamilies = ['neutral', 'amber', 'blue', 'red'].map((family) => ({
@@ -41,8 +41,8 @@ const primitiveFamilies = ['neutral', 'amber', 'blue', 'red'].map((family) => ({
     .sort((a, b) => Number(PRIMITIVE.exec(a.name)?.[2]) - Number(PRIMITIVE.exec(b.name)?.[2])),
 }));
 
-/** `success-foreground`, `success-dark` → `success` : regroupe un ton et ses variantes. */
-const familyOf = (name: string) => name.replace(/-(foreground|dark)$/, '');
+/** `success-foreground`, `success-strong` → `success` : regroupe un ton et ses variantes. */
+const familyOf = (name: string) => name.replace(/-(foreground|strong|dark)$/, '');
 
 function groupSemanticTokens() {
   const groups = SEMANTIC_GROUPS.map((group) => ({ title: group.title, tokens: [] as CssToken[] }));

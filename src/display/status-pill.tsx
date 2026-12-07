@@ -22,11 +22,11 @@ const statusPillVariants = cva(
   {
     variants: {
       tone: {
-        success: "border-success/20 bg-success/8 text-success-dark",
-        warning: "border-warning/20 bg-warning/8 text-warning-dark",
-        danger: "border-destructive/20 bg-destructive/8 text-destructive-dark",
-        info: "border-info/20 bg-info/8 text-info-dark",
-        brand: "border-brand/20 bg-brand/8 text-brand-dark",
+        success: "border-success/20 bg-success/8 text-success-strong",
+        warning: "border-warning/20 bg-warning/8 text-warning-strong",
+        danger: "border-destructive/20 bg-destructive/8 text-destructive-strong",
+        info: "border-info/20 bg-info/8 text-info-strong",
+        brand: "border-brand/20 bg-brand/8 text-brand-strong",
         neutral: "border-border bg-secondary text-secondary-foreground",
       },
       shape: {
@@ -43,7 +43,7 @@ const statusPillVariants = cva(
 
 /**
  * Marker (dot / icon) color — the tone's main "selected color", a step
- * brighter than the `-dark` label text.
+ * brighter than the `-strong` label text.
  */
 const markerColor: Record<
   NonNullable<VariantProps<typeof statusPillVariants>["tone"]>,

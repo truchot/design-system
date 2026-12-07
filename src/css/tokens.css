@@ -36,6 +36,38 @@
   --blue-700: oklch(0.488 0.217 264.376);
 
   --red-350: oklch(0.704 0.191 22.216);
+
+  /* Rayons, du plus petit au plus grand. `--radius-full` fait une pilule. */
+  --radius-1: 0.375rem;
+  --radius-2: 0.5rem;
+  --radius-3: 0.625rem;
+  --radius-4: 0.875rem;
+  --radius-full: 9999px;
+
+  /* Ombres portées, de la plus basse à la plus haute (celles de Tailwind). */
+  --shadow-1: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-2: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-3: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+/*
+ * Rayons et ombres sémantiques : nommés par rôle, les mêmes dans les deux
+ * thèmes. Un composant écrit `rounded-(--radius-control)` ou
+ * `shadow-(--shadow-overlay)`, pas `rounded-sm` ni `shadow-lg`.
+ */
+:root {
+  /* Bouton, champ, case : tout ce qu'on clique ou remplit. */
+  --radius-control: var(--radius-1);
+  /* Carte et panneau posés dans la page. */
+  --radius-surface: var(--radius-4);
+  /* Menu, fenêtre, info-bulle : ce qui flotte au-dessus de la page. */
+  --radius-overlay: var(--radius-3);
+  /* Pastille et badge. */
+  --radius-pill: var(--radius-full);
+  /* Carte posée sur la page. */
+  --shadow-raised: var(--shadow-1);
+  /* Menu et fenêtre au-dessus de la page. */
+  --shadow-overlay: var(--shadow-3);
 }
 
 :root {
@@ -127,20 +159,21 @@
   --info-foreground: var(--neutral-25);
   --brand: var(--neutral-900);
   --brand-foreground: var(--neutral-25);
-  /* `-dark` = texte posé sur la teinte de son ton (`bg-<ton>/8`, `/10`), comme
+  /* `-strong` = texte posé sur la teinte de son ton (`bg-<ton>/8`, `/10`), comme
      dans StatusPill et Callout. Chacun doit y tenir 4,5:1 (WCAG AA), sur
      `--background` comme sur du blanc : green-700, purple-700 et l'ancien
-     orange plafonnaient entre 3,6 et 4,2:1. */
-  --success-dark: var(--color-green-800);
-  --warning-dark: var(--amber-800);
-  --info-dark: var(--blue-700);
-  --brand-dark: var(--neutral-900);
-  --destructive-dark: var(--color-red-700);
+     orange plafonnaient entre 3,6 et 4,2:1. Ancien nom : `-dark`, qui
+     trompait en mode sombre, où la valeur est claire. */
+  --success-strong: var(--color-green-800);
+  --warning-strong: var(--amber-800);
+  --info-strong: var(--blue-700);
+  --brand-strong: var(--neutral-900);
+  --destructive-strong: var(--color-red-700);
   --border: var(--neutral-150);
-  /* Contour et séparateurs des barres d'outils flottantes et de leurs menus :
-     plus marqués que --border pour détacher la barre du document, sans le noir
+  /* Bordure appuyée : plus marquée que --border pour détacher un élément
+     (barre d'outils flottante, ses menus) de ce qu'il recouvre, sans le noir
      du texte. */
-  --toolbar-border: var(--neutral-400);
+  --border-strong: var(--neutral-400);
   --input: var(--neutral-0);
   --ring: var(--neutral-500);
   --chart-1: oklch(0.646 0.222 41.116);
@@ -193,13 +226,13 @@
   --info: var(--blue-400);
   --brand: var(--neutral-150);
   --brand-foreground: var(--neutral-900);
-  --success-dark: var(--color-green-300);
-  --warning-dark: var(--amber-300);
-  --info-dark: var(--blue-300);
-  --brand-dark: var(--neutral-150);
-  --destructive-dark: var(--color-red-300);
+  --success-strong: var(--color-green-300);
+  --warning-strong: var(--amber-300);
+  --info-strong: var(--blue-300);
+  --brand-strong: var(--neutral-150);
+  --destructive-strong: var(--color-red-300);
   --border: color-mix(in oklch, var(--neutral-0) 10%, transparent);
-  --toolbar-border: var(--neutral-500);
+  --border-strong: var(--neutral-500);
   --input: color-mix(in oklch, var(--neutral-0) 15%, transparent);
   --ring: var(--neutral-500);
   --chart-1: oklch(0.488 0.243 264.376);
@@ -215,6 +248,25 @@
   --sidebar-accent-foreground: var(--neutral-25);
   --sidebar-border: color-mix(in oklch, var(--neutral-0) 10%, transparent);
   --sidebar-ring: var(--neutral-500);
+}
+
+/*
+ * Tokens de composant et anciens noms. Déclarés pour chaque thème : une
+ * variable qui en lit une autre se résout là où elle est déclarée, et un
+ * bloc `.dark` peut être posé plus bas que la racine.
+ */
+:root,
+.light,
+.dark {
+  /* Contour et séparateurs des barres d'outils flottantes et de leurs menus. */
+  --toolbar-border: var(--border-strong);
+
+  /* Anciens noms de `-strong`, gardés le temps que les applications migrent. */
+  --success-dark: var(--success-strong);
+  --warning-dark: var(--warning-strong);
+  --info-dark: var(--info-strong);
+  --brand-dark: var(--brand-strong);
+  --destructive-dark: var(--destructive-strong);
 }
 
 /**
