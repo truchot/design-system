@@ -70,6 +70,7 @@ const preview: Preview = {
             ],
           ],
           'Templates',
+          'Pages',
         ],
       },
     },
