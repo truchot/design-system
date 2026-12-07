@@ -56,3 +56,10 @@ body:has(#storybook-root > .sb-side-by-side),
 .sbdocs .docs-story:has(.sb-side-by-side) {
   padding: 0 !important;
 }
+
+/* Un gabarit pleine page (SidebarProvider) occupe tout son volet, sans marge. */
+.sb-side-by-side > *:has(> [data-slot="sidebar-wrapper"]),
+.sb-side-by-side > *:has(> * > [data-slot="sidebar-wrapper"]) {
+  display: block;
+  padding: 0;
+}
