@@ -11,7 +11,7 @@ export function ProgressPercentageText({ progress }: ProgressPercentageTextProps
 
   return (
     <span className="text-sm font-medium text-success-strong flex-shrink-0">
-      {displayProgress.toFixed(0)}% done
+      {`${displayProgress.toFixed(0)} %`}
     </span>
   );
 }
