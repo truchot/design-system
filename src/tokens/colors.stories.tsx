@@ -9,7 +9,7 @@ import { TokenName, TokenPage, TokenSection, TokenSource, TokenTable, TokenValue
  * peut pas en cacher un.
  */
 const SEMANTIC_GROUPS: { title: string; match: RegExp }[] = [
-  { title: 'Surfaces et texte', match: /^(background|foreground|card|popover)(-|$)/ },
+  { title: 'Surfaces et texte', match: /^(background|surface-alt|foreground|card|popover)(-|$)/ },
   { title: 'Actions', match: /^(primary|secondary|muted|accent)(-|$)/ },
   { title: 'Statuts', match: /^(destructive|success|warning|info|brand)(-|$)/ },
   { title: 'Traits et focus', match: /^(border|input|ring)$/ },

@@ -97,8 +97,11 @@
 .light {
   /* Neutre, noir et blanc : une application y met sa marque en redéfinissant
      --background, --brand, --ring et les tokens --sidebar-*. */
-  --background: var(--neutral-50);
+  --background: var(--neutral-0);
   --foreground: var(--neutral-950);
+  /* Surface alternative : un gris clair qui se détache du fond blanc (fond de
+     ModuleIcon…). En sombre, un cran plus clair que le fond. */
+  --surface-alt: var(--neutral-50);
   --card: var(--neutral-0);
   --card-foreground: var(--neutral-950);
   --popover: var(--neutral-0);
@@ -174,6 +177,7 @@
 .dark {
   --background: var(--neutral-950);
   --foreground: var(--neutral-25);
+  --surface-alt: var(--neutral-900);
   --card: var(--neutral-900);
   --card-foreground: var(--neutral-25);
   --popover: var(--neutral-900);
