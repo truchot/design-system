@@ -324,3 +324,44 @@ export const AllStates: Story = {
     </div>
   ),
 };
+
+/** Le décalage du texte dans un champ (`px-4` de `Input`) : libellé, description et erreur s'alignent dessus. */
+const INSET = 'ps-4';
+
+/**
+ * Essai : libellé, description et erreur alignés sur le texte du champ, décalés
+ * du même retrait que le padding horizontal de `Input`. À gauche, l'alignement
+ * actuel (sur le bord du champ) ; à droite, l'essai.
+ */
+export const AlignedOnInputText: Story = {
+  name: 'Essai : aligné sur le texte du champ',
+  render: () => (
+    <div className="grid grid-cols-2 gap-8">
+      {[false, true].map((inset) => (
+        <div key={String(inset)} className="flex w-60 flex-col gap-7">
+          <p className="text-muted-foreground text-xs">{inset ? 'Aligné sur le texte du champ' : 'Actuel : aligné sur le bord'}</p>
+          <Field>
+            <FieldLabel htmlFor={`inset-${inset}-name`} className={inset ? INSET : undefined}>
+              Nom de l’organisme
+            </FieldLabel>
+            <Input id={`inset-${inset}-name`} placeholder="Formation Excellence" />
+          </Field>
+          <Field>
+            <FieldLabel htmlFor={`inset-${inset}-siret`} className={inset ? INSET : undefined}>
+              SIRET
+            </FieldLabel>
+            <Input id={`inset-${inset}-siret`} inputMode="numeric" placeholder="732 829 320 00074" />
+            <FieldDescription className={inset ? INSET : undefined}>14 chiffres, sans espace.</FieldDescription>
+          </Field>
+          <Field data-invalid>
+            <FieldLabel htmlFor={`inset-${inset}-email`} className={inset ? INSET : undefined}>
+              E-mail de contact
+            </FieldLabel>
+            <Input id={`inset-${inset}-email`} aria-invalid defaultValue="contact@" />
+            <FieldError className={inset ? INSET : undefined}>Saisissez une adresse e-mail complète.</FieldError>
+          </Field>
+        </div>
+      ))}
+    </div>
+  ),
+};
