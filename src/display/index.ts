@@ -113,8 +113,6 @@ export type { UserCardProps } from './user-card';
 export { GoogleFavicon } from './google-favicon';
 
 
-export { MetricCard } from './metric-card';
-export type { MetricCardProps } from './metric-card';
 
 export { ModuleIcon } from './module-icon';
 export type { ModuleIconProps, ModuleIconSize } from './module-icon';

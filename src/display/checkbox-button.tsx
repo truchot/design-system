@@ -65,7 +65,7 @@ export function CheckboxButton({
         htmlFor={id}
         className={cn(
           inputClassName,
-          "focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-ring",
+          "focus-within:ring-2 focus-within:ring-offset-2 ring-offset-background focus-within:ring-ring",
           disabled && "opacity-50 cursor-not-allowed hover:border-border hover:bg-transparent"
         )}
       >

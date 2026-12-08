@@ -53,7 +53,7 @@ export const createCustomToast = (options: CustomToastOptions) => {
                         action.onClick()
                         toast.dismiss(t)
                       }}
-                      className={`rounded-md bg-popover text-sm font-medium focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-hidden transition-colors ${
+                      className={`rounded-md bg-popover text-sm font-medium focus:ring-2 focus:ring-ring focus:ring-offset-2 ring-offset-popover focus:outline-hidden transition-colors ${
                         action.variant === "primary"
                           ? "text-brand hover:text-brand/80"
                           : "text-foreground hover:text-muted-foreground"
@@ -69,7 +69,7 @@ export const createCustomToast = (options: CustomToastOptions) => {
               <button
                 type="button"
                 onClick={() => toast.dismiss(t)}
-                className="inline-flex rounded-md bg-popover text-muted-foreground hover:text-foreground focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-hidden transition-colors"
+                className="inline-flex rounded-md bg-popover text-muted-foreground hover:text-foreground focus:ring-2 focus:ring-ring focus:ring-offset-2 ring-offset-popover focus:outline-hidden transition-colors"
               >
                 <span className="sr-only">Fermer</span>
                 <X aria-hidden="true" className="size-5" />
