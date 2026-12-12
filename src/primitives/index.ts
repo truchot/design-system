@@ -70,6 +70,8 @@ export type { AvatarProps, AvatarGroupProps } from './avatar';
 
 export { PasswordInput } from './password-input';
 export type { PasswordInputProps } from './password-input';
+export { CopyField } from './copy-field';
+export type { CopyFieldProps } from './copy-field';
 
 export { StarRating } from './star-rating';
 export type { StarRatingProps } from './star-rating';
