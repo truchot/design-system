@@ -1,6 +1,6 @@
 {
   "name": "@truchot/design-system",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Design system React de Truchot : tokens, primitives Radix + Tailwind 4, icônes, éditeur d'e-mails et éditeur de documents TipTap.",
   "license": "MIT",
   "author": "Florian Truchot",
