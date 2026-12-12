@@ -67,25 +67,27 @@ export const CopyField = React.forwardRef<HTMLInputElement, CopyFieldProps>(
           readOnly
           value={value}
           disabled={disabled}
-          className={cn("pr-10 font-mono", className)}
+          className={cn("pr-12 font-mono", className)}
           onFocus={(event) => {
             event.currentTarget.select()
             onFocus?.(event)
           }}
           {...props}
         />
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          aria-label={copied ? copiedLabel : copyLabel}
-          aria-live="polite"
-          disabled={disabled || !value}
-          onClick={() => void copy()}
-          className="text-muted-foreground absolute right-1 top-1/2 size-8 -translate-y-1/2"
-        >
-          {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
-        </Button>
+        {/* Un carré de la hauteur du champ : le bouton y est centré, donc à la même distance du haut, du bas et du bord droit. */}
+        <div className="absolute inset-y-0 right-0 flex aspect-square items-center justify-center">
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label={copied ? copiedLabel : copyLabel}
+            aria-live="polite"
+            disabled={disabled || !value}
+            onClick={() => void copy()}
+          >
+            {copied ? <Check /> : <Copy />}
+          </Button>
+        </div>
       </div>
     )
   }
