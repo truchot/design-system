@@ -4,7 +4,7 @@
  */
 
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { render, screen, act } from '@testing-library/react';
+import { render, screen, act, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 import { CopyField } from '../copy-field';
@@ -29,16 +29,23 @@ describe('CopyField', () => {
   });
 
   it('comes back to « Copier » after two seconds', async () => {
-    vi.useFakeTimers({ shouldAdvanceTime: true });
-    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const user = userEvent.setup();
     render(<CopyField aria-label="Lien" value={LINK} />);
-    await user.click(screen.getByRole('button', { name: 'Copier' }));
+    // Seuls les minuteurs sont simulés : la copie (une promesse) se résout normalement.
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Copier' }));
+    });
     expect(screen.getByRole('button', { name: 'Copié' })).toBeTruthy();
 
     act(() => {
-      vi.advanceTimersByTime(2000);
+      vi.advanceTimersByTime(1999);
     });
+    expect(screen.getByRole('button', { name: 'Copié' })).toBeTruthy();
 
+    act(() => {
+      vi.advanceTimersByTime(1);
+    });
     expect(screen.getByRole('button', { name: 'Copier' })).toBeTruthy();
   });
 
