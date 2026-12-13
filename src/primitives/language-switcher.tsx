@@ -71,6 +71,7 @@ export function LanguageSwitcher({
         size="sm"
         value={value}
         onValueChange={choose}
+        role="radiogroup"
         aria-label={label}
         disabled={disabled}
         data-slot="language-switcher"
