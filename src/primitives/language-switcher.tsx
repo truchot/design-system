@@ -6,10 +6,8 @@ import { ChevronDown, Globe } from "../icons"
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuLabel,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "../overlays/dropdown-menu"
 import { Button } from "./button"
@@ -21,7 +19,7 @@ export interface LanguageSwitcherProps {
   value: string
   /** Appelé avec la langue choisie ; jamais avec la langue courante. */
   onValueChange: (locale: string) => void
-  /** Nom du sélecteur (« Langue », « Language »…), dans la langue de la page : nom accessible et titre du menu. */
+  /** Nom du sélecteur (« Langue », « Language »…), dans la langue de la page : nom accessible du bouton et du menu, jamais affiché. */
   label: string
   /** Remplace le nom d'une langue ; par défaut chaque langue se nomme dans sa propre langue. */
   names?: Readonly<Record<string, string>>
@@ -90,8 +88,6 @@ export function LanguageSwitcher({
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align={align} className="min-w-44">
-        <DropdownMenuLabel className="text-xs font-normal text-muted-foreground">{label}</DropdownMenuLabel>
-        <DropdownMenuSeparator />
         <DropdownMenuRadioGroup value={value} onValueChange={choose}>
           {locales.map((locale) => (
             <DropdownMenuRadioItem key={locale} value={locale} lang={locale}>
