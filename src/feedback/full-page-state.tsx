@@ -9,6 +9,11 @@ export interface FullPageStateProps extends Omit<EmptyStateProps, "className"> {
   className?: string
   /** Fond décoratif posé en absolu sur toute la hauteur, derrière le disque (le motif de la marque). */
   background?: React.ReactNode
+  /**
+   * Classes du disque blanc, fusionnées avec les siennes (tailwind-merge) :
+   * une page peut en fixer la taille, par ex. `h-[81vh] w-auto max-w-none lg:h-[62vh] lg:max-h-none`.
+   */
+  discClassName?: string
 }
 
 /**
@@ -32,7 +37,7 @@ export interface FullPageStateProps extends Omit<EmptyStateProps, "className"> {
  * />
  * ```
  */
-export function FullPageState({ header, className, background, action, ...state }: FullPageStateProps) {
+export function FullPageState({ header, className, background, action, discClassName, ...state }: FullPageStateProps) {
   // Le bouton est davantage détaché du texte que les autres intervalles : 32 px,
   // au lieu des 16 px du `gap-4` uniforme d'`EmptyState`.
   const detachedAction = action ? <div className="mt-4">{action}</div> : undefined;
@@ -51,7 +56,10 @@ export function FullPageState({ header, className, background, action, ...state 
         <span
           aria-hidden="true"
           data-slot="full-page-state-disc"
-          className="z-0 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-card rounded-full aspect-square w-full max-w-[80%] h-auto lg:w-auto lg:max-w-none lg:h-full lg:max-h-[80%]"
+          className={cn(
+            "z-0 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-card rounded-full aspect-square w-full max-w-[80%] h-auto lg:w-auto lg:max-w-none lg:h-full lg:max-h-[80%]",
+            discClassName,
+          )}
         />
 
         <div className="relative z-1">
