@@ -51,6 +51,9 @@ export { Toggle, toggleVariants } from './toggle';
 // ─── Toggle Group ───
 export { ToggleGroup, ToggleGroupItem } from './toggle-group';
 
+// ─── Language Switcher ───
+export { LanguageSwitcher, languageEndonym, type LanguageSwitcherProps } from './language-switcher';
+
 // ─── Separator ───
 export { Separator } from './separator';
 
