@@ -10,11 +10,10 @@ export interface FullPageStateProps extends Omit<EmptyStateProps, "className"> {
   /** Fond décoratif posé en absolu sur toute la hauteur, derrière le disque (le motif de la marque). */
   background?: React.ReactNode
   /**
-   * Hauteur du disque blanc (`81vh`, `640px`…) : `base` sur mobile, `lg` à
-   * partir du grand écran (sinon `base`). Omise, le disque suit la page (80 %).
-   * Plus haut que la page n'est large, il déborde sur les côtés : la page le détoure.
+   * Classes du disque blanc, fusionnées avec les siennes (tailwind-merge) :
+   * une page peut en fixer la taille, par ex. `h-[81vh] w-auto max-w-none lg:h-[62vh] lg:max-h-none`.
    */
-  discHeight?: { base: string; lg?: string }
+  discClassName?: string
 }
 
 /**
@@ -38,19 +37,10 @@ export interface FullPageStateProps extends Omit<EmptyStateProps, "className"> {
  * />
  * ```
  */
-const DEFAULT_DISC = "aspect-square w-full max-w-[80%] h-auto lg:w-auto lg:max-w-none lg:h-full lg:max-h-[80%]"
-const SIZED_DISC = "aspect-square w-auto max-w-none h-(--full-page-state-disc-h) lg:h-(--full-page-state-disc-h-lg)"
-
-export function FullPageState({ header, className, background, action, discHeight, ...state }: FullPageStateProps) {
+export function FullPageState({ header, className, background, action, discClassName, ...state }: FullPageStateProps) {
   // Le bouton est davantage détaché du texte que les autres intervalles : 32 px,
   // au lieu des 16 px du `gap-4` uniforme d'`EmptyState`.
   const detachedAction = action ? <div className="mt-4">{action}</div> : undefined;
-  const discStyle = discHeight
-    ? ({
-        "--full-page-state-disc-h": discHeight.base,
-        "--full-page-state-disc-h-lg": discHeight.lg ?? discHeight.base,
-      } as React.CSSProperties)
-    : undefined;
 
   return (
     <div data-slot="full-page-state" className={cn("@container/main flex flex-1 flex-col gap-0 relative text-foreground", className)}>
@@ -62,12 +52,14 @@ export function FullPageState({ header, className, background, action, discHeigh
         </header>
       )}
 
-      <main className={cn("relative flex-1 h-full flex flex-col items-center justify-center gap-4 py-4 md:gap-6 md:py-6 px-4 lg:px-6", discHeight && "overflow-hidden")}>
+      <main className="relative flex-1 h-full flex flex-col items-center justify-center gap-4 py-4 md:gap-6 md:py-6 px-4 lg:px-6">
         <span
           aria-hidden="true"
           data-slot="full-page-state-disc"
-          className={cn("z-0 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-card rounded-full", discHeight ? SIZED_DISC : DEFAULT_DISC)}
-          style={discStyle}
+          className={cn(
+            "z-0 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-card rounded-full aspect-square w-full max-w-[80%] h-auto lg:w-auto lg:max-w-none lg:h-full lg:max-h-[80%]",
+            discClassName,
+          )}
         />
 
         <div className="relative z-1">

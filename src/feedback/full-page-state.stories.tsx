@@ -112,14 +112,14 @@ export const AvecEnTete: Story = {
 };
 
 /**
- * Disque à hauteur fixe : une page plein écran qui veut un disque plus grand
+ * Disque personnalisé : une page plein écran qui veut un disque plus grand
  * que la page n'est large, ici 81vh sur mobile et 62vh en grand écran.
  */
-export const DisqueAHauteurFixe: Story = {
-  name: 'Disque à hauteur fixe',
+export const DisquePersonnalise: Story = {
+  name: 'Disque personnalisé',
   args: {
-    className: 'min-h-screen',
-    discHeight: { base: '81vh', lg: '62vh' },
+    className: 'min-h-screen overflow-hidden',
+    discClassName: 'h-[81vh] w-auto max-w-none lg:h-[62vh] lg:max-h-none',
     title: 'Bien essayé, mais votre essai gratuit est terminé',
     description: 'Votre organisme est en lecture seule : vous pouvez consulter vos dossiers, mais plus les modifier.',
     action: <Button>Activer mon abonnement</Button>,

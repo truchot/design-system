@@ -7,8 +7,8 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { FullPageState } from '../full-page-state';
 
 /**
- * Le disque blanc suit par défaut la hauteur de la page ; une page plein
- * écran peut fixer sa hauteur, sur mobile et à partir du grand écran.
+ * Le disque blanc suit par défaut la hauteur de la page ; une page peut le
+ * personnaliser par ses classes, qui remplacent celles qu'elles contredisent.
  */
 afterEach(cleanup);
 
@@ -18,27 +18,24 @@ function discOf(container: HTMLElement): HTMLElement {
   return disc;
 }
 
-describe('FullPageState : taille du disque', () => {
-  it('Étant donné aucune hauteur, alors le disque garde sa taille par défaut', () => {
+describe('FullPageState : classes du disque', () => {
+  it('Étant donné aucune classe, alors le disque garde sa taille par défaut', () => {
     const { container } = render(<FullPageState title="Rien ici" description="Aucun élément." />);
 
-    expect(discOf(container)).toHaveClass('max-w-[80%]');
-    expect(discOf(container).style.getPropertyValue('--full-page-state-disc-h')).toBe('');
+    expect(discOf(container)).toHaveClass('max-w-[80%]', 'lg:max-h-[80%]', 'bg-card', 'rounded-full');
   });
 
-  it('Étant donné une hauteur mobile et une hauteur grand écran, alors le disque les prend', () => {
-    const { container } = render(<FullPageState title="Bien essayé" description="Votre essai est terminé." discHeight={{ base: '81vh', lg: '62vh' }} />);
+  it('Étant donné des classes de taille, alors elles remplacent celles du disque qu’elles contredisent', () => {
+    const { container } = render(
+      <FullPageState
+        title="Bien essayé"
+        description="Votre essai est terminé."
+        discClassName="h-[81vh] w-auto max-w-none lg:h-[62vh] lg:max-h-none"
+      />,
+    );
     const disc = discOf(container);
 
-    expect(disc.style.getPropertyValue('--full-page-state-disc-h')).toBe('81vh');
-    expect(disc.style.getPropertyValue('--full-page-state-disc-h-lg')).toBe('62vh');
-    expect(disc).toHaveClass('h-(--full-page-state-disc-h)', 'lg:h-(--full-page-state-disc-h-lg)', 'w-auto');
-    expect(disc).not.toHaveClass('max-w-[80%]');
-  });
-
-  it('Étant donné une seule hauteur, alors elle vaut aussi en grand écran', () => {
-    const { container } = render(<FullPageState title="Bien essayé" description="Votre essai est terminé." discHeight={{ base: '70vh' }} />);
-
-    expect(discOf(container).style.getPropertyValue('--full-page-state-disc-h-lg')).toBe('70vh');
+    expect(disc).toHaveClass('h-[81vh]', 'w-auto', 'max-w-none', 'lg:h-[62vh]', 'lg:max-h-none', 'bg-card', 'rounded-full');
+    expect(disc).not.toHaveClass('h-auto', 'w-full', 'max-w-[80%]', 'lg:h-full', 'lg:max-h-[80%]');
   });
 });
