@@ -78,7 +78,12 @@ export function LanguageSwitcher({
         className={className}
       >
         {locales.map((locale) => (
-          <ToggleGroupItem key={locale} value={locale} lang={locale} className="px-3">
+          <ToggleGroupItem
+            key={locale}
+            value={locale}
+            lang={locale}
+            className="px-3 text-foreground data-[state=on]:bg-primary data-[state=on]:text-primary-foreground"
+          >
             {nameOf(locale)}
           </ToggleGroupItem>
         ))}
