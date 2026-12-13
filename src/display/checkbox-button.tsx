@@ -31,8 +31,12 @@ interface CheckboxButtonProps {
   checked: boolean;
   /** Callback appelé quand l'état change */
   onCheckedChange: (checked: boolean) => void;
-  /** Texte principal du bouton */
-  label: string;
+  /**
+   * Texte principal du bouton. Il peut contenir un lien : cliquer le lien
+   * l'ouvre sans cocher la case (un élément interactif dans un label ne
+   * l'active pas).
+   */
+  label: React.ReactNode;
   /** Description optionnelle affichée sous le label */
   description?: string;
   /** Classes CSS supplémentaires */

@@ -53,3 +53,25 @@ export const Disabled: Story = {
     />
   ),
 };
+
+export const WithLink: Story = {
+  render: () => {
+    const [checked, setChecked] = useState(false);
+    return (
+      <CheckboxButton
+        id="link"
+        checked={checked}
+        onCheckedChange={setChecked}
+        label={
+          <>
+            J’accepte les{' '}
+            <a href="#cgu" className="underline underline-offset-2">
+              conditions générales d’utilisation
+            </a>
+            .
+          </>
+        }
+      />
+    );
+  },
+};
