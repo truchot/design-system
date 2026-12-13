@@ -30,7 +30,7 @@ describe('LanguageSwitcher', () => {
     expect(trigger.textContent).toContain('PT');
   });
 
-  it('ouvre la liste des langues, la courante cochée, chacune avec son lang', async () => {
+  it('ouvre la seule liste des langues, la courante cochée, chacune avec son lang', async () => {
     render(<LanguageSwitcher locales={['fr', 'en']} value="en" onValueChange={vi.fn()} label="Language" />);
 
     await userEvent.click(screen.getByRole('button', { name: 'Language : English' }));
@@ -38,7 +38,8 @@ describe('LanguageSwitcher', () => {
     const english = await screen.findByRole('menuitemradio', { name: 'English' });
     expect(english.getAttribute('aria-checked')).toBe('true');
     expect(screen.getByRole('menuitemradio', { name: 'Français' }).getAttribute('lang')).toBe('fr');
-    expect(screen.getByText('Language')).toBeTruthy();
+    expect(screen.getByRole('menu', { name: 'Language : English' })).toBeTruthy();
+    expect(screen.queryByText('Language')).toBeNull();
   });
 
   it('annonce la langue choisie, jamais la langue courante', async () => {
