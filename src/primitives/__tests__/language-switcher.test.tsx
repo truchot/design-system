@@ -1,6 +1,7 @@
 /**
- * LanguageSwitcher — un composant d'affichage : il montre les langues reçues,
- * chacune dans sa propre langue, et dit laquelle la personne choisit.
+ * LanguageSwitcher — un composant d'affichage : un bouton globe + code qui
+ * ouvre la liste des langues reçues, chacune dans sa propre langue, et dit
+ * laquelle la personne choisit.
  */
 
 import { describe, it, expect, vi } from 'vitest';
@@ -22,38 +23,41 @@ describe('languageEndonym', () => {
 });
 
 describe('LanguageSwitcher', () => {
-  it('montre deux langues en boutons, la courante cochée, chacune avec son lang', () => {
+  it('montre le code de la langue courante, et la nomme pour les lecteurs d’écran', () => {
+    render(<LanguageSwitcher locales={['fr', 'en', 'pt-BR']} value="pt-BR" onValueChange={vi.fn()} label="Language" />);
+
+    const trigger = screen.getByRole('button', { name: /^Language : Português/ });
+    expect(trigger.textContent).toContain('PT');
+  });
+
+  it('ouvre la liste des langues, la courante cochée, chacune avec son lang', async () => {
     render(<LanguageSwitcher locales={['fr', 'en']} value="en" onValueChange={vi.fn()} label="Language" />);
 
-    const group = screen.getByRole('radiogroup', { name: 'Language' });
-    const english = screen.getByRole('radio', { name: 'English' });
-    expect(group).toBeTruthy();
+    await userEvent.click(screen.getByRole('button', { name: 'Language : English' }));
+
+    const english = await screen.findByRole('menuitemradio', { name: 'English' });
     expect(english.getAttribute('aria-checked')).toBe('true');
-    expect(english.getAttribute('lang')).toBe('en');
-    expect(screen.getByRole('radio', { name: 'Français' }).getAttribute('lang')).toBe('fr');
+    expect(screen.getByRole('menuitemradio', { name: 'Français' }).getAttribute('lang')).toBe('fr');
+    expect(screen.getByText('Language')).toBeTruthy();
   });
 
   it('annonce la langue choisie, jamais la langue courante', async () => {
     const onValueChange = vi.fn();
     render(<LanguageSwitcher locales={['fr', 'en']} value="fr" onValueChange={onValueChange} label="Langue" />);
 
-    await userEvent.click(screen.getByRole('radio', { name: 'Français' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Langue : Français' }));
+    await userEvent.click(await screen.findByRole('menuitemradio', { name: 'Français' }));
     expect(onValueChange).not.toHaveBeenCalled();
-    await userEvent.click(screen.getByRole('radio', { name: 'English' }));
+
+    await userEvent.click(screen.getByRole('button', { name: 'Langue : Français' }));
+    await userEvent.click(await screen.findByRole('menuitemradio', { name: 'English' }));
     expect(onValueChange).toHaveBeenCalledWith('en');
   });
 
-  it('passe à une liste au-delà de trois langues', () => {
-    render(<LanguageSwitcher locales={['fr', 'en', 'de', 'es']} value="de" onValueChange={vi.fn()} label="Langue" />);
-
-    const trigger = screen.getByRole('combobox', { name: 'Langue' });
-    expect(trigger.textContent).toContain('Deutsch');
-    expect(screen.queryByRole('radio')).toBeNull();
-  });
-
-  it('prend un nom donné par l’application à la place du nom de la langue', () => {
+  it('prend un nom donné par l’application à la place du nom de la langue', async () => {
     render(<LanguageSwitcher locales={['fr', 'en']} value="fr" onValueChange={vi.fn()} label="Langue" names={{ en: 'English (UK)' }} />);
 
-    expect(screen.getByRole('radio', { name: 'English (UK)' })).toBeTruthy();
+    await userEvent.click(screen.getByRole('button', { name: 'Langue : Français' }));
+    expect(await screen.findByRole('menuitemradio', { name: 'English (UK)' })).toBeTruthy();
   });
 });

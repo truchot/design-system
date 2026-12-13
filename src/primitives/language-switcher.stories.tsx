@@ -12,27 +12,21 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-function Controlled({ locales, display }: { locales: string[]; display?: 'auto' | 'segmented' | 'select' }) {
+function Controlled({ locales, label = 'Langue' }: { locales: string[]; label?: string }) {
   const [value, setValue] = useState(locales[0]);
-  return <LanguageSwitcher locales={locales} value={value} onValueChange={setValue} label="Langue" display={display} />;
+  return <LanguageSwitcher locales={locales} value={value} onValueChange={setValue} label={label} />;
 }
 
-/** Deux langues : des boutons, chaque langue nommée dans sa propre langue. */
+/** Deux langues : le bouton montre le code, le menu les noms, chacun dans sa langue. */
 export const DeuxLangues: Story = {
   args: { locales: ['fr', 'en'], value: 'fr', onValueChange: () => {}, label: 'Langue' },
   render: () => <Controlled locales={['fr', 'en']} />,
 };
 
-/** Au-delà de trois langues, une liste. */
+/** Autant de langues qu'il en faut : le bouton ne grandit pas. */
 export const PlusieursLangues: Story = {
   args: { locales: ['fr', 'en', 'de', 'es', 'pt-BR'], value: 'fr', onValueChange: () => {}, label: 'Langue' },
   render: () => <Controlled locales={['fr', 'en', 'de', 'es', 'pt-BR']} />,
-};
-
-/** La liste forcée, même pour deux langues. */
-export const ListeForcee: Story = {
-  args: { locales: ['fr', 'en'], value: 'fr', onValueChange: () => {}, label: 'Langue' },
-  render: () => <Controlled locales={['fr', 'en']} display="select" />,
 };
 
 /** Pendant la sauvegarde du choix, l'application peut le désactiver. */
