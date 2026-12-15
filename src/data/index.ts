@@ -35,4 +35,5 @@ export type {
   OutlineEditorProps,
   OutlineGroup,
   OutlineItem,
+  OutlineItemOf,
 } from './outline-editor';

@@ -71,8 +71,11 @@ export interface OutlineDeletionQuestion {
   description?: string
 }
 
-export interface OutlineEditorProps<I extends OutlineItem = OutlineItem> {
-  groups: OutlineGroup<I>[]
+/** The element type of a group type. */
+export type OutlineItemOf<G extends OutlineGroup> = G["items"][number]
+
+export interface OutlineEditorProps<G extends OutlineGroup = OutlineGroup> {
+  groups: G[]
   labels: OutlineEditorLabels
   onAddGroup: () => void
   onAddItem: (groupId: string) => void
@@ -83,21 +86,21 @@ export interface OutlineEditorProps<I extends OutlineItem = OutlineItem> {
   onDeleteGroup: (groupId: string) => void
   onDeleteItem: (itemId: string) => void
   /** Asked before a group is deleted; no answer deletes at once. */
-  confirmGroupDeletion?: (group: OutlineGroup<I>) => OutlineDeletionQuestion | null
+  confirmGroupDeletion?: (group: G) => OutlineDeletionQuestion | null
   /** Whether « Supprimer » is offered (e.g. a module keeps at least one activity). */
-  canDeleteGroup?: (group: OutlineGroup<I>) => boolean
-  canDeleteItem?: (item: I, group: OutlineGroup<I>) => boolean
+  canDeleteGroup?: (group: G) => boolean
+  canDeleteItem?: (item: OutlineItemOf<G>, group: G) => boolean
   /** Shown beside a group's title: its number of elements, its duration… */
-  groupMeta?: (group: OutlineGroup<I>) => React.ReactNode
+  groupMeta?: (group: G) => React.ReactNode
   /** Shown beside an element's title: a duration field… */
-  itemTrailing?: (item: I, group: OutlineGroup<I>) => React.ReactNode
+  itemTrailing?: (item: OutlineItemOf<G>, group: G) => React.ReactNode
   /** Shown under an element's title: a description… */
-  itemDetails?: (item: I, group: OutlineGroup<I>) => React.ReactNode
+  itemDetails?: (item: OutlineItemOf<G>, group: G) => React.ReactNode
   /** Shown in a group that has no element yet. */
   emptyGroup?: React.ReactNode
   /** Extra attributes on a group or an element (`data-*`), for tests and analytics. */
-  groupAttributes?: (group: OutlineGroup<I>) => Record<`data-${string}`, string>
-  itemAttributes?: (item: I) => Record<`data-${string}`, string>
+  groupAttributes?: (group: G) => Record<`data-${string}`, string>
+  itemAttributes?: (item: OutlineItemOf<G>) => Record<`data-${string}`, string>
   /** A stable id, so the drag-and-drop markup is the same on the server and in the browser. */
   id?: string
   maxTitleLength?: number
@@ -108,7 +111,7 @@ export interface OutlineEditorProps<I extends OutlineItem = OutlineItem> {
 const GROUP = "group:"
 const ITEM = "item:"
 
-type Ctx = OutlineEditorProps<OutlineItem>
+type Ctx = OutlineEditorProps<OutlineGroup>
 
 /**
  * OutlineEditor — a plan in two levels (groups, then their elements), edited in
@@ -119,7 +122,7 @@ type Ctx = OutlineEditorProps<OutlineItem>
  * Controlled: the outline shows `groups` and reports each change; the
  * application saves it at once or keeps it in a draft until « Enregistrer ».
  */
-export function OutlineEditor<I extends OutlineItem>(props: OutlineEditorProps<I>) {
+export function OutlineEditor<G extends OutlineGroup>(props: OutlineEditorProps<G>) {
   const ctx = props as unknown as Ctx
   const { groups, labels, onAddGroup, onMoveGroup, onMoveItem, id, disabled, className } = ctx
   const sensors = useSensors(
