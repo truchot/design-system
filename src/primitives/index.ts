@@ -96,6 +96,7 @@ export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from './tool
 
 // ─── Input OTP ───
 export { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator } from './input-otp';
+export type { InputOTPSize } from './input-otp';
 
 // ─── Loading Spinner ───
 export { LoadingSpinner } from './loading-spinner';

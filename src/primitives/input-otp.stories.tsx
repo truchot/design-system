@@ -41,3 +41,22 @@ export const FourDigits: Story = {
     </InputOTP>
   ),
 };
+
+/** Un code saisi seul, comme le code reçu par e-mail : des cases plus grandes. */
+export const Large: Story = {
+  render: () => (
+    <InputOTP maxLength={6} size="lg">
+      <InputOTPGroup>
+        <InputOTPSlot index={0} />
+        <InputOTPSlot index={1} />
+        <InputOTPSlot index={2} />
+      </InputOTPGroup>
+      <InputOTPSeparator />
+      <InputOTPGroup>
+        <InputOTPSlot index={3} />
+        <InputOTPSlot index={4} />
+        <InputOTPSlot index={5} />
+      </InputOTPGroup>
+    </InputOTP>
+  ),
+};
