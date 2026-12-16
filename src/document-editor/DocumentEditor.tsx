@@ -158,6 +158,7 @@ function generateEditorCSS(
     ${s('p')} {
       margin-top: ${style.typography.body.marginTop};
       margin-bottom: ${style.typography.body.marginBottom};
+      ${style.page.tabStop ? `tab-size: ${style.page.tabStop};` : ''}
     }
 
     /* Paragraph styles — lead (subtitle / legal reference) */
@@ -172,6 +173,19 @@ function generateEditorCSS(
       font-size: ${style.typography.small.fontSize};
       line-height: ${style.typography.small.lineHeight};
       color: ${style.typography.small.color};
+    }
+
+    /* Paragraph styles — mono (fixed-width text) */
+    ${
+      style.typography.mono
+        ? `${s('p[data-text-style="mono"]')} {
+      font-family: ${style.typography.mono.fontFamily};
+      font-size: ${style.typography.mono.fontSize};
+      line-height: ${style.typography.mono.lineHeight};
+      color: ${style.typography.mono.color};
+      margin-top: ${style.typography.mono.marginTop};
+    }`
+        : ''
     }
 
     /* Horizontal rules (separator) */
