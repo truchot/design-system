@@ -41,6 +41,7 @@ import {
 import type { TemplateVariableData } from './model/TemplateVariable';
 import { PAGE_BREAK_SHORTCUT } from './extensions/PageBreak';
 import { IMAGE_NODE, type ImageAttributes } from './extensions/ImageBlock';
+import type { DocumentCustomBlock } from './extensions/CustomBlock';
 import { ImageFileInput, replaceWithNotice, uploadWithNotice, useImageEditing } from './imageEditing';
 
 interface DocumentEditorToolbarProps {
@@ -49,6 +50,8 @@ interface DocumentEditorToolbarProps {
   onInsertVariable?: (key: string) => void;
   /** Ouvre la saisie d'une formule ; absent, l'outil « Formule » n'est pas proposé. */
   onOpenFormula?: () => void;
+  /** Les blocs de l'application, proposés après « Image » dans le menu des types de bloc. */
+  customBlocks?: readonly DocumentCustomBlock[];
 }
 
 /** Nom accessible de la barre. */
@@ -70,6 +73,8 @@ function heading(level: HeadingLevel): BlockMenuChoice {
   return { id: `heading-${level}`, label: `Titre ${level}`, icon: HEADING_ICONS[level - 1] };
 }
 
+const NO_CUSTOM_BLOCKS: readonly DocumentCustomBlock[] = [];
+
 /** Les titres courants d'un modèle ; un titre 5 ou 6 déjà présent s'y ajoute quand on y est. */
 const COMMON_HEADINGS = [1, 2, 3, 4] as const;
 
@@ -77,6 +82,8 @@ interface ToolbarState {
   active: BlockMenuChoice;
   /** Le bloc sélectionné est une image : il n'a pas de texte à mettre en forme. */
   onImage: ImageAttributes | null;
+  /** Le bloc sélectionné est un bloc de l'application (son nom) : rien à mettre en forme non plus. */
+  onCustomBlock: string | null;
   inFooter: boolean;
   isBold: boolean;
   isItalic: boolean;
@@ -97,8 +104,20 @@ function selectedImage(editor: Editor): ImageAttributes | null {
     : null;
 }
 
-function activeBlockOf(editor: Editor): BlockMenuChoice {
+/** Le nom du bloc de l'application sélectionné, s'il en est un. */
+function selectedCustomBlock(editor: Editor, blocks: readonly DocumentCustomBlock[]): string | null {
+  const { selection } = editor.state;
+  if (!(selection instanceof NodeSelection)) return null;
+  const name = selection.node.type.name;
+  return blocks.some((block) => block.name === name) ? name : null;
+}
+
+const customChoice = (block: DocumentCustomBlock): BlockMenuChoice => ({ id: block.name, label: block.label, icon: block.icon });
+
+function activeBlockOf(editor: Editor, blocks: readonly DocumentCustomBlock[]): BlockMenuChoice {
   if (selectedImage(editor)) return IMAGE;
+  const custom = blocks.find((block) => block.name === selectedCustomBlock(editor, blocks));
+  if (custom) return customChoice(custom);
   // Listes d'abord : un élément de liste contient des paragraphes.
   if (editor.isActive('orderedList')) return ORDERED_LIST;
   if (editor.isActive('bulletList')) return BULLET_LIST;
@@ -106,10 +125,11 @@ function activeBlockOf(editor: Editor): BlockMenuChoice {
   return level === undefined ? PARAGRAPH : heading(level);
 }
 
-function deriveToolbarState(editor: Editor): ToolbarState {
+function deriveToolbarState(editor: Editor, blocks: readonly DocumentCustomBlock[]): ToolbarState {
   return {
-    active: activeBlockOf(editor),
+    active: activeBlockOf(editor, blocks),
     onImage: selectedImage(editor),
+    onCustomBlock: selectedCustomBlock(editor, blocks),
     inFooter: isInFooter(editor),
     isBold: editor.isActive('bold'),
     isItalic: editor.isActive('italic'),
@@ -117,15 +137,17 @@ function deriveToolbarState(editor: Editor): ToolbarState {
 }
 
 /** Convertit le bloc courant : on sort d'abord d'une liste, puis on pose le type voulu. */
-function setBlockType(editor: Editor, id: string): void {
+function setBlockType(editor: Editor, id: string, blocks: readonly DocumentCustomBlock[] = []): void {
   if (isInFooter(editor)) return;
   if (id === PAGE_BREAK.id) {
     editor.chain().focus().insertPageBreak().run();
     return;
   }
-  if (selectedImage(editor)) {
-    // L'image devient un bloc de texte vide, à la manière d'une transformation de bloc.
-    if (id === IMAGE.id || id === PAGE_BREAK.id) return;
+  const custom = blocks.some((block) => block.name === id);
+  const selectedCustom = selectedCustomBlock(editor, blocks);
+  if (selectedImage(editor) || selectedCustom) {
+    // L'image (ou le bloc de l'application) devient un bloc de texte vide, à la manière d'une transformation de bloc.
+    if ((selectedImage(editor) && id === IMAGE.id) || id === selectedCustom) return;
     const { from, to } = editor.state.selection;
     editor
       .chain()
@@ -136,6 +158,10 @@ function setBlockType(editor: Editor, id: string): void {
   }
   if (id === IMAGE.id) {
     editor.chain().focus().insertImageBlock().run();
+    return;
+  }
+  if (custom) {
+    editor.chain().focus().insertCustomBlock(id).run();
     return;
   }
   const inBullet = editor.isActive('bulletList');
@@ -176,21 +202,30 @@ function setBlockType(editor: Editor, id: string): void {
  * Dans le pied de page, le type de bloc ne change pas : il reste un
  * paragraphe, comme le rendu PDF l'attend.
  */
-export const DocumentEditorToolbar = memo(function DocumentEditorToolbar({ editor, variables, onInsertVariable, onOpenFormula }: DocumentEditorToolbarProps) {
+export const DocumentEditorToolbar = memo(function DocumentEditorToolbar({
+  editor,
+  variables,
+  onInsertVariable,
+  onOpenFormula,
+  customBlocks = NO_CUSTOM_BLOCKS,
+}: DocumentEditorToolbarProps) {
   const state = useEditorState<ToolbarState | null>({
     editor,
-    selector: (ctx) => (ctx.editor ? deriveToolbarState(ctx.editor) : null),
+    selector: (ctx) => (ctx.editor ? deriveToolbarState(ctx.editor, customBlocks) : null),
   });
 
   if (editor === null || state === null) return null;
 
-  const { active, onImage, inFooter, isBold, isItalic } = state;
+  const { active, onImage, onCustomBlock, inFooter, isBold, isItalic } = state;
+  const appChoices = customBlocks.map(customChoice);
+  // Une image ou un bloc de l'application n'a pas de texte à mettre en forme.
+  const onAtom = onImage !== null || onCustomBlock !== null;
   const headings = COMMON_HEADINGS.map((level) => heading(level));
   if (active.id.startsWith('heading-') && !headings.some((choice) => choice.id === active.id)) headings.push(active);
   // L'image se transforme en bloc de texte ; un saut de page, lui, se pose dans le texte.
-  const choices = onImage
-    ? [PARAGRAPH, ...headings, BULLET_LIST, ORDERED_LIST, IMAGE]
-    : [PARAGRAPH, ...headings, BULLET_LIST, ORDERED_LIST, IMAGE, PAGE_BREAK];
+  const choices = onAtom
+    ? [PARAGRAPH, ...headings, BULLET_LIST, ORDERED_LIST, IMAGE, ...appChoices]
+    : [PARAGRAPH, ...headings, BULLET_LIST, ORDERED_LIST, IMAGE, ...appChoices, PAGE_BREAK];
 
   return (
     <BlockToolbar label={TOOLBAR_LABEL}>
@@ -199,14 +234,14 @@ export const DocumentEditorToolbar = memo(function DocumentEditorToolbar({ edito
           choices={choices}
           active={active}
           disabled={inFooter}
-          onSelect={(id) => setBlockType(editor, id)}
+          onSelect={(id) => setBlockType(editor, id, customBlocks)}
         />
         <BlockPositionControls editor={editor} />
       </BlockToolbarGroup>
 
       {onImage && <ImageTools editor={editor} image={onImage} />}
 
-      {!onImage && (
+      {!onAtom && (
         <BlockToolbarGroup label="Mise en forme">
           <BlockToolbarButton
             label="Gras"
@@ -225,7 +260,7 @@ export const DocumentEditorToolbar = memo(function DocumentEditorToolbar({ edito
         </BlockToolbarGroup>
       )}
 
-      {!onImage && variables && variables.length > 0 && onInsertVariable && (
+      {!onAtom && variables && variables.length > 0 && onInsertVariable && (
         <BlockToolbarGroup label="Variables">
           {/* Une formule est une donnée dynamique comme les autres : elle se crée depuis le même menu. */}
           <VariableMenu

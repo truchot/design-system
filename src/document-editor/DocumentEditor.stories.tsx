@@ -7,6 +7,8 @@ import type { UploadImage } from './imageEditing';
 import type { EditorCalculation, EditorCalculations } from './formula/editorCalculations';
 import { normalizeCalculationName } from './formula/engine/calculationName';
 import type { TiptapDocument, TiptapNode } from './model/TemplateContent';
+import type { DocumentCustomBlock } from './extensions/CustomBlock';
+import { Table } from '../icons';
 
 /**
  * L'éditeur de modèles de documents : des pages A4 qui se paginent seules, un
@@ -26,7 +28,9 @@ import type { TiptapDocument, TiptapNode } from './model/TemplateContent';
  * - `FloatingToolbar` (Briques/Barre flottante) qui porte `DocumentEditorToolbar`
  *   (Éditeur de documents/Barre d’outils) ;
  * - `FormulaComposer` et `CalculationCard` (Éditeur de documents/Formules), ouverts
- *   depuis le menu des variables ou en tapant « = ».
+ *   depuis le menu des variables ou en tapant « = » ;
+ * - les blocs de l'application (`customBlocks`), qu'elle dessine et remplit à
+ *   l'impression : l'éditeur les pose et les propose dans le menu des types de bloc.
  */
 const meta = {
   title: 'Organismes/Éditeurs/Éditeur de documents/Éditeur complet',
@@ -141,4 +145,58 @@ export const Empty: Story = {
   name: 'Document vide',
   args: { content: null, onUpdate: () => undefined },
   render: () => <Playground content={null} withLogo />,
+};
+
+/** Un bloc que l'application ajoute : elle le dessine, l'éditeur le pose dans la page et le propose dans le menu des types de bloc. */
+const SUMMARY_TABLE: DocumentCustomBlock = {
+  name: 'summaryTable',
+  label: 'Tableau récapitulatif',
+  icon: Table,
+  render: () => (
+    <table className="w-full border-collapse text-sm">
+      <thead>
+        <tr>
+          <th className="border border-foreground p-2 text-left">Module</th>
+          <th className="border border-foreground p-2 text-left">Durée</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td className="border border-foreground p-2 text-muted-foreground">Une ligne par module, remplie à l’impression</td>
+          <td className="border border-foreground p-2" />
+        </tr>
+      </tbody>
+    </table>
+  ),
+};
+
+const WITH_CUSTOM_BLOCK: TiptapDocument = {
+  type: 'doc',
+  content: [
+    {
+      type: 'page',
+      content: [
+        { type: 'heading', attrs: { level: 1 }, content: [text('Programme de la formation')] },
+        paragraph(text('Les modules de '), text('{{training_title}}', true), text(' :')),
+        { type: 'summaryTable' },
+      ],
+    },
+  ],
+};
+
+/** Un bloc de l'application (`customBlocks`) : ici un tableau que l'application remplit à l'impression. */
+export const CustomBlock: Story = {
+  name: 'Bloc de l’application',
+  args: { content: WITH_CUSTOM_BLOCK, onUpdate: () => undefined },
+  render: () => (
+    <div className="bg-muted/40 p-6">
+      <DocumentEditor
+        content={WITH_CUSTOM_BLOCK}
+        onUpdate={() => undefined}
+        variables={trainingVariables}
+        customBlocks={[SUMMARY_TABLE]}
+        className="h-[calc(100svh-3rem)]"
+      />
+    </div>
+  ),
 };

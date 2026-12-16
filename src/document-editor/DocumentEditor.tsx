@@ -20,6 +20,7 @@ import { AutoPagination } from './extensions/AutoPagination';
 import { PAGE_GAP_PX, PAGE_HEIGHT_PX } from './model/PageGeometry';
 import { SignatureBlock } from './extensions/SignatureBlock';
 import { ImageBlock } from './extensions/ImageBlock';
+import { CustomBlockCommands, customBlockNode, type DocumentCustomBlock } from './extensions/CustomBlock';
 import { ImageEditingContext, type ImageEditing, type ReplaceVariableImage, type UploadImage } from './imageEditing';
 import { FormulaCatalogContext } from './formula/formulaCatalog';
 import { StyledParagraph } from './extensions/ParagraphStyle';
@@ -454,6 +455,12 @@ export interface DocumentEditorProps {
   footerPlaceholder?: string;
   /** Classe de la boîte de l'éditeur ; sa hauteur par défaut remplit l'écran sous un en-tête. */
   className?: string;
+  /**
+   * Les blocs que l'application ajoute (un tableau qu'elle remplit à
+   * l'impression, par exemple) : proposés dans le menu des types de bloc,
+   * dessinés par l'application. Lus au montage : la liste ne change pas ensuite.
+   */
+  customBlocks?: readonly DocumentCustomBlock[];
 }
 
 /** La saisie de formule ouverte : un nouveau calcul, ou celui que l'on modifie. */
@@ -479,7 +486,10 @@ export function DocumentEditor({
   placeholder = 'Commencez \u00e0 r\u00e9diger votre document...',
   footerPlaceholder = 'Pied de page \u2014 coordonn\u00e9es, mentions l\u00e9gales...',
   className = 'h-[calc(100vh-10rem)]',
+  customBlocks,
 }: DocumentEditorProps) {
+  // Lus au montage, comme les extensions de l'éditeur.
+  const [appBlocks] = useState(() => customBlocks ?? []);
   const uid = useId();
   const scopeClass = `doc-editor-${uid.replace(/:/g, '')}`;
   const editorCSS = useMemo(() => generateEditorCSS(scopeClass, documentStyle), [scopeClass, documentStyle]);
@@ -525,6 +535,8 @@ export function DocumentEditor({
       AutoPagination,
       SignatureBlock,
       ImageBlock,
+      CustomBlockCommands,
+      ...appBlocks.map(customBlockNode),
       // Les blocs d'un modèle sont les enfants d'une page ou de son pied de
       // page : ils se déplacent, se dupliquent et se suppriment là, sans en sortir.
       BlockActions.configure({ containers: ['page', 'pageFooter'] }),
@@ -674,6 +686,7 @@ export function DocumentEditor({
                   variables={textVariables}
                   onInsertVariable={onInsertVariable ?? handleInsertVariable}
                   onOpenFormula={calculations ? () => setComposer({ editing: null }) : undefined}
+                  customBlocks={appBlocks}
                 />
               </FloatingToolbar>
             )}
