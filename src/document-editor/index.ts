@@ -55,6 +55,7 @@ export { AutoPagination } from './extensions/AutoPagination';
 export { SignatureBlock } from './extensions/SignatureBlock';
 export { ImageBlock, IMAGE_NODE, type ImageAttributes } from './extensions/ImageBlock';
 export { CustomBlockCommands, customBlockNode, type DocumentCustomBlock } from './extensions/CustomBlock';
+export { DOCUMENT_EDITOR_BLOCKS, type DocumentBlock, type DocumentEditorBlock } from './blocks';
 export { StyledParagraph } from './extensions/ParagraphStyle';
 export { TemplateVariableNode, TEMPLATE_VARIABLE_NODE } from './extensions/TemplateVariableNode';
 

@@ -29,8 +29,9 @@ import { Table } from '../icons';
  *   (Éditeur de documents/Barre d’outils) ;
  * - `FormulaComposer` et `CalculationCard` (Éditeur de documents/Formules), ouverts
  *   depuis le menu des variables ou en tapant « = » ;
- * - les blocs de l'application (`customBlocks`), qu'elle dessine et remplit à
- *   l'impression : l'éditeur les pose et les propose dans le menu des types de bloc.
+ * - la liste des blocs (`blocks`) : ceux de l'éditeur, par leur nom, et ceux de
+ *   l'application, qu'elle dessine et remplit à l'impression ; le menu des types
+ *   de bloc propose cette liste, dans son ordre.
  */
 const meta = {
   title: 'Organismes/Éditeurs/Éditeur de documents/Éditeur complet',
@@ -184,9 +185,12 @@ const WITH_CUSTOM_BLOCK: TiptapDocument = {
   ],
 };
 
-/** Un bloc de l'application (`customBlocks`) : ici un tableau que l'application remplit à l'impression. */
+/**
+ * La liste des blocs (`blocks`) : ici paragraphe, titres et listes de l'éditeur,
+ * puis un tableau que l'application remplit à l'impression (ni image ni saut de page).
+ */
 export const CustomBlock: Story = {
-  name: 'Bloc de l’application',
+  name: 'Liste des blocs',
   args: { content: WITH_CUSTOM_BLOCK, onUpdate: () => undefined },
   render: () => (
     <div className="bg-muted/40 p-6">
@@ -194,7 +198,7 @@ export const CustomBlock: Story = {
         content={WITH_CUSTOM_BLOCK}
         onUpdate={() => undefined}
         variables={trainingVariables}
-        customBlocks={[SUMMARY_TABLE]}
+        blocks={['paragraph', 'headings', 'bulletList', 'orderedList', SUMMARY_TABLE]}
         className="h-[calc(100svh-3rem)]"
       />
     </div>

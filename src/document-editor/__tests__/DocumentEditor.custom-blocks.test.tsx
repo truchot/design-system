@@ -6,6 +6,8 @@ import Paragraph from '@tiptap/extension-paragraph';
 import Text from '@tiptap/extension-text';
 import { Table } from '../../icons';
 import { DocumentEditor } from '../DocumentEditor';
+import { blockMenuChoices } from '../DocumentEditorToolbar';
+import { DOCUMENT_EDITOR_BLOCKS } from '../blocks';
 import { CustomBlockCommands, customBlockNode, type DocumentCustomBlock } from '../extensions/CustomBlock';
 import type { TiptapDocument } from '../model/TemplateContent';
 
@@ -23,9 +25,30 @@ const withBlock: TiptapDocument = {
 
 afterEach(cleanup);
 
+const labels = (choices: { label: string }[]) => choices.map((choice) => choice.label);
+const PARAGRAPH = { id: 'paragraph', label: 'Paragraphe', icon: Table };
+
+describe('DocumentEditor — la liste des blocs', () => {
+  it('sans liste, le menu propose tous les blocs de l’éditeur', () => {
+    expect(labels(blockMenuChoices(DOCUMENT_EDITOR_BLOCKS, PARAGRAPH, false))).toEqual([
+      'Paragraphe', 'Titre 1', 'Titre 2', 'Titre 3', 'Titre 4', 'Liste à puces', 'Liste numérotée', 'Image', 'Saut de page',
+    ]);
+  });
+
+  it('avec une liste, le menu propose ces blocs seuls, dans cet ordre, ceux de l’application compris', () => {
+    expect(labels(blockMenuChoices(['paragraph', 'headings', LEARNERS_TABLE, 'image'], PARAGRAPH, false))).toEqual([
+      'Paragraphe', 'Titre 1', 'Titre 2', 'Titre 3', 'Titre 4', 'Tableau des apprenants', 'Image',
+    ]);
+  });
+
+  it('sur un bloc de l’application ou une image, pas de saut de page', () => {
+    expect(labels(blockMenuChoices(['paragraph', LEARNERS_TABLE, 'pageBreak'], PARAGRAPH, true))).toEqual(['Paragraphe', 'Tableau des apprenants']);
+  });
+});
+
 describe('DocumentEditor — blocs de l’application', () => {
   it('montre un bloc de l’application là où le document le pose, tel que l’application le dessine', async () => {
-    render(<DocumentEditor content={withBlock} onUpdate={() => {}} customBlocks={[LEARNERS_TABLE]} />);
+    render(<DocumentEditor content={withBlock} onUpdate={() => {}} blocks={['paragraph', LEARNERS_TABLE]} />);
 
     await waitFor(() => expect(screen.getByRole('table', { name: 'Tableau des apprenants' })).toBeTruthy());
     expect(screen.getByText('Avant')).toBeTruthy();

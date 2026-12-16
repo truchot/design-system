@@ -42,6 +42,7 @@ import type { TemplateVariableData } from './model/TemplateVariable';
 import { PAGE_BREAK_SHORTCUT } from './extensions/PageBreak';
 import { IMAGE_NODE, type ImageAttributes } from './extensions/ImageBlock';
 import type { DocumentCustomBlock } from './extensions/CustomBlock';
+import { DOCUMENT_EDITOR_BLOCKS, applicationBlocksOf, type DocumentBlock } from './blocks';
 import { ImageFileInput, replaceWithNotice, uploadWithNotice, useImageEditing } from './imageEditing';
 
 interface DocumentEditorToolbarProps {
@@ -50,8 +51,8 @@ interface DocumentEditorToolbarProps {
   onInsertVariable?: (key: string) => void;
   /** Ouvre la saisie d'une formule ; absent, l'outil « Formule » n'est pas proposé. */
   onOpenFormula?: () => void;
-  /** Les blocs de l'application, proposés après « Image » dans le menu des types de bloc. */
-  customBlocks?: readonly DocumentCustomBlock[];
+  /** Les blocs proposés dans le menu des types de bloc, dans cet ordre (par défaut, ceux de l'éditeur). */
+  blocks?: readonly DocumentBlock[];
 }
 
 /** Nom accessible de la barre. */
@@ -73,7 +74,7 @@ function heading(level: HeadingLevel): BlockMenuChoice {
   return { id: `heading-${level}`, label: `Titre ${level}`, icon: HEADING_ICONS[level - 1] };
 }
 
-const NO_CUSTOM_BLOCKS: readonly DocumentCustomBlock[] = [];
+const BUILT_IN_CHOICES = { paragraph: PARAGRAPH, bulletList: BULLET_LIST, orderedList: ORDERED_LIST, image: IMAGE } as const;
 
 /** Les titres courants d'un modèle ; un titre 5 ou 6 déjà présent s'y ajoute quand on y est. */
 const COMMON_HEADINGS = [1, 2, 3, 4] as const;
@@ -134,6 +135,23 @@ function deriveToolbarState(editor: Editor, blocks: readonly DocumentCustomBlock
     isBold: editor.isActive('bold'),
     isItalic: editor.isActive('italic'),
   };
+}
+
+/**
+ * Le menu des types de bloc : la liste des blocs, dans son ordre. Sur une
+ * image ou un bloc de l'application (`onAtom`), « Saut de page » n'y est pas :
+ * l'atome se transforme en bloc de texte, mais un saut de page se pose dans
+ * le texte. Un titre 5 ou 6 où l'on se trouve s'ajoute aux titres courants.
+ */
+export function blockMenuChoices(blocks: readonly DocumentBlock[], active: BlockMenuChoice, onAtom: boolean): BlockMenuChoice[] {
+  const headings = COMMON_HEADINGS.map((level) => heading(level));
+  if (active.id.startsWith('heading-') && !headings.some((choice) => choice.id === active.id)) headings.push(active);
+  return blocks.flatMap((block): BlockMenuChoice[] => {
+    if (typeof block !== 'string') return [customChoice(block)];
+    if (block === 'headings') return headings;
+    if (block === 'pageBreak') return onAtom ? [] : [PAGE_BREAK];
+    return [BUILT_IN_CHOICES[block]];
+  });
 }
 
 /** Convertit le bloc courant : on sort d'abord d'une liste, puis on pose le type voulu. */
@@ -207,25 +225,20 @@ export const DocumentEditorToolbar = memo(function DocumentEditorToolbar({
   variables,
   onInsertVariable,
   onOpenFormula,
-  customBlocks = NO_CUSTOM_BLOCKS,
+  blocks = DOCUMENT_EDITOR_BLOCKS,
 }: DocumentEditorToolbarProps) {
+  const applicationBlocks = applicationBlocksOf(blocks);
   const state = useEditorState<ToolbarState | null>({
     editor,
-    selector: (ctx) => (ctx.editor ? deriveToolbarState(ctx.editor, customBlocks) : null),
+    selector: (ctx) => (ctx.editor ? deriveToolbarState(ctx.editor, applicationBlocks) : null),
   });
 
   if (editor === null || state === null) return null;
 
   const { active, onImage, onCustomBlock, inFooter, isBold, isItalic } = state;
-  const appChoices = customBlocks.map(customChoice);
   // Une image ou un bloc de l'application n'a pas de texte à mettre en forme.
   const onAtom = onImage !== null || onCustomBlock !== null;
-  const headings = COMMON_HEADINGS.map((level) => heading(level));
-  if (active.id.startsWith('heading-') && !headings.some((choice) => choice.id === active.id)) headings.push(active);
-  // L'image se transforme en bloc de texte ; un saut de page, lui, se pose dans le texte.
-  const choices = onAtom
-    ? [PARAGRAPH, ...headings, BULLET_LIST, ORDERED_LIST, IMAGE, ...appChoices]
-    : [PARAGRAPH, ...headings, BULLET_LIST, ORDERED_LIST, IMAGE, ...appChoices, PAGE_BREAK];
+  const choices = blockMenuChoices(blocks, active, onAtom);
 
   return (
     <BlockToolbar label={TOOLBAR_LABEL}>
@@ -234,7 +247,7 @@ export const DocumentEditorToolbar = memo(function DocumentEditorToolbar({
           choices={choices}
           active={active}
           disabled={inFooter}
-          onSelect={(id) => setBlockType(editor, id, customBlocks)}
+          onSelect={(id) => setBlockType(editor, id, applicationBlocks)}
         />
         <BlockPositionControls editor={editor} />
       </BlockToolbarGroup>
