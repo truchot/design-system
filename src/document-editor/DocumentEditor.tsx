@@ -273,6 +273,10 @@ function generateEditorCSS(
       position: relative;
       display: block;
     }
+    /* Une image à droite partage sa ligne avec le seul bloc qui la suit. */
+    ${s('[data-type="image"][data-align="right"] + * + *')} {
+      clear: both;
+    }
     /* Comme Figma : survol = contour fin, sélection = cadre fin collé à l'image, sans arrondi */
     ${s('[data-type="image"]:hover .image-block-frame')} {
       outline: 1px solid var(--ring, #6366f1);

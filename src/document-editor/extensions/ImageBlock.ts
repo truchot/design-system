@@ -12,7 +12,15 @@ export interface ImageAttributes {
   src: string | null;
   /** Largeur choisie, en points ; `null` : la taille par défaut. */
   width: number | null;
+  /**
+   * `'right'` : l'image se pose à droite et le bloc qui la suit (un titre, par
+   * exemple) prend la place à sa gauche, sur la même ligne ; `null` : l'image
+   * occupe sa ligne, à gauche.
+   */
+  align: ImageAlign | null;
 }
+
+export type ImageAlign = 'right';
 
 declare module '@tiptap/core' {
   interface Commands<ReturnType> {
@@ -21,6 +29,8 @@ declare module '@tiptap/core' {
       insertImageBlock: () => ReturnType;
       /** Change la source du bloc Image sélectionné ; sa largeur reste. */
       setImageSource: (source: ImageSource) => ReturnType;
+      /** Pose le bloc Image sélectionné à droite, à côté du bloc suivant (`'right'`), ou sur sa propre ligne (`null`). */
+      setImageAlign: (align: ImageAlign | null) => ReturnType;
     };
   }
 }
@@ -48,6 +58,7 @@ export const ImageBlock = Node.create({
       variable: { default: null, parseHTML: (element) => element.getAttribute('data-variable') },
       src: { default: null, parseHTML: (element) => element.getAttribute('data-src') },
       width: { default: null, parseHTML: (element) => numberOrNull(element.getAttribute('data-width')) },
+      align: { default: null, parseHTML: (element) => (element.getAttribute('data-align') === 'right' ? 'right' : null) },
     };
   },
 
@@ -56,7 +67,7 @@ export const ImageBlock = Node.create({
   },
 
   renderHTML({ HTMLAttributes, node }) {
-    const { variable, src, width } = node.attrs as ImageAttributes;
+    const { variable, src, width, align } = node.attrs as ImageAttributes;
     return [
       'div',
       mergeAttributes(
@@ -64,6 +75,7 @@ export const ImageBlock = Node.create({
         variable ? { 'data-variable': variable } : {},
         src ? { 'data-src': src } : {},
         width ? { 'data-width': String(width) } : {},
+        align ? { 'data-align': align } : {},
         HTMLAttributes.class ? { class: HTMLAttributes.class } : {},
       ),
     ];
@@ -80,7 +92,7 @@ export const ImageBlock = Node.create({
         ({ state, chain }) => {
           const { $from } = state.selection;
           const block = $from.parent;
-          const image = { type: this.name, attrs: { variable: null, src: null, width: null } };
+          const image = { type: this.name, attrs: { variable: null, src: null, width: null, align: null } };
           if (block.type.name === 'paragraph' && block.content.size === 0) {
             const at = $from.before();
             return chain().insertContentAt({ from: at, to: $from.after() }, image).setNodeSelection(at).run();
@@ -94,6 +106,13 @@ export const ImageBlock = Node.create({
           const { selection } = state;
           if (!('node' in selection) || (selection as { node: { type: { name: string } } }).node.type.name !== this.name) return false;
           return commands.updateAttributes(this.name, 'variable' in source ? { variable: source.variable, src: null } : { variable: null, src: source.src });
+        },
+      setImageAlign:
+        (align) =>
+        ({ state, commands }) => {
+          const { selection } = state;
+          if (!('node' in selection) || (selection as { node: { type: { name: string } } }).node.type.name !== this.name) return false;
+          return commands.updateAttributes(this.name, { align });
         },
     };
   },
