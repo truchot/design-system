@@ -62,3 +62,21 @@ describe('DocumentEditor — chasse fixe et tabulations', () => {
     expect(parseFloat(tabStop ?? '')).toBe((parseFloat(maxWidth) - 2 * parseFloat(paddingX)) / 2);
   });
 });
+
+describe('DocumentEditor — image à droite du bloc suivant', () => {
+  afterEach(() => {
+    cleanup();
+    document.head.querySelectorAll('style').forEach((element) => element.remove());
+  });
+
+  // La page est une colonne flex : un flottant y serait ignoré et le titre passerait sous l'image.
+  it('pose l’image sans hauteur, et le bloc suivant lui laisse la largeur et la hauteur mesurées', () => {
+    render(<DocumentEditor content={null} onUpdate={() => {}} />);
+    const css = editorCss();
+    expect(rule(css, '[data-image-align="right"] {')).toContain('height: 0');
+    const beside = rule(css, '[data-image-align="right"] + *');
+    expect(beside).toContain('padding-right: var(--image-beside-width');
+    expect(beside).toContain('min-height: var(--image-beside-height');
+    expect(css).not.toContain('float');
+  });
+});

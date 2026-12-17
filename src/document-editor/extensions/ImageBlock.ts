@@ -82,7 +82,12 @@ export const ImageBlock = Node.create({
   },
 
   addNodeView() {
-    return ReactNodeViewRenderer(ImageBlockView);
+    // La page est une colonne flex, où un flottant ne marche pas : l'élément qui
+    // porte la vue dit son alignement, et la feuille de style de l'éditeur pose
+    // l'image à droite par-dessus le bloc suivant, qui lui laisse la place.
+    return ReactNodeViewRenderer(ImageBlockView, {
+      attrs: ({ node }) => ({ 'data-image-align': node.attrs.align === 'right' ? 'right' : 'line' }),
+    });
   },
 
   addCommands() {

@@ -17,7 +17,8 @@ import { toEditorDocument, toStoredDocument } from './templateVariableDocument';
 import { PageDocument, Page, PageBreakCommands } from './extensions/PageBreak';
 import { PageFooter } from './extensions/PageFooter';
 import { AutoPagination } from './extensions/AutoPagination';
-import { PAGE_GAP_PX, PAGE_HEIGHT_PX } from './model/PageGeometry';
+import { PAGE_GAP_PX, PAGE_HEIGHT_PX, PX_PER_PT } from './model/PageGeometry';
+import { IMAGE_GAP } from './model/imageGeometry';
 import { SignatureBlock } from './extensions/SignatureBlock';
 import { ImageBlock } from './extensions/ImageBlock';
 import { CustomBlockCommands, customBlockNode } from './extensions/CustomBlock';
@@ -287,9 +288,30 @@ function generateEditorCSS(
       position: relative;
       display: block;
     }
-    /* Une image à droite partage sa ligne avec le seul bloc qui la suit. */
-    ${s('[data-type="image"][data-align="right"] + * + *')} {
-      clear: both;
+    /*
+     * Une image à droite partage sa ligne avec le seul bloc qui la suit. La page
+     * est une colonne flex (pied de page en bas), où un flottant ne marche pas :
+     * l'image se pose à droite sans prendre de hauteur, et le bloc suivant lui
+     * laisse sa largeur et au moins sa hauteur (mesurées par la vue de l'image),
+     * son texte centré sur la hauteur de la ligne, comme le PDF.
+     */
+    ${s('[data-image-align="right"]')} {
+      height: 0;
+      position: relative;
+      z-index: 1;
+    }
+    ${s('[data-image-align="right"] [data-type="image"]')} {
+      margin-left: auto;
+    }
+    ${s('[data-image-align="right"] + *')} {
+      margin-top: 0;
+      padding-right: var(--image-beside-width, 0px);
+      min-height: var(--image-beside-height, auto);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-sizing: border-box;
+      margin-bottom: ${IMAGE_GAP * PX_PER_PT}px;
     }
     /* Comme Figma : survol = contour fin, sélection = cadre fin collé à l'image, sans arrondi */
     ${s('[data-type="image"]:hover .image-block-frame')} {

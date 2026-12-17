@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { NodeViewWrapper, type NodeViewProps } from '@tiptap/react';
 import { Button } from '../../primitives/button';
 import { Upload } from '../../icons';
@@ -81,17 +81,38 @@ export function ImageBlockView({ node, updateAttributes, selected, editor }: Nod
 
   const labelWidth = shownWidth ?? defaultWidth;
 
+  // À droite, l'image dit sa place (variables CSS) : le bloc suivant garde sa
+  // ligne libre à droite et au moins la hauteur de l'image. Les variables vont
+  // sur le parent de l'éditeur, que ProseMirror n'observe pas : modifier un de
+  // ses nœuds (la page) le ferait redessiner, et la vue avec, sans fin.
+  const frame = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const wrapper = frame.current;
+    const page = editor.view.dom.parentElement;
+    if (!wrapper || !page || align !== 'right') return;
+    const measure = () => {
+      const box = wrapper.getBoundingClientRect();
+      page.style.setProperty('--image-beside-width', `${box.width + IMAGE_GAP * PX_PER_PT}px`);
+      page.style.setProperty('--image-beside-height', `${box.height}px`);
+    };
+    measure();
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure);
+    observer?.observe(wrapper);
+    return () => {
+      observer?.disconnect();
+      page.style.removeProperty('--image-beside-width');
+      page.style.removeProperty('--image-beside-height');
+    };
+  });
+
   return (
     <NodeViewWrapper
+      ref={frame}
       className="image-block"
       data-type="image"
       data-align={align ?? undefined}
       contentEditable={false}
-      style={
-        align === 'right'
-          ? { float: 'right', marginLeft: IMAGE_GAP * PX_PER_PT, marginBottom: IMAGE_GAP * PX_PER_PT }
-          : { marginBottom: IMAGE_GAP * PX_PER_PT }
-      }
+      style={align === 'right' ? undefined : { marginBottom: IMAGE_GAP * PX_PER_PT }}
     >
       {!variable && !src ? (
         <EmptyImage onVariable={(key) => updateAttributes({ variable: key, src: null })} onFile={(address) => updateAttributes({ src: address, variable: null })} />
