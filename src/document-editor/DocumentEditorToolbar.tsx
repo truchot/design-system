@@ -21,6 +21,8 @@ import {
   type BlockMenuChoice,
 } from '../index';
 import {
+  AlignLeft,
+  AlignRight,
   Bold,
   FilePlus,
   Plus,
@@ -370,6 +372,18 @@ function ImageTools({ editor, image }: { editor: Editor; image: ImageAttributes 
         </DropdownMenuContent>
       </DropdownMenu>
       {(uploadImage || canReplaceVariable) && <ImageFileInput ref={input} onFile={(file) => void send(file)} />}
+      <BlockToolbarButton
+        label="Sur sa ligne"
+        icon={AlignLeft}
+        pressed={image.align !== 'right'}
+        onClick={() => editor.chain().focus().setImageAlign(null).run()}
+      />
+      <BlockToolbarButton
+        label="À droite du bloc suivant"
+        icon={AlignRight}
+        pressed={image.align === 'right'}
+        onClick={() => editor.chain().focus().setImageAlign('right').run()}
+      />
     </BlockToolbarGroup>
   );
 }

@@ -5,13 +5,15 @@ import Paragraph from '@tiptap/extension-paragraph';
  * - `null` (default): body text
  * - `lead`: larger muted text (12pt/16px) for subtitles, legal references
  * - `small`: smaller muted text (9pt/12px) for annotations, fine print
+ * - `mono`: fixed-width text, like a typewriter (hours, delivery mode…)
  */
-export type ParagraphStyleName = 'lead' | 'small' | null;
+export type ParagraphStyleName = 'lead' | 'small' | 'mono' | null;
 
 export const PARAGRAPH_STYLES = [
   { value: null, label: 'Normal' },
   { value: 'lead', label: 'Accroche' },
   { value: 'small', label: 'Petit texte' },
+  { value: 'mono', label: 'Chasse fixe' },
 ] as const;
 
 /**

@@ -37,6 +37,8 @@ export interface DocumentStyleDTO {
     body: TypographyLevel;
     lead: TypographyLevel;
     small: TypographyLevel;
+    /** Le texte à chasse fixe (style « mono »), dans sa propre police. */
+    mono?: TypographyLevel & { fontFamily: string };
     footer: FooterTypography;
   };
   list: {
@@ -49,6 +51,12 @@ export interface DocumentStyleDTO {
     paddingX: string;
     paddingY: string;
     fontFamily: string;
+    /**
+     * L'écart entre deux taquets de tabulation : une tabulation envoie la
+     * suite au taquet suivant. La moitié de la largeur utile fait deux
+     * colonnes, comme le PDF. Absent : le taquet du navigateur.
+     */
+    tabStop?: string;
   };
 }
 
@@ -124,6 +132,15 @@ export const defaultDocumentStyle: DocumentStyleDTO = {
       marginTop: '0px',
       marginBottom: '0px'
     },
+    mono: {
+      fontSize: '11px',
+      lineHeight: 1.75,
+      fontWeight: 400,
+      color: '#1f2937',
+      marginTop: '21px',
+      marginBottom: '0px',
+      fontFamily: '"Courier New", Courier, ui-monospace, monospace'
+    },
     footer: {
       fontSize: '11px',
       lineHeight: 1.3,
@@ -139,6 +156,7 @@ export const defaultDocumentStyle: DocumentStyleDTO = {
     maxWidth: '792px',
     paddingX: '48px',
     paddingY: '48px',
-    fontFamily: 'var(--font-sans, ui-sans-serif, system-ui, sans-serif)'
+    fontFamily: 'var(--font-sans, ui-sans-serif, system-ui, sans-serif)',
+    tabStop: '348px'
   }
 };

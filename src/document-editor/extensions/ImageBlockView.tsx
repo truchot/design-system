@@ -40,7 +40,7 @@ function sizeLabel(width: number, ratio: number | null): string {
  * (homothétie) ; un double-clic sur une poignée rend la taille par défaut.
  */
 export function ImageBlockView({ node, updateAttributes, selected, editor }: NodeViewProps) {
-  const { variable, src, width } = node.attrs as ImageAttributes;
+  const { variable, src, width, align } = node.attrs as ImageAttributes;
   const images = useImageEditing();
   const picture = useRef<HTMLImageElement>(null);
   const [dragWidth, setDragWidth] = useState<number | null>(null);
@@ -85,8 +85,13 @@ export function ImageBlockView({ node, updateAttributes, selected, editor }: Nod
     <NodeViewWrapper
       className="image-block"
       data-type="image"
+      data-align={align ?? undefined}
       contentEditable={false}
-      style={{ marginBottom: IMAGE_GAP * PX_PER_PT }}
+      style={
+        align === 'right'
+          ? { float: 'right', marginLeft: IMAGE_GAP * PX_PER_PT, marginBottom: IMAGE_GAP * PX_PER_PT }
+          : { marginBottom: IMAGE_GAP * PX_PER_PT }
+      }
     >
       {!variable && !src ? (
         <EmptyImage onVariable={(key) => updateAttributes({ variable: key, src: null })} onFile={(address) => updateAttributes({ src: address, variable: null })} />
