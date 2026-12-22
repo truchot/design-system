@@ -27,6 +27,8 @@ export {
 
 export { CategorySidebar } from './category-sidebar';
 export type { CategorySidebarProps, CategoryItem } from './category-sidebar';
+export { CategorySelect } from './category-select';
+export type { CategorySelectProps } from './category-select';
 
 export { NavMain } from './nav-main';
 export type { NavMainProps, NavMainItem } from './nav-main';
