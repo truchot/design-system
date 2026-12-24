@@ -1,20 +1,16 @@
 import { act, cleanup, render } from '@testing-library/react';
-import { Editor } from '@tiptap/core';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import type { EmailTiptapDocument } from '../content';
-import { emailTemplateTypography as typographyWithoutReact } from '../content';
 import { EMAIL_EDITOR_NODE } from '../content/EmailContentBlock';
-import { composerStyles } from '../EmailComposer';
 import { EmailEditorCanvas } from '../EmailEditorCanvas';
-import { createEmailEditorExtensions } from '../emailEditorExtensions';
 import type { EmailTemplateTheme } from '../emailTemplateTheme';
 import { EmailTemplateThemeProvider } from '../EmailTemplateThemeProvider';
 
 /**
  * Feature: une plateforme déclare son thème d'e-mail
  *   En tant qu'application qui utilise l'éditeur d'e-mails
- *   Je veux déclarer mon thème une fois, forme du bouton et typographie comprises
+ *   Je veux déclarer mon thème une fois
  *   Afin que la rédaction ait l'allure des e-mails que j'envoie
  */
 const CONTENT: EmailTiptapDocument = {
@@ -31,9 +27,6 @@ const ACME: EmailTemplateTheme = {
   variableBackground: '#E0E7FF',
   buttonBackground: '#F0B332',
   buttonColor: '#000000',
-  buttonAlign: 'left',
-  buttonStyle: { 'border-radius': '0', border: '2px solid #000000' },
-  typography: { heading: { fontSize: '32px', fontFamily: 'Georgia, serif', fontWeight: '400' } },
 };
 const OTHER: EmailTemplateTheme = { ...ACME, classPrefix: 'other', buttonBackground: '#111111' };
 
@@ -92,34 +85,5 @@ describe("Feature: une plateforme déclare son thème d'e-mail", () => {
 
   it("Given: aucun provider ni thème, When: un éditeur est rendu, Then: il garde le gabarit par défaut", () => {
     expect(mountedIn(mountEditor(canvas()))).toEqual({ card: 'email-card', button: 'email-button' });
-  });
-
-  it('Given: un thème qui dessine le bouton, When: le bouton est rendu, Then: sa forme et sa place sont celles du thème, le reste par défaut', () => {
-    const editor = new Editor({ extensions: createEmailEditorExtensions({ buttonTargets: 'https' }, ACME), content: CONTENT });
-    const button = editor.view.dom.querySelector<HTMLElement>('[data-email-button]');
-    const block = button?.closest<HTMLElement>('[data-email-button-block]');
-    expect(button?.style.borderRadius).toBe('0');
-    expect(button?.style.border).toBe('2px solid rgb(0, 0, 0)');
-    expect(button?.style.paddingLeft).toBe('16px');
-    expect(block?.style.textAlign).toBe('left');
-    editor.destroy();
-  });
-
-  it('Given: un thème qui change les titres, When: la feuille de rédaction est écrite, Then: les titres changent et les paragraphes restent', () => {
-    const rule = (css: string, selector: string) => css.split('\n').find((line) => line.trim().startsWith(selector));
-    const themed = composerStyles(ACME);
-    expect(rule(themed, '.ProseMirror h1')).toContain('font-size: 32px; line-height: 1.3; font-family: Georgia, serif; font-weight: 400;');
-    expect(rule(themed, '.ProseMirror p {')).toBe(rule(composerStyles(), '.ProseMirror p {'));
-  });
-
-  it("Given: le même thème, When: le gabarit d'envoi le lit sans React, Then: il obtient la typographie de l'éditeur", () => {
-    expect(typographyWithoutReact(ACME).heading).toEqual({
-      fontSize: '32px',
-      lineHeight: '1.3',
-      marginTop: '24px',
-      marginBottom: '12px',
-      fontFamily: 'Georgia, serif',
-      fontWeight: '400',
-    });
   });
 });

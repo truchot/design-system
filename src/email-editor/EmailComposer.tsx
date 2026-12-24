@@ -2,16 +2,17 @@
 
 import * as React from 'react';
 import type { EmailTiptapDocument } from './content/EmailContent';
-import { EMAIL_LIST_LAYOUT, type EmailContentTypography } from './content';
+import { EMAIL_CONTENT_TYPOGRAPHY, EMAIL_LIST_LAYOUT } from './content';
 import { Editor, type Extensions } from '@tiptap/core';
 import { NodeSelection } from '@tiptap/pm/state';
 import {
   DEFAULT_EMAIL_TEMPLATE_THEME,
   emailTemplateClasses,
-  emailTemplateTypography,
   type EmailTemplateTheme,
 } from './emailTemplateTheme';
 import { useEmailTemplateTheme } from './EmailTemplateThemeProvider';
+import { EMAIL_BODY_PLACEHOLDER } from './emailEditorExtensions';
+import { EmailBlockSkinsExtension, readEmailBlockSkins } from './extensions/EmailBlockSkins';
 
 export interface EmailBlockRect {
   top: number;
@@ -64,32 +65,37 @@ export interface EmailComposerProps {
  * injecté côté application.
  */
 /** Une règle de la feuille, avec la typographie que `ContentEmail` pose en ligne. */
-function typographyRule(selector: string, typography: EmailContentTypography, extra = ''): string {
-  const { fontSize, lineHeight, marginTop, marginBottom, fontFamily, fontWeight } = typography;
-  const font = `${fontFamily ? ` font-family: ${fontFamily};` : ''}${fontWeight ? ` font-weight: ${fontWeight};` : ''}`;
-  return `${selector} { margin: ${marginTop} 0 ${marginBottom}; font-size: ${fontSize}; line-height: ${lineHeight};${font}${extra} }`;
+function typographyRule(selector: string, typography: Record<'fontSize' | 'lineHeight' | 'marginTop' | 'marginBottom', string>, extra = ''): string {
+  const { fontSize, lineHeight, marginTop, marginBottom } = typography;
+  return `${selector} { margin: ${marginTop} 0 ${marginBottom}; font-size: ${fontSize}; line-height: ${lineHeight};${extra} }`;
 }
 
 const HEADINGS = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'].map((tag) => `.ProseMirror ${tag}`).join(', ');
 
-export function composerStyles(theme: EmailTemplateTheme = DEFAULT_EMAIL_TEMPLATE_THEME): string {
+/** La mise en forme des blocs, pour un gabarit qui ne donne pas leur habillage. */
+const DEFAULT_BLOCK_STYLES = `
+  ${typographyRule('.ProseMirror p', EMAIL_CONTENT_TYPOGRAPHY.paragraph)}
+  ${typographyRule(HEADINGS, EMAIL_CONTENT_TYPOGRAPHY.heading, ' font-weight: 700;')}
+  /* Une liste a le texte et les marges du paragraphe, comme dans l'e-mail
+     envoyé ; le paragraphe de chaque élément n'ajoute pas les siennes. */
+  ${typographyRule('.ProseMirror ul, .ProseMirror ol', EMAIL_CONTENT_TYPOGRAPHY.paragraph, ` padding-left: ${EMAIL_LIST_LAYOUT.paddingLeft};`)}
+  .ProseMirror li { margin: 0 0 ${EMAIL_LIST_LAYOUT.itemGap}; }
+  .ProseMirror img { max-width: 100%; height: auto; display: block; margin: 16px 0; }`;
+
+export function composerStyles(
+  theme: EmailTemplateTheme = DEFAULT_EMAIL_TEMPLATE_THEME,
+  { skinned = false }: { /** Le gabarit donne l'habillage des blocs : la feuille ne le redit pas. */ skinned?: boolean } = {},
+): string {
   const classes = emailTemplateClasses(theme);
   const accent = theme.accentColor;
-  const typography = emailTemplateTypography(theme);
   return `
   /* La surface occupe toute la carte et garde une hauteur franche même vide :
      sans cela, la zone où cliquer se réduit à la hauteur du texte déjà écrit. */
   .${classes.card} > tbody > tr > td { cursor: text; }
   .ProseMirror { outline: none; white-space: pre-wrap; min-height: 360px; }
-  ${typographyRule('.ProseMirror p', typography.paragraph)}
-  ${typographyRule(HEADINGS, typography.heading)}
-  /* Une liste a le texte et les marges du paragraphe, comme dans l'e-mail
-     envoyé ; le paragraphe de chaque élément n'ajoute pas les siennes. */
-  ${typographyRule('.ProseMirror ul, .ProseMirror ol', typography.paragraph, ` padding-left: ${EMAIL_LIST_LAYOUT.paddingLeft};`)}
-  .ProseMirror li { margin: 0 0 ${EMAIL_LIST_LAYOUT.itemGap}; }
+  ${skinned ? '' : DEFAULT_BLOCK_STYLES}
   .ProseMirror li > p { margin: 0; }
   .ProseMirror a, .ProseMirror .${classes.link} { color: ${accent}; text-decoration: underline; }
-  .ProseMirror img { max-width: 100%; height: auto; display: block; margin: 16px 0; }
   /* Un bouton ou une image sélectionné en entier : le contour dit lequel la
      barre modifie, ou lequel le prochain retour arrière supprime. Sur le bouton
      et non sur son bloc, qui occupe toute la largeur de la carte. */
@@ -100,7 +106,9 @@ export function composerStyles(theme: EmailTemplateTheme = DEFAULT_EMAIL_TEMPLAT
   .ProseMirror [data-email-button] { cursor: text !important; }
   /* Un bouton vidé reste en place, comme une ligne vide ; l'invite dit ce qu'on
      y tape. Elle prend la couleur du texte du bouton, donc aussi en mode sombre. */
-  .ProseMirror [data-email-button-block].is-empty [data-email-button] > span::before {
+  .ProseMirror [data-email-button-block].is-empty [data-email-button] > span::before,
+  .ProseMirror .is-empty [data-email-button] [data-email-block-text]::before,
+  .ProseMirror .is-empty [data-email-button][data-email-block-text]::before {
     content: 'Texte du bouton'; opacity: 0.6; pointer-events: none;
   }
   /* Quand un paragraphe finit par un nœud en ligne (une pastille, un saut de
@@ -128,6 +136,11 @@ export function composerStyles(theme: EmailTemplateTheme = DEFAULT_EMAIL_TEMPLAT
   }
   .ProseMirror p.is-editor-empty:first-child::before {
     content: attr(data-placeholder);
+    float: left; height: 0; pointer-events: none; color: #9ca3af;
+  }
+  /* Le même texte d'invite, quand l'habillage entoure le paragraphe. */
+  .ProseMirror > .is-editor-empty:first-child:not(p) p[data-email-block-text]::before {
+    content: "${EMAIL_BODY_PLACEHOLDER}";
     float: left; height: 0; pointer-events: none; color: #9ca3af;
   }
 `;
@@ -162,6 +175,7 @@ export function EmailComposer({
   themeRef.current = theme;
   const frameRef = React.useRef<HTMLIFrameElement>(null);
   const [height, setHeight] = React.useState(720);
+  const [isUnreadable, setIsUnreadable] = React.useState(false);
 
   // Références plutôt qu'état : ces fonctions changent à chaque rendu du parent,
   // et les relire au moment de l'appel évite de remonter l'éditeur à chaque frappe.
@@ -184,17 +198,19 @@ export function EmailComposer({
       return undefined;
     }
 
+    // Un gabarit qui donne l'habillage de ses blocs dit aussi où écrire ; sinon,
+    // la première cellule de sa carte.
+    const found = readEmailBlockSkins(frameDocument);
     const card = frameDocument.querySelector(`.${emailTemplateClasses(themeRef.current).card}`);
-    const cell = card?.querySelector('td');
+    const cell = found?.zone ?? card?.querySelector('td');
     if (!cell) {
       // Le gabarit a changé de forme : plutôt que d'écrire dans un document dont
-      // on ne reconnaît plus la structure, on n'attache rien. L'écran reste un
-      // aperçu, et le défaut est visible immédiatement.
+      // on ne reconnaît plus la structure, on n'attache rien, et l'écran le dit.
       return undefined;
     }
 
     const style = frameDocument.createElement('style');
-    style.textContent = composerStyles(themeRef.current);
+    style.textContent = composerStyles(themeRef.current, { skinned: found !== null });
     frameDocument.head.appendChild(style);
 
     // Toute la cellule accueille la surface de rédaction : le gabarit ne porte plus
@@ -213,7 +229,9 @@ export function EmailComposer({
 
     const editor = new Editor({
       element: host,
-      extensions: extensionsRef.current,
+      extensions: found
+        ? [...extensionsRef.current, EmailBlockSkinsExtension.configure({ skins: found.skins })]
+        : extensionsRef.current,
       content: contentRef.current,
       injectCSS: false,
       onUpdate: ({ editor: instance }) => {
@@ -334,6 +352,7 @@ export function EmailComposer({
   const handleLoad = React.useCallback(() => {
     cleanupRef.current?.();
     cleanupRef.current = attach();
+    setIsUnreadable(cleanupRef.current === undefined);
   }, [attach]);
 
   // Rendue côté serveur, l'iframe charge dès l'arrivée du HTML, souvent avant
@@ -351,16 +370,23 @@ export function EmailComposer({
   React.useEffect(() => () => cleanupRef.current?.(), []);
 
   return (
-    <iframe
-      ref={frameRef}
-      // `reloadToken` force le rechargement après un enregistrement : l'iframe
-      // rend alors de nouveau l'e-mail réel, converti par le gabarit.
-      key={reloadToken}
-      src={previewUrl}
-      title="Rédaction dans le gabarit de l'e-mail"
-      onLoad={handleLoad}
-      className="w-full border-0"
-      style={{ height }}
-    />
+    <>
+      {isUnreadable && (
+        <p role="alert" className="p-4 text-sm text-destructive-strong">
+          Le modèle d’e-mail ne dit pas où écrire : la rédaction est indisponible.
+        </p>
+      )}
+      <iframe
+        ref={frameRef}
+        // `reloadToken` force le rechargement après un enregistrement : l'iframe
+        // rend alors de nouveau l'e-mail réel, converti par le gabarit.
+        key={reloadToken}
+        src={previewUrl}
+        title="Rédaction dans le gabarit de l'e-mail"
+        onLoad={handleLoad}
+        className="w-full border-0"
+        style={{ height }}
+      />
+    </>
   );
 }
