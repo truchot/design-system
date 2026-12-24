@@ -27,6 +27,12 @@ interface EmailTemplateTheme {
   variableBackground: string; // fond des pastilles de variables
   buttonBackground?: string;  // fond du bouton (noir par défaut)
   buttonColor?: string;       // texte du bouton (blanc par défaut)
+  buttonAlign?: 'left' | 'center' | 'right'; // place du bouton (centré par défaut)
+  buttonStyle?: Record<string, string>;      // forme du bouton, en déclarations CSS
+  typography?: {              // ce qui manque garde la valeur par défaut
+    paragraph?: { fontSize?, lineHeight?, marginTop?, marginBottom?, fontFamily?, fontWeight? };
+    heading?: { … };
+  };
 }
 ```
 
@@ -69,6 +75,16 @@ Sans thème, l’éditeur prend `DEFAULT_EMAIL_TEMPLATE_THEME` :
       <td>Couleurs du bouton, posées en ligne sur le bouton, comme dans l’e-mail.</td>
       <td>Doivent être celles du bouton du gabarit d’envoi.</td>
     </tr>
+    <tr>
+      <td><code>buttonAlign</code>, <code>buttonStyle</code></td>
+      <td>Place et forme du bouton (<code>{"{ 'border-radius': '0', border: '2px solid #000' }"}</code>), par-dessus la forme par défaut.</td>
+      <td>Doivent être celles du bouton du gabarit d’envoi.</td>
+    </tr>
+    <tr>
+      <td><code>typography</code></td>
+      <td>Taille, interligne, marges, police et graisse des paragraphes (listes comprises) et des titres.</td>
+      <td>Le gabarit lit les mêmes valeurs avec <code>emailTemplateTypography(theme)</code>.</td>
+    </tr>
   </tbody>
 </table>
 
@@ -84,7 +100,7 @@ Sans thème, l’éditeur prend `DEFAULT_EMAIL_TEMPLATE_THEME` :
    les repeindre avec `!important`.
 4. **La feuille de rédaction.** L’éditeur ajoute dans le `<head>` du gabarit une feuille (`composerStyles(theme)`)
    pour la typographie des blocs, le curseur, les pastilles et les contours de sélection. Elle reprend la
-   typographie du contenu envoyé (`EMAIL_CONTENT_TYPOGRAPHY`).
+   typographie du thème, ou celle par défaut (`EMAIL_CONTENT_TYPOGRAPHY`).
 
 Un gabarit minimal qui respecte le contrat :
 
@@ -132,6 +148,23 @@ const ACME_THEME: EmailTemplateTheme = {
   toolbarLabel="Mise en forme de l’e-mail"
   theme={ACME_THEME}
 />;
+```
+
+### Une fois pour toute la plateforme
+
+Quand plusieurs écrans utilisent l’éditeur, déclarez le thème au-dessus d’eux : aucun écran n’a à le connaître, et
+changer de plateforme revient à changer ce seul thème. La propriété `theme` d’un éditeur passe avant le provider.
+
+```tsx
+import { EmailTemplateThemeProvider } from '@truchot/design-system/email-editor';
+
+<EmailTemplateThemeProvider theme={ACME_THEME}>{children}</EmailTemplateThemeProvider>;
+```
+
+Le gabarit d’envoi, rendu côté serveur, lit le même thème sans React ni TipTap :
+
+```ts
+import { emailTemplateClasses, emailTemplateTypography } from '@truchot/design-system/email-editor/content';
 ```
 
 Pour assembler soi-même l’éditeur (sans `EmailEditorCanvas`), le thème va aux deux endroits qui le lisent :

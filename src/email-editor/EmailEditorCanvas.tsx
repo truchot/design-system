@@ -9,7 +9,8 @@ import { EmailComposer, type EmailBlockRect } from './EmailComposer';
 import { createEmailEditorExtensions } from './emailEditorExtensions';
 import type { EmailEditorFeatures } from './emailEditorFeatures';
 import { EmailEditorToolbar } from './EmailEditorToolbar';
-import { DEFAULT_EMAIL_TEMPLATE_THEME, type EmailTemplateTheme } from './emailTemplateTheme';
+import type { EmailTemplateTheme } from './emailTemplateTheme';
+import { useEmailTemplateTheme } from './EmailTemplateThemeProvider';
 
 export interface EmailEditorCanvasProps {
   /** Route d'aperçu servie en document séparé : le gabarit réel de l'e-mail. */
@@ -24,7 +25,7 @@ export interface EmailEditorCanvasProps {
   features: EmailEditorFeatures;
   /** Nom accessible de la barre d'outils. */
   toolbarLabel: string;
-  /** Le contrat avec le gabarit d'envoi : classes et couleurs (voir `EmailTemplateTheme`). */
+  /** Le contrat avec le gabarit d'envoi : voir `EmailTemplateTheme`. Celui du provider s'il est absent. */
   theme?: EmailTemplateTheme;
 }
 
@@ -47,8 +48,10 @@ export function EmailEditorCanvas({
   reloadToken,
   features,
   toolbarLabel,
-  theme = DEFAULT_EMAIL_TEMPLATE_THEME,
+  theme: themeProp,
 }: EmailEditorCanvasProps) {
+  const providedTheme = useEmailTemplateTheme();
+  const theme = themeProp ?? providedTheme;
   const [editor, setEditor] = React.useState<Editor | null>(null);
   const [blockRect, setBlockRect] = React.useState<EmailBlockRect | null>(null);
   // Construit une fois : le compositeur ne lit le schéma qu'au montage.

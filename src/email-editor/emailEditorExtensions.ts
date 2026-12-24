@@ -31,7 +31,10 @@ import { EmailVariable } from './extensions/EmailVariable';
  */
 export function createEmailEditorExtensions(
   features: EmailEditorFeatures,
-  theme: Pick<EmailTemplateTheme, 'classPrefix' | 'buttonBackground' | 'buttonColor'> = DEFAULT_EMAIL_TEMPLATE_THEME,
+  theme: Pick<
+    EmailTemplateTheme,
+    'classPrefix' | 'buttonBackground' | 'buttonColor' | 'buttonAlign' | 'buttonStyle'
+  > = DEFAULT_EMAIL_TEMPLATE_THEME,
 ): Extensions {
   const classes = emailTemplateClasses(theme);
   const extensions: Extensions = [
@@ -65,6 +68,8 @@ export function createEmailEditorExtensions(
       className: classes.button,
       background: theme.buttonBackground ?? DEFAULT_EMAIL_TEMPLATE_THEME.buttonBackground ?? '#000000',
       color: theme.buttonColor ?? DEFAULT_EMAIL_TEMPLATE_THEME.buttonColor ?? '#ffffff',
+      align: theme.buttonAlign ?? 'center',
+      style: theme.buttonStyle ?? {},
     }),
     FlatLists,
     // Monter, descendre, dupliquer, insérer, supprimer un bloc : ceux de

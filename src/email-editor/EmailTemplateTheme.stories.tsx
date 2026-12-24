@@ -11,7 +11,10 @@ import { STORY_FEATURES } from './_stories/StoryEmailSurface';
  * rédaction. Le gabarit de cette story est fabriqué à la volée avec le préfixe
  * choisi, comme le servirait l'application.
  */
-type ThemeArgs = Required<EmailTemplateTheme> & { pageBackground: string };
+type ThemeColors = Required<
+  Pick<EmailTemplateTheme, 'classPrefix' | 'accentColor' | 'variableBackground' | 'buttonBackground' | 'buttonColor'>
+>;
+type ThemeArgs = ThemeColors & Pick<EmailTemplateTheme, 'buttonAlign' | 'buttonStyle' | 'typography'> & { pageBackground: string };
 
 const meta: Meta<ThemeArgs> = {
   title: 'Organismes/Éditeurs/Éditeur d’e-mails/Thème du gabarit',
@@ -22,6 +25,9 @@ const meta: Meta<ThemeArgs> = {
     variableBackground: { control: 'color', description: 'Fond des pastilles de variables.' },
     buttonBackground: { control: 'color', description: 'Fond du bouton.' },
     buttonColor: { control: 'color', description: 'Texte du bouton.' },
+    buttonAlign: { control: 'inline-radio', options: ['left', 'center', 'right'], description: 'Place du bouton.' },
+    buttonStyle: { control: 'object', description: 'Forme du bouton, en déclarations CSS.' },
+    typography: { control: 'object', description: 'Typographie des paragraphes et des titres.' },
     pageBackground: { control: 'color', description: 'Fond du gabarit (propre à la story, pas au thème).' },
   },
 };
@@ -93,11 +99,11 @@ function ThemePlayground({ pageBackground, ...theme }: ThemeArgs) {
 /** Le thème par défaut. Changez les réglages dans le panneau « Controls ». */
 export const Playground: Story = {
   name: 'Essayer un thème',
-  args: { ...(DEFAULT_EMAIL_TEMPLATE_THEME as Required<EmailTemplateTheme>), pageBackground: '#F4F1EC' },
+  args: { ...(DEFAULT_EMAIL_TEMPLATE_THEME as ThemeColors), pageBackground: '#F4F1EC' },
   render: (args) => <ThemePlayground {...args} />,
 };
 
-/** Un autre gabarit : préfixe `acme`, couleurs indigo. */
+/** Un autre gabarit : préfixe `acme`, couleurs indigo, bouton carré à gauche, titres en Georgia. */
 export const Acme: Story = {
   name: 'Exemple : Acme',
   args: {
@@ -106,6 +112,9 @@ export const Acme: Story = {
     variableBackground: '#E0E7FF',
     buttonBackground: '#4338CA',
     buttonColor: '#ffffff',
+    buttonAlign: 'left',
+    buttonStyle: { 'border-radius': '0', border: '2px solid #1E1B4B' },
+    typography: { heading: { fontSize: '30px', fontFamily: 'Georgia, serif' } },
     pageBackground: '#EEF2FF',
   },
   render: (args) => <ThemePlayground {...args} />,

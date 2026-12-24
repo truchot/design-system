@@ -29,3 +29,10 @@ export {
 export type { EmailVariableSegment } from './emailVariables';
 export { EMAIL_CONTENT_TYPOGRAPHY, EMAIL_LIST_LAYOUT } from './contentTypography';
 export type { EmailContentTypography } from './contentTypography';
+// Le thème, sans React : le gabarit d'envoi, côté serveur, lit le même que l'éditeur.
+export {
+  DEFAULT_EMAIL_TEMPLATE_THEME,
+  emailTemplateClasses,
+  emailTemplateTypography,
+  type EmailTemplateTheme,
+} from '../emailTemplateTheme';

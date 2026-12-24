@@ -9,7 +9,16 @@ export const EMAIL_CONTENT_TYPOGRAPHY = {
   heading: { fontSize: '24px', lineHeight: '1.3', marginTop: '24px', marginBottom: '12px' },
 } as const;
 
-export type EmailContentTypography = (typeof EMAIL_CONTENT_TYPOGRAPHY)[keyof typeof EMAIL_CONTENT_TYPOGRAPHY];
+/** Typographie d'un bloc de texte, en valeurs CSS. */
+export interface EmailContentTypography {
+  fontSize: string;
+  lineHeight: string;
+  marginTop: string;
+  marginBottom: string;
+  /** Celle du gabarit si elle est absente. */
+  fontFamily?: string;
+  fontWeight?: string;
+}
 
 /**
  * Retrait d'une liste et écart entre ses éléments. Le texte et les marges

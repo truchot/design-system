@@ -13,29 +13,36 @@ import type { EditorView } from '@tiptap/pm/view';
  * centrée, l'ancre, puis son libellé.
  *
  * Le bouton du gabarit reste la référence : le test de parité qui rend le vrai
- * bouton vit dans l'application, avec son gabarit. Les couleurs viennent du
- * thème (`buttonBackground`, `buttonColor`).
+ * bouton vit dans l'application, avec son gabarit. Les couleurs et la
+ * forme viennent du thème (`buttonBackground`, `buttonColor`, `buttonAlign`,
+ * `buttonStyle`).
  */
-const BUTTON_BLOCK_STYLE = 'text-align:center;margin-top:2rem;margin-bottom:2rem';
-function buttonStyle(background: string, color: string): string {
-  return [
-  'line-height:100%',
-  'text-decoration:none',
-  'display:inline-block',
-  'max-width:100%',
-  'cursor:pointer',
-  'text-align:center',
-  'white-space:nowrap',
-  'border-radius:0.25rem',
-  'font-weight:500',
-  'text-decoration-line:none',
-  'padding-right:16px',
-  'padding-left:16px',
-  'padding-bottom:12px',
-  'padding-top:12px',
-  `background-color:${background}`,
-  `color:${color}`,
-].join(';');
+const BUTTON_STYLE: Readonly<Record<string, string>> = {
+  'line-height': '100%',
+  'text-decoration': 'none',
+  display: 'inline-block',
+  'max-width': '100%',
+  cursor: 'pointer',
+  'text-align': 'center',
+  'white-space': 'nowrap',
+  'border-radius': '0.25rem',
+  'font-weight': '500',
+  'text-decoration-line': 'none',
+  'padding-right': '16px',
+  'padding-left': '16px',
+  'padding-bottom': '12px',
+  'padding-top': '12px',
+};
+
+function buttonBlockStyle(align: string): string {
+  return `text-align:${align};margin-top:2rem;margin-bottom:2rem`;
+}
+
+/** La forme par défaut, celle du thème par-dessus, puis les couleurs du thème. */
+function buttonStyle({ style, background, color }: EmailButtonOptions): string {
+  return Object.entries({ ...BUTTON_STYLE, ...style, 'background-color': background, color })
+    .map(([property, value]) => `${property}:${value}`)
+    .join(';');
 }
 const BUTTON_LABEL_STYLE = 'max-width:100%;display:inline-block;line-height:120%';
 
@@ -162,6 +169,10 @@ export interface EmailButtonOptions {
   background: string;
   /** Couleur du texte du bouton. */
   color: string;
+  /** Place du bouton dans la carte. */
+  align: 'left' | 'center' | 'right';
+  /** Déclarations CSS du thème, par-dessus la forme par défaut. */
+  style: Readonly<Record<string, string>>;
 }
 
 export const EmailButton = Node.create<EmailButtonOptions>({
@@ -181,7 +192,7 @@ export const EmailButton = Node.create<EmailButtonOptions>({
   draggable: true,
 
   addOptions() {
-    return { className: 'email-button', background: '#000000', color: '#ffffff' };
+    return { className: 'email-button', background: '#000000', color: '#ffffff', align: 'center', style: {} };
   },
 
   addAttributes() {
@@ -205,14 +216,14 @@ export const EmailButton = Node.create<EmailButtonOptions>({
   renderHTML({ node }) {
     return [
       'div',
-      { 'data-email-button-block': '', style: BUTTON_BLOCK_STYLE },
+      { 'data-email-button-block': '', style: buttonBlockStyle(this.options.align) },
       [
         'span',
         mergeAttributes({
           'data-email-button': '',
           'data-href': typeof node.attrs.href === 'string' ? node.attrs.href : '',
           class: this.options.className,
-          style: buttonStyle(this.options.background, this.options.color),
+          style: buttonStyle(this.options),
         }),
         ['span', { style: BUTTON_LABEL_STYLE }, 0],
       ],
