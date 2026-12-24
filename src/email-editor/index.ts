@@ -11,8 +11,14 @@ export { EmailEditorToolbar } from './EmailEditorToolbar';
 export {
   DEFAULT_EMAIL_TEMPLATE_THEME,
   emailTemplateClasses,
+  emailTemplateTypography,
   type EmailTemplateTheme,
 } from './emailTemplateTheme';
+export {
+  EmailTemplateThemeProvider,
+  useEmailTemplateTheme,
+  type EmailTemplateThemeProviderProps,
+} from './EmailTemplateThemeProvider';
 export { EmailSubjectField, EmailSubjectValue, type EmailSubjectFieldProps, type EmailSubjectValueProps } from './EmailSubjectField';
 export {
   EmailSubjectInput,

@@ -72,7 +72,8 @@ import { EmailEditorCanvas } from '@truchot/design-system/email-editor';
 />
 ```
 
-Sans `theme`, les classes attendues sont `email-card`, `email-button`, `email-link` et `email-variable`,
+Pour déclarer le thème une seule fois, au-dessus de tous les écrans : `<EmailTemplateThemeProvider theme={…}>`.
+Sans `theme` ni provider, les classes attendues sont `email-card`, `email-button`, `email-link` et `email-variable`,
 et le bouton est noir sur blanc (celui d’Owlic).
 
 ## Éditeur de documents

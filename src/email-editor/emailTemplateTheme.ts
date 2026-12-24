@@ -1,3 +1,5 @@
+import { EMAIL_CONTENT_TYPOGRAPHY, type EmailContentTypography } from './content/contentTypography';
+
 /**
  * Le contrat entre l'éditeur et le gabarit d'envoi de l'application.
  *
@@ -19,6 +21,18 @@ export interface EmailTemplateTheme {
   buttonBackground?: string;
   /** Texte du bouton (blanc par défaut). */
   buttonColor?: string;
+  /** Place du bouton dans la carte (centré par défaut). */
+  buttonAlign?: 'left' | 'center' | 'right';
+  /**
+   * Forme du bouton, en déclarations CSS (`'border-radius': '0'`, `border`,
+   * `padding-left`…), posées par-dessus celles par défaut.
+   */
+  buttonStyle?: Readonly<Record<string, string>>;
+  /** Typographie des paragraphes (listes comprises) et des titres ; ce qui manque garde la valeur par défaut. */
+  typography?: {
+    paragraph?: Partial<EmailContentTypography>;
+    heading?: Partial<EmailContentTypography>;
+  };
 }
 
 export const DEFAULT_EMAIL_TEMPLATE_THEME: EmailTemplateTheme = {
@@ -37,5 +51,20 @@ export function emailTemplateClasses(theme: Pick<EmailTemplateTheme, 'classPrefi
     button: `${prefix}-button`,
     link: `${prefix}-link`,
     variable: `${prefix}-variable`,
+  };
+}
+
+/**
+ * La typographie du thème, complétée par celle par défaut. Le gabarit d'envoi
+ * et la feuille de rédaction lisent tous deux cette fonction : ils ne peuvent
+ * pas diverger.
+ */
+export function emailTemplateTypography(theme: Pick<EmailTemplateTheme, 'typography'> = {}): {
+  paragraph: EmailContentTypography;
+  heading: EmailContentTypography;
+} {
+  return {
+    paragraph: { ...EMAIL_CONTENT_TYPOGRAPHY.paragraph, ...theme.typography?.paragraph },
+    heading: { ...EMAIL_CONTENT_TYPOGRAPHY.heading, fontWeight: '700', ...theme.typography?.heading },
   };
 }

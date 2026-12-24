@@ -2,10 +2,16 @@
 
 import * as React from 'react';
 import type { EmailTiptapDocument } from './content/EmailContent';
-import { EMAIL_CONTENT_TYPOGRAPHY, EMAIL_LIST_LAYOUT, type EmailContentTypography } from './content';
+import { EMAIL_LIST_LAYOUT, type EmailContentTypography } from './content';
 import { Editor, type Extensions } from '@tiptap/core';
 import { NodeSelection } from '@tiptap/pm/state';
-import { DEFAULT_EMAIL_TEMPLATE_THEME, emailTemplateClasses, type EmailTemplateTheme } from './emailTemplateTheme';
+import {
+  DEFAULT_EMAIL_TEMPLATE_THEME,
+  emailTemplateClasses,
+  emailTemplateTypography,
+  type EmailTemplateTheme,
+} from './emailTemplateTheme';
+import { useEmailTemplateTheme } from './EmailTemplateThemeProvider';
 
 export interface EmailBlockRect {
   top: number;
@@ -39,7 +45,7 @@ export interface EmailComposerProps {
    * et rend de nouveau l'e-mail **réel**, styles en ligne compris.
    */
   reloadToken: number;
-  /** Le contrat avec le gabarit d'envoi : classes et couleurs. */
+  /** Le contrat avec le gabarit d'envoi. Celui du provider s'il est absent. */
   theme?: EmailTemplateTheme;
 }
 
@@ -59,8 +65,9 @@ export interface EmailComposerProps {
  */
 /** Une règle de la feuille, avec la typographie que `ContentEmail` pose en ligne. */
 function typographyRule(selector: string, typography: EmailContentTypography, extra = ''): string {
-  const { fontSize, lineHeight, marginTop, marginBottom } = typography;
-  return `${selector} { margin: ${marginTop} 0 ${marginBottom}; font-size: ${fontSize}; line-height: ${lineHeight};${extra} }`;
+  const { fontSize, lineHeight, marginTop, marginBottom, fontFamily, fontWeight } = typography;
+  const font = `${fontFamily ? ` font-family: ${fontFamily};` : ''}${fontWeight ? ` font-weight: ${fontWeight};` : ''}`;
+  return `${selector} { margin: ${marginTop} 0 ${marginBottom}; font-size: ${fontSize}; line-height: ${lineHeight};${font}${extra} }`;
 }
 
 const HEADINGS = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'].map((tag) => `.ProseMirror ${tag}`).join(', ');
@@ -68,16 +75,17 @@ const HEADINGS = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'].map((tag) => `.ProseMirror
 export function composerStyles(theme: EmailTemplateTheme = DEFAULT_EMAIL_TEMPLATE_THEME): string {
   const classes = emailTemplateClasses(theme);
   const accent = theme.accentColor;
+  const typography = emailTemplateTypography(theme);
   return `
   /* La surface occupe toute la carte et garde une hauteur franche même vide :
      sans cela, la zone où cliquer se réduit à la hauteur du texte déjà écrit. */
   .${classes.card} > tbody > tr > td { cursor: text; }
   .ProseMirror { outline: none; white-space: pre-wrap; min-height: 360px; }
-  ${typographyRule('.ProseMirror p', EMAIL_CONTENT_TYPOGRAPHY.paragraph)}
-  ${typographyRule(HEADINGS, EMAIL_CONTENT_TYPOGRAPHY.heading, ' font-weight: 700;')}
+  ${typographyRule('.ProseMirror p', typography.paragraph)}
+  ${typographyRule(HEADINGS, typography.heading)}
   /* Une liste a le texte et les marges du paragraphe, comme dans l'e-mail
      envoyé ; le paragraphe de chaque élément n'ajoute pas les siennes. */
-  ${typographyRule('.ProseMirror ul, .ProseMirror ol', EMAIL_CONTENT_TYPOGRAPHY.paragraph, ` padding-left: ${EMAIL_LIST_LAYOUT.paddingLeft};`)}
+  ${typographyRule('.ProseMirror ul, .ProseMirror ol', typography.paragraph, ` padding-left: ${EMAIL_LIST_LAYOUT.paddingLeft};`)}
   .ProseMirror li { margin: 0 0 ${EMAIL_LIST_LAYOUT.itemGap}; }
   .ProseMirror li > p { margin: 0; }
   .ProseMirror a, .ProseMirror .${classes.link} { color: ${accent}; text-decoration: underline; }
@@ -146,8 +154,10 @@ export function EmailComposer({
   onEditorChange,
   onBlockRect,
   reloadToken,
-  theme = DEFAULT_EMAIL_TEMPLATE_THEME,
+  theme: themeProp,
 }: EmailComposerProps) {
+  const providedTheme = useEmailTemplateTheme();
+  const theme = themeProp ?? providedTheme;
   const themeRef = React.useRef(theme);
   themeRef.current = theme;
   const frameRef = React.useRef<HTMLIFrameElement>(null);
