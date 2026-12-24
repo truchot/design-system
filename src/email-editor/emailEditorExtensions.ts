@@ -10,6 +10,9 @@ import { FlatLists } from './extensions/FlatLists';
 import { EmailImage } from './extensions/EmailImage';
 import { EmailVariable } from './extensions/EmailVariable';
 
+/** L'invite d'un contenu vide. */
+export const EMAIL_BODY_PLACEHOLDER = "Rédigez le contenu de l'e-mail…";
+
 /**
  * Schéma de l'éditeur d'e-mail : titre, paragraphe, listes à puces et
  * numérotées, bouton, image si l'usage en envoie, trois marques, et les
@@ -31,10 +34,7 @@ import { EmailVariable } from './extensions/EmailVariable';
  */
 export function createEmailEditorExtensions(
   features: EmailEditorFeatures,
-  theme: Pick<
-    EmailTemplateTheme,
-    'classPrefix' | 'buttonBackground' | 'buttonColor' | 'buttonAlign' | 'buttonStyle'
-  > = DEFAULT_EMAIL_TEMPLATE_THEME,
+  theme: Pick<EmailTemplateTheme, 'classPrefix' | 'buttonBackground' | 'buttonColor'> = DEFAULT_EMAIL_TEMPLATE_THEME,
 ): Extensions {
   const classes = emailTemplateClasses(theme);
   const extensions: Extensions = [
@@ -68,8 +68,6 @@ export function createEmailEditorExtensions(
       className: classes.button,
       background: theme.buttonBackground ?? DEFAULT_EMAIL_TEMPLATE_THEME.buttonBackground ?? '#000000',
       color: theme.buttonColor ?? DEFAULT_EMAIL_TEMPLATE_THEME.buttonColor ?? '#ffffff',
-      align: theme.buttonAlign ?? 'center',
-      style: theme.buttonStyle ?? {},
     }),
     FlatLists,
     // Monter, descendre, dupliquer, insérer, supprimer un bloc : ceux de
@@ -77,7 +75,7 @@ export function createEmailEditorExtensions(
     // éléments.
     BlockActions.configure({ containers: ['doc', 'bulletList', 'orderedList'] }),
     Placeholder.configure({
-      placeholder: "Rédigez le contenu de l'e-mail…",
+      placeholder: EMAIL_BODY_PLACEHOLDER,
       // `showOnlyCurrent` vaut `true` par défaut : l'invite ne paraît alors que
       // sur le nœud qui porte le curseur, donc **jamais à l'ouverture** d'un
       // contenu vide, tant que personne n'a cliqué. C'est exactement le moment
