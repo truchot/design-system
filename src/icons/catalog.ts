@@ -121,6 +121,14 @@ export const iconCatalog = {
     Smartphone: 'DeviceMobile',
     Tablet: 'DeviceTablet',
   },
+  media: {
+    Captions: 'ClosedCaptioning',
+    Music: 'MusicNotes',
+    Pause: 'Pause',
+    Play: 'Play',
+    PlayCircle: 'PlayCircle',
+    RectangleHorizontal: 'Rectangle',
+  },
   formatting: {
     AlignCenter: 'TextAlignCenter',
     AlignLeft: 'TextAlignLeft',
@@ -144,6 +152,7 @@ export const iconCatalog = {
     MapPin: 'MapPin',
     Settings: 'Gear',
     Signature: 'Signature',
+    SlidersHorizontal: 'SlidersHorizontal',
     Star: 'Star',
     ToggleLeft: 'ToggleLeft',
   },
