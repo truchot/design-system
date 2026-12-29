@@ -1,5 +1,3 @@
-import { EMAIL_CONTENT_TYPOGRAPHY, type EmailContentTypography } from './content/contentTypography';
-
 /**
  * Le contrat entre l'éditeur et le gabarit d'envoi de l'application.
  *
@@ -9,6 +7,10 @@ import { EMAIL_CONTENT_TYPOGRAPHY, type EmailContentTypography } from './content
  * pastilles les classes que la feuille du gabarit connaît (`<préfixe>-button`,
  * `<préfixe>-link`, `<préfixe>-variable`), pour qu'ils aient la même allure
  * dans la rédaction et dans la boîte de réception, mode sombre compris.
+ *
+ * L'allure des blocs ne se règle pas ici : l'éditeur la prend dans le gabarit
+ * (`EMAIL_BLOCK_SKIN_SAMPLES`). Les couleurs du bouton ne servent qu'à un
+ * gabarit qui ne donne pas encore ses exemplaires.
  */
 export interface EmailTemplateTheme {
   /** Préfixe des classes du gabarit : `email` donne `email-card`, `email-button`… */
@@ -21,18 +23,6 @@ export interface EmailTemplateTheme {
   buttonBackground?: string;
   /** Texte du bouton (blanc par défaut). */
   buttonColor?: string;
-  /** Place du bouton dans la carte (centré par défaut). */
-  buttonAlign?: 'left' | 'center' | 'right';
-  /**
-   * Forme du bouton, en déclarations CSS (`'border-radius': '0'`, `border`,
-   * `padding-left`…), posées par-dessus celles par défaut.
-   */
-  buttonStyle?: Readonly<Record<string, string>>;
-  /** Typographie des paragraphes (listes comprises) et des titres ; ce qui manque garde la valeur par défaut. */
-  typography?: {
-    paragraph?: Partial<EmailContentTypography>;
-    heading?: Partial<EmailContentTypography>;
-  };
 }
 
 export const DEFAULT_EMAIL_TEMPLATE_THEME: EmailTemplateTheme = {
@@ -51,20 +41,5 @@ export function emailTemplateClasses(theme: Pick<EmailTemplateTheme, 'classPrefi
     button: `${prefix}-button`,
     link: `${prefix}-link`,
     variable: `${prefix}-variable`,
-  };
-}
-
-/**
- * La typographie du thème, complétée par celle par défaut. Le gabarit d'envoi
- * et la feuille de rédaction lisent tous deux cette fonction : ils ne peuvent
- * pas diverger.
- */
-export function emailTemplateTypography(theme: Pick<EmailTemplateTheme, 'typography'> = {}): {
-  paragraph: EmailContentTypography;
-  heading: EmailContentTypography;
-} {
-  return {
-    paragraph: { ...EMAIL_CONTENT_TYPOGRAPHY.paragraph, ...theme.typography?.paragraph },
-    heading: { ...EMAIL_CONTENT_TYPOGRAPHY.heading, fontWeight: '700', ...theme.typography?.heading },
   };
 }

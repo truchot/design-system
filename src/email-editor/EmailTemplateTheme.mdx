@@ -27,12 +27,6 @@ interface EmailTemplateTheme {
   variableBackground: string; // fond des pastilles de variables
   buttonBackground?: string;  // fond du bouton (noir par défaut)
   buttonColor?: string;       // texte du bouton (blanc par défaut)
-  buttonAlign?: 'left' | 'center' | 'right'; // place du bouton (centré par défaut)
-  buttonStyle?: Record<string, string>;      // forme du bouton, en déclarations CSS
-  typography?: {              // ce qui manque garde la valeur par défaut
-    paragraph?: { fontSize?, lineHeight?, marginTop?, marginBottom?, fontFamily?, fontWeight? };
-    heading?: { … };
-  };
 }
 ```
 
@@ -72,35 +66,52 @@ Sans thème, l’éditeur prend `DEFAULT_EMAIL_TEMPLATE_THEME` :
     </tr>
     <tr>
       <td><code>buttonBackground</code>, <code>buttonColor</code></td>
-      <td>Couleurs du bouton, posées en ligne sur le bouton, comme dans l’e-mail.</td>
+      <td>Couleurs du bouton, seulement si le gabarit ne donne pas l’habillage de ses blocs (voir plus bas).</td>
       <td>Doivent être celles du bouton du gabarit d’envoi.</td>
-    </tr>
-    <tr>
-      <td><code>buttonAlign</code>, <code>buttonStyle</code></td>
-      <td>Place et forme du bouton (<code>{"{ 'border-radius': '0', border: '2px solid #000' }"}</code>), par-dessus la forme par défaut.</td>
-      <td>Doivent être celles du bouton du gabarit d’envoi.</td>
-    </tr>
-    <tr>
-      <td><code>typography</code></td>
-      <td>Taille, interligne, marges, police et graisse des paragraphes (listes comprises) et des titres.</td>
-      <td>Le gabarit lit les mêmes valeurs avec <code>emailTemplateTypography(theme)</code>.</td>
     </tr>
   </tbody>
 </table>
+
+## L’allure des blocs vient du gabarit
+
+La marge du texte, la forme du bouton, une flèche, une phrase de secours : rien de cela ne se règle dans l’éditeur. Le
+document d’aperçu porte un exemplaire de chaque bloc, rendu par **le vrai gabarit**, dans un `<template>` posé là où
+va le contenu. L’éditeur les clone autour du texte rédigé.
+
+```html
+<td>
+  <template data-email-block-skin="paragraph"><p style="font-size: 18px">email-skin-text</p></template>
+  <template data-email-block-skin="button">
+    <a href="https://email-skin.invalid/href">email-skin-text</a>
+    <p>Copie ce lien : https://email-skin.invalid/href</p>
+  </template>
+</td>
+```
+
+Le gabarit n’écrit pas ces repères à la main : il rend `EMAIL_BLOCK_SKIN_SAMPLES` comme un contenu ordinaire et
+enveloppe chaque bloc dans `<template data-email-block-skin={block.type}>`, pour l’aperçu seulement. L’éditeur remplace
+les repères de `EMAIL_BLOCK_SKIN_TOKEN` par le texte, la cible, l’image et sa description. Ce qui entoure le texte se
+voit sans se modifier, et le contenu enregistré ne change pas.
+
+```ts
+import { EMAIL_BLOCK_SKIN_ATTRIBUTE, EMAIL_BLOCK_SKIN_SAMPLES } from '@truchot/design-system/email-editor/content';
+```
+
+Un gabarit sans exemplaires garde la mise en forme par défaut.
 
 ## Le contrat avec le gabarit
 
 1. **Même origine.** L’éditeur lit le document de l’iframe : `previewUrl` doit être servie par la même origine que
    la page (une route d’aperçu de l’application, ou une URL `blob:` créée par la page).
 2. **Une carte en tableau.** Le gabarit contient `table.<préfixe>-card`, dont la **première cellule** (`td`)
-   reçoit la rédaction. L’éditeur vide cette cellule et s’y monte. Si la carte est introuvable, l’éditeur ne
-   s’attache pas : l’écran reste un aperçu, et le défaut se voit tout de suite.
+   reçoit la rédaction. Un gabarit qui donne ses exemplaires s’en passe : l’éditeur se monte à leur place. S’il ne
+   trouve ni l’un ni l’autre, un message le dit au-dessus de l’aperçu.
 3. **Les classes.** Le gabarit stylise `.<préfixe>-button`, `.<préfixe>-link` et `.<préfixe>-variable` s’il le
    souhaite, en particulier pour le mode sombre : le bouton garde ses couleurs en ligne, la feuille du gabarit peut
    les repeindre avec `!important`.
 4. **La feuille de rédaction.** L’éditeur ajoute dans le `<head>` du gabarit une feuille (`composerStyles(theme)`)
-   pour la typographie des blocs, le curseur, les pastilles et les contours de sélection. Elle reprend la
-   typographie du thème, ou celle par défaut (`EMAIL_CONTENT_TYPOGRAPHY`).
+   pour le curseur, les pastilles et les contours de sélection, et la typographie par défaut
+   (`EMAIL_CONTENT_TYPOGRAPHY`) si le gabarit ne donne pas ses exemplaires.
 
 Un gabarit minimal qui respecte le contrat :
 
@@ -164,7 +175,7 @@ import { EmailTemplateThemeProvider } from '@truchot/design-system/email-editor'
 Le gabarit d’envoi, rendu côté serveur, lit le même thème sans React ni TipTap :
 
 ```ts
-import { emailTemplateClasses, emailTemplateTypography } from '@truchot/design-system/email-editor/content';
+import { emailTemplateClasses } from '@truchot/design-system/email-editor/content';
 ```
 
 Pour assembler soi-même l’éditeur (sans `EmailEditorCanvas`), le thème va aux deux endroits qui le lisent :
@@ -181,7 +192,6 @@ réutiliser dans le gabarit ou dans ses tests.
 
 - Il ne rend pas l’e-mail envoyé : c’est le gabarit de l’application (React Email pour Owlic) qui le fait, à
   partir du contenu (`@truchot/design-system/email-editor/content`).
-- Il ne vérifie pas que le gabarit et l’éditeur ont les mêmes couleurs : un test de parité, côté application,
-  rend le vrai bouton du gabarit et le compare à celui de l’éditeur.
+- Il ne décrit pas les blocs : c’est le gabarit qui donne leur allure, une seule fois.
 
 <Canvas of={ThemeStories.Acme} />

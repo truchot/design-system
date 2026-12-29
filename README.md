@@ -72,6 +72,9 @@ import { EmailEditorCanvas } from '@truchot/design-system/email-editor';
 />
 ```
 
+L’allure des blocs (marges, bouton, phrase de secours) vient du gabarit lui-même, qui en donne un exemplaire par bloc :
+voir « Thème du gabarit d’e-mail » dans Storybook. Le thème ne règle que les liens et les pastilles.
+
 Pour déclarer le thème une seule fois, au-dessus de tous les écrans : `<EmailTemplateThemeProvider theme={…}>`.
 Sans `theme` ni provider, les classes attendues sont `email-card`, `email-button`, `email-link` et `email-variable`,
 et le bouton est noir sur blanc (celui d’Owlic).
