@@ -32,7 +32,9 @@ export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
     >
       <div
         className={cn(
-          'animate-spin rounded-full border-2 border-solid border-transparent border-t-current',
+          // Rail visible (la couleur à 15 %) et arc plein en haut : le loader garde sa
+          // forme quel que soit l'arrondi du thème, d'un carré qui tourne à un cercle.
+          'animate-spin rounded-sm border-2 border-solid border-current/15 border-t-current',
           sizeClasses[size],
           variantClasses[variant]
         )}
