@@ -117,8 +117,9 @@ function Button({
 }
 
 /**
- * Icône dans un cercle, à mettre en premier ou en dernier enfant d'un bouton :
- * elle se loge, concentrique, dans son extrémité.
+ * Icône sur un fond, à mettre en premier ou en dernier enfant d'un bouton :
+ * elle se loge, concentrique, dans son extrémité. Son rayon suit celui du
+ * bouton : carrée sur un bouton aux coins vifs, ronde sur un bouton pilule.
  */
 function ButtonCircleIcon({ className, ...props }: React.ComponentProps<"span">) {
   return (
@@ -128,7 +129,13 @@ function ButtonCircleIcon({ className, ...props }: React.ComponentProps<"span">)
       className={cn(
         // Une marge verticale négative : l'icône ronde, plus haute que la ligne
         // de texte, ne grandit pas le bouton.
-        "inline-flex size-(--btn-circle) -my-[calc((var(--btn-circle)-1lh)/2)] shrink-0 items-center justify-center rounded-full bg-current/15 [&_svg]:opacity-100",
+        "inline-flex size-(--btn-circle) -my-[calc((var(--btn-circle)-1lh)/2)] shrink-0 items-center justify-center bg-current/15 [&_svg]:opacity-100",
+        // Concentrique au bouton : le rayon dessiné du bouton (son palier agrandi par
+        // le style du coin, au plus la moitié de sa hauteur) moins l'écart qui sépare
+        // l'icône de son bord. Un bouton aux coins vifs donne une icône carrée, un
+        // bouton pilule une icône ronde. Le rayon lit lui-même `--corner-scale` :
+        // smooth-corners.cjs le laisse tel quel, d'où le `corner-shape` posé ici.
+        "[corner-shape:var(--corner-shape,round)] rounded-[max(0px,calc(min(var(--btn-r)*var(--corner-scale,1),var(--btn-h)/2+var(--btn-border))_-_(var(--btn-h)_-_var(--btn-circle))/2_-_var(--btn-border)))]",
         className
       )}
       {...props}
