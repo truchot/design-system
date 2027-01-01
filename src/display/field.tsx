@@ -58,8 +58,19 @@ function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
 const HIDE_DESCRIPTION_ON_ERROR =
   "[&:has(>[data-slot=field-error])>[data-slot=field-description]]:hidden"
 
+// Même règle pour l'erreur `showWhen="user-invalid"`, toujours dans la page mais visible
+// seulement quand le contrôle du champ est `native-invalid`.
+const HIDE_DESCRIPTION_ON_NATIVE_ERROR =
+  "has-native-invalid:[&:has(>[data-slot=field-error-native])>[data-slot=field-description]]:hidden"
+const HIDE_CONTENT_DESCRIPTION_ON_NATIVE_ERROR =
+  "group-has-native-invalid/field:[&:has(>[data-slot=field-error-native])>[data-slot=field-description]]:hidden"
+
 const fieldVariants = cva(
-  ["group/field flex w-full gap-3 data-[invalid=true]:text-destructive", HIDE_DESCRIPTION_ON_ERROR],
+  [
+    "group/field flex w-full gap-3 data-[invalid=true]:text-destructive has-native-invalid:text-destructive",
+    HIDE_DESCRIPTION_ON_ERROR,
+    HIDE_DESCRIPTION_ON_NATIVE_ERROR,
+  ],
   {
     variants: {
       orientation: {
@@ -105,6 +116,7 @@ function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
       className={cn(
         "group/field-content flex flex-1 flex-col gap-1.5 leading-snug",
         HIDE_DESCRIPTION_ON_ERROR,
+        HIDE_CONTENT_DESCRIPTION_ON_NATIVE_ERROR,
         className
       )}
       {...props}
@@ -192,9 +204,16 @@ function FieldError({
   className,
   children,
   errors,
+  showWhen = "always",
   ...props
 }: React.ComponentProps<"div"> & {
   errors?: Array<{ message?: string } | undefined>
+  /**
+   * `user-invalid` : le message n'apparaît que lorsque le navigateur juge le contrôle du champ
+   * invalide (`required`, `type="email"`, `pattern`…), une fois la personne passée au suivant.
+   * Aucun état React à tenir. Sans effet dans un formulaire `noValidate`.
+   */
+  showWhen?: "always" | "user-invalid"
 }) {
   const content = useMemo(() => {
     if (children) {
@@ -230,8 +249,12 @@ function FieldError({
   return (
     <div
       role="alert"
-      data-slot="field-error"
-      className={cn("text-destructive text-sm font-normal", className)}
+      data-slot={showWhen === "user-invalid" ? "field-error-native" : "field-error"}
+      className={cn(
+        "text-destructive text-sm font-normal",
+        showWhen === "user-invalid" && "hidden group-has-native-invalid/field:block",
+        className
+      )}
       {...props}
     >
       {content}

@@ -125,6 +125,14 @@
    gabarit d'un e-mail, qui s'impriment et s'envoient toujours en clair. */
 @custom-variant dark (&:where(.dark, .dark *):not(:where(.light, .light *)));
 
+/* Un champ que le navigateur juge invalide (required, type="email", pattern…),
+   une fois que la personne l'a quitté ou a tenté d'envoyer : jamais avant
+   qu'elle ait pu répondre, et l'état disparaît dès que la valeur est bonne.
+   Deux exceptions : un formulaire `noValidate` valide lui-même ses champs et
+   garde la main (aria-invalid) ; les champs cachés que Radix place derrière ses
+   cases et ses listes (aria-hidden) ne se voient pas, ils ne signalent rien. */
+@custom-variant native-invalid (&:user-invalid:not([aria-hidden="true"], form[novalidate] *));
+
 :root,
 .light {
   /* Neutre, noir et blanc. La marque (--brand, noire par défaut) colore les

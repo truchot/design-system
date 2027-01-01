@@ -11,15 +11,20 @@ import {
   FieldContent,
   FieldTitle,
 } from './field';
+import { Button } from '../primitives/button';
 import { Input } from '../primitives/input';
 import { Checkbox } from '../primitives/checkbox';
 import { Switch } from '../primitives/switch';
+import { Textarea } from '../primitives/textarea';
 
 /**
  * Champ de formulaire : libellé, contrôle, description et erreur.
  *
  * Règles :
  * - `data-invalid` sur `Field` met le libellé en rouge ; `aria-invalid` sur le contrôle met sa bordure en rouge.
+ * - Avec `required`, `type="email"`, `pattern`… le navigateur juge lui-même le champ (`:user-invalid`) : le rouge
+ *   vient quand la personne quitte le champ, jamais avant, et part dès que la valeur est bonne. Le message va dans
+ *   `<FieldError showWhen="user-invalid">`. Un formulaire `noValidate` garde la main avec `aria-invalid`.
  * - Une erreur affichée masque la description du même champ : les deux ne s'affichent jamais ensemble.
  * - `data-disabled` sur `Field` grise le libellé ; le contrôle reçoit `disabled`.
  */
@@ -99,6 +104,35 @@ export const WithErrorReplacingDescription: Story = {
         <FieldError>Le SIRET compte 14 chiffres. Vous le trouverez sur l’avis de situation INSEE de votre organisme.</FieldError>
       </Field>
     </div>
+  ),
+};
+
+/**
+ * La validation du navigateur, sans état React : écrivez une adresse incomplète, puis passez au champ suivant.
+ * L'erreur attend que vous ayez fini, et disparaît dès que l'adresse est bonne.
+ */
+export const ValidatedByTheBrowser: Story = {
+  render: () => (
+    <form className="w-80" onSubmit={(event) => event.preventDefault()}>
+      <FieldGroup>
+        <Field>
+          <FieldLabel htmlFor="native-email">E-mail</FieldLabel>
+          <Input id="native-email" type="email" required placeholder="camille@example.fr" aria-describedby="native-email-error" />
+          <FieldDescription>Vous y recevrez la convention.</FieldDescription>
+          <FieldError id="native-email-error" showWhen="user-invalid">
+            Écrivez une adresse complète, comme camille@example.fr.
+          </FieldError>
+        </Field>
+        <Field>
+          <FieldLabel htmlFor="native-message">Message</FieldLabel>
+          <Textarea id="native-message" required rows={3} aria-describedby="native-message-error" />
+          <FieldError id="native-message-error" showWhen="user-invalid">
+            Écrivez votre message.
+          </FieldError>
+        </Field>
+        <Button type="submit">Envoyer</Button>
+      </FieldGroup>
+    </form>
   ),
 };
 
